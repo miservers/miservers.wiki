@@ -1,1 +1,1 @@
-Welcome to the magOS wiki!
+- Jboss EAP 7
