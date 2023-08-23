@@ -32,17 +32,18 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 ## JBoss EAP Administration
 ----------------------------------
-### Standalone Mode
-
-### Domaine Mode
 
 ### Start/Stop
-Start
+Start: Standalone Mode
 >./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
  
-Stop
+Start: Domain Mode
+
+Stop: Standalone
 > ./jboss-cli.sh --user=jbossadmin --password=Changeit2! 
                  --connect --controller=$HOST:9990  command=:shutdown
+
+Stop: Domain Mode
 
 Console:
 > http://HOST:9990/console
