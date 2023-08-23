@@ -78,9 +78,9 @@ The jar is copied into **modules/org/postgresql/main/**
 ### Driver JDBC
 Add a JDBC Driver as a Module(Recommended) using CLI:
 
-	 	module add --name=org.postgresql --resources=/root/postgresql-42.6.0.jar --dependencies=javax.api,javax.transaction.api
+	module add --name=org.postgresql --resources=/root/postgresql-42.6.0.jar --dependencies=javax.api,javax.transaction.api
 
-		 /subsystem=datasources/jdbc-driver=postgres:add(driver-name=postgres, driver-module-name=org.postgresql, driver-class-name=org.postgresql.Driver)
+	/subsystem=datasources/jdbc-driver=postgres:add(driver-name=postgres, driver-module-name=org.postgresql, driver-class-name=org.postgresql.Driver)
 
 
 ### Data Sources	 
