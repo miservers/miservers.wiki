@@ -1,3 +1,3 @@
-- [Jboss EAP](./jboss-eap-7.md)  
+- [Jboss EAP](jboss-eap-7.md)  
 - ls
 
