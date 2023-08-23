@@ -79,11 +79,11 @@ The jar is copied into **modules/org/postgresql/main/**
 ### Driver JDBC
 Add a JDBC Driver as a Module(Recommended) using CLI:
 
-	module add --name=org.postgresql --resources=~/postgresql-42.6.0.jar \
+	module add --name=org.postgresql --resources=~/postgresql-42.6.0.jar 
 			   --dependencies=javax.api,javax.transaction.api
 
-	/subsystem=datasources/jdbc-driver=postgres:add(driver-name=postgres, \
-			driver-module-name=org.postgresql, \
+	/subsystem=datasources/jdbc-driver=postgres:add(driver-name=postgres, 
+			driver-module-name=org.postgresql, 
 			driver-class-name=org.postgresql.Driver)
 
 
@@ -92,8 +92,8 @@ Using Console, Easy. You can Test It!
 
 Using CLI
 
-	data-source add --name=PostgresDS --jndi-name=java:/PostgresDS \
-			--driver-name=postgres --connection-url=jdbc:postgresql://localhost:5432/postgresdb \ --user-name=admin --password=admin
+	data-source add --name=PostgresDS --jndi-name=java:/PostgresDS 
+			--driver-name=postgres --connection-url=jdbc:postgresql://localhost:5432/postgresdb  --user-name=admin --password=admin
 
 	reload
 
@@ -110,9 +110,9 @@ Remove a Data source
 ###  Logging
 Configured in **standalone.xml**. the file configuration/logging.properties is only used during JBoss startup. 
 
-		/subsystem=datasources/jdbc-driver=h2_2.2:add(driver-name="h2_2.2", \
-												  driver-module-name="h2_2.2", \
-												  driver-class-name=org.h2.Driver)
+		/subsystem=datasources/jdbc-driver=h2_2.2:add(driver-name="h2_2.2", 
+					driver-module-name="h2_2.2", 
+					driver-class-name=org.h2.Driver)
 
 
 ## CLI
