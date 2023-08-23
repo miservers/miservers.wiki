@@ -93,7 +93,8 @@ Using Console, Easy. You can Test It!
 Using CLI
 
 	data-source add --name=PostgresDS --jndi-name=java:/PostgresDS 
-			--driver-name=postgres --connection-url=jdbc:postgresql://localhost:5432/postgresdb  --user-name=admin --password=admin
+			--driver-name=postgres --connection-url=jdbc:postgresql://localhost:5432/postgresdb 
+			--user-name=admin --password=admin
 
 	reload
 
