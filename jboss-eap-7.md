@@ -83,8 +83,8 @@ Add a JDBC Driver as a Module(Recommended) using CLI:
 			   --dependencies=javax.api,javax.transaction.api
 
 	/subsystem=datasources/jdbc-driver=postgres:add(driver-name=postgres, \
-												driver-module-name=org.postgresql, \
-												driver-class-name=org.postgresql.Driver)
+			driver-module-name=org.postgresql, \
+			driver-class-name=org.postgresql.Driver)
 
 
 ### Data Sources	 
