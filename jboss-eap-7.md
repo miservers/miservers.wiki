@@ -63,7 +63,7 @@ Run the standalone with a specefic config file
  >./standalone.sh -c standalone-ha.xml
 
 ### Modules
-Add a Module with CLI
+1. Add a Module with CLI
 
 	./jboss-cli.sh --controller=centos1:9990 --connect
 
@@ -71,7 +71,7 @@ Add a Module with CLI
 
 The jar is copied into **modules/org/postgresql/main/**
 
-Remove a Module
+2. Remove a Module
 
 	module remove --name=org.postgresql
 
