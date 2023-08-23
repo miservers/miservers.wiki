@@ -24,7 +24,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 
 
-## Administrating 
+## Administration
 
 ### Start/Stop
 Start: Standalone Mode
@@ -68,6 +68,8 @@ Add a Module with CLI
 	./jboss-cli.sh --controller=centos1:9990 --connect
 
 	module add --name=org.postgresql --resources=/root/postgresql-42.6.0.jar --dependencies=javax.api,javax.transaction.api
+
+The jar is copied into **modules/org/postgresql/main/**
 
 Remove a Module
 
