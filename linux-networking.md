@@ -1,6 +1,4 @@
-Networking
-=================
-Ubuntu 
+Env. Ubuntu 20.04, Centos 7
 
 ### IP vs Ifconfig
 IP is a replacement for ifconfig command. IP command is orginazed on two layers: Link Layer(**ip link**), IP Layer(**ip a**).
