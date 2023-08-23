@@ -68,7 +68,7 @@ Run the standalone with a specefic config file
 		./jboss-cli.sh --controller=centos1:9990 --connect
 
 		module add --name=org.postgresql --resources=~/postgresql-42.6.0.jar 
-				--dependencies=javax.api,javax.transaction.api
+			--dependencies=javax.api,javax.transaction.api
 
 The jar is copied into **modules/org/postgresql/main/**
 
@@ -80,7 +80,7 @@ The jar is copied into **modules/org/postgresql/main/**
 Add a JDBC Driver as a Module(Recommended) using CLI:
 
 	module add --name=org.postgresql --resources=~/postgresql-42.6.0.jar 
-			--dependencies=javax.api,javax.transaction.api
+		--dependencies=javax.api,javax.transaction.api
 
 	/subsystem=datasources/jdbc-driver=postgres:add(driver-name=postgres, 
 			driver-module-name=org.postgresql, 
