@@ -67,7 +67,8 @@ Run the standalone with a specefic config file
 
 		./jboss-cli.sh --controller=centos1:9990 --connect
 
-		module add --name=org.postgresql --resources=/root/postgresql-42.6.0.jar --dependencies=javax.api,javax.transaction.api
+		module add --name=org.postgresql --resources=/root/postgresql-42.6.0.jar\
+				   --dependencies=javax.api,javax.transaction.api
 
 The jar is copied into **modules/org/postgresql/main/**
 
