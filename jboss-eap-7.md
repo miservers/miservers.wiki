@@ -83,8 +83,8 @@ Add a JDBC Driver as a Module(Recommended) using CLI:
 			--dependencies=javax.api,javax.transaction.api
 
 	/subsystem=datasources/jdbc-driver=postgres:add(driver-name=postgres, 
-						driver-module-name=org.postgresql, 
-						driver-class-name=org.postgresql.Driver)
+							driver-module-name=org.postgresql, 
+							driver-class-name=org.postgresql.Driver)
 
 
 ### Data Sources	 
@@ -112,8 +112,8 @@ Remove a Data source
 Configured in **standalone.xml**. the file configuration/logging.properties is only used during JBoss startup. 
 
 		/subsystem=datasources/jdbc-driver=h2_2.2:add(driver-name="h2_2.2", 
-					driver-module-name="h2_2.2", 
-					driver-class-name=org.h2.Driver)
+								driver-module-name="h2_2.2", 
+								driver-class-name=org.h2.Driver)
 
 
 ## CLI
