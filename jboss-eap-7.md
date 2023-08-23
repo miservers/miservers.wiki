@@ -24,14 +24,8 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 
 
-## Structure and Architecture
----------------------------------
-- Directory and File Structure
-- JBoss Modules
-- Server Architecture and Configuration
-
-## JBoss EAP Administration
 ----------------------------------
+## Administrating 
 
 ### Start/Stop
 Start: Standalone Mode
@@ -45,7 +39,7 @@ Stop: Standalone
 
 Stop: Domain Mode
 
-Console:
+### Console:
 > http://HOST:9990/console
 
 ### Users	
