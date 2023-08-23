@@ -24,7 +24,6 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 
 
-----------------------------------
 ## Administrating 
 
 ### Start/Stop
@@ -53,7 +52,7 @@ Change Console Password: Enter the username you want to change the password
 
      
 ## Configuration
-------------------------
+
 ### Standalone
 - configuration/standalone.xml 
   - ports: http/8080, management/9990.
@@ -108,7 +107,7 @@ Configured in **standalone.xml**. the file configuration/logging.properties is o
 
 
 ## CLI
----------------------
+
 Intéractive mode
  > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990
  
@@ -120,7 +119,7 @@ multiple commands: comma separator
 > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --commands="cd /core-service,ls"
 
 ## Performance Tuning
------------------------
+
 ### JVM Tuning 
 Standalone : standalone.conf
 
