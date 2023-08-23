@@ -111,10 +111,7 @@ Remove a Data source
 ###  Logging
 Configured in **standalone.xml**. the file configuration/logging.properties is only used during JBoss startup. 
 
-		/subsystem=datasources/jdbc-driver=h2_2.2:add(driver-name="h2_2.2", 
-								driver-module-name="h2_2.2", 
-								driver-class-name=org.h2.Driver)
-
+		TODO
 
 ## CLI
 
