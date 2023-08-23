@@ -1,4 +1,6 @@
-**DHCP** : Dynamic Host Configuration Protocol  
+### DHCP 
+Dynamic Host Configuration Protocol  
+
 ![DHCP handshake](images/DHCPHandshake.png)  
 Client send a broadcast packet(DISCOVER) to request an IP. DHCP server propose(OFFER) an IP. Client confirm(Request) this IP. DHCP server send back an ACK, signaling that all is ok.
 
@@ -6,7 +8,14 @@ Client send a broadcast packet(DISCOVER) to request an IP. DHCP server propose(O
 **Environment**  
 Ubuntu 18.04, netplan removed, ifupdown installed
 
-**DHCP server configuration**  
+### DHCP Server Installation 
+
+install packet: **isc-dhcp-server**
+ 
+Configuration file: **/etc/dhcp/dhcpd.conf**
+
+
+### DHCP server configuration  
 
 dhcp server interface must have **Static IP**
 ~~~
@@ -36,7 +45,7 @@ Check
     
     
 
-**Client Side configuration**  
+### Client Side configuration  
 Dynamic IP (DHCP)
 ~~~
 auto eth0
