@@ -18,16 +18,16 @@ Linux & Unix
 ---------------------
 
 - [Linux](linux)
-- [Unix](unix.md)
-- [Networking](linux-networking.md)
-- [Systemd](linux-systemd.md)	
-- [Apt, Yum](linux-apt-yum-pkg.md)
-- [DHCP](linux-dhcp.md)
-- [DNS](linux-dns.md)	
-- [FS, Disks](linux-FS-disk.md)
-- [Hardware](linux-hardware.md)
-- [Memory, CPU](linux-memory-cpu.md)	
-- [Ubuntu](ubuntu.md)
+- [Unix](unix)
+- [Networking](linux-networking)
+- [Systemd](linux-systemd)	
+- [Apt, Yum](linux-apt-yum-pkg)
+- [DHCP](linux-dhcp)
+- [DNS](linux-dns)	
+- [FS, Disks](linux-FS-disk)
+- [Hardware](linux-hardware)
+- [Memory, CPU](linux-memory-cpu)	
+- [Ubuntu](ubuntu)
 
 AAAA
 ---------------------
