@@ -139,7 +139,7 @@ multiple commands: comma separator
 > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --commands="cd /core-service,ls"
 
 ## Performance Tuning
-
+----------------------
 ### JVM Tuning 
 Standalone : standalone.conf
 
@@ -163,6 +163,6 @@ Standalone:
 
 ### VisualVM
 
-# Security
+## Security
 ----------------------
 ### RBAC
