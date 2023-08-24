@@ -26,7 +26,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 
 ## Administration
-
+----------------------
 ### Start/Stop
 Start: Standalone Mode
 >./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
@@ -53,7 +53,7 @@ Change Console Password: Enter the username you want to change the password
 
      
 ## Configuration
-
+----------------------
 ### Standalone
 - configuration/standalone.xml 
   - ports: http/8080, management/9990.
@@ -119,7 +119,6 @@ Remove a Data source
 #### Domain
 
 
-
 ###  Logging
 
 Standalone Server
@@ -127,7 +126,7 @@ Standalone Server
 
 
 ## CLI
-
+----------------------
 Intéractive mode
  > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990
  
