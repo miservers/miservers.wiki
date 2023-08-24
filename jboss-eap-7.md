@@ -8,6 +8,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 - [CLI](#cli)
 - [Performance Tuning](#performance-tuning)
 	- [JVM Tuning](#jvm-tuning)
+- [Security](#security)
 
 ### Jboss EAP, Wildfly and JBoss AS Versions
 
@@ -108,10 +109,22 @@ Remove a Data source
 
 	reload
 
-###  Logging
-Configured in **standalone.xml**. the file configuration/logging.properties is only used during JBoss startup. 
+### Application deployment 
+#### Standalone server
 
-		TODO
+	[standalone@centos1:9990 /] deploy /opt/jboss-as-helloworld.war
+	
+	[standalone@centos1:9990 /] undeploy jboss-as-helloworld.war
+
+#### Domain
+
+
+
+###  Logging
+
+Standalone Server
+>./standalone/log/server.log
+
 
 ## CLI
 
@@ -149,3 +162,7 @@ Standalone:
 
 
 ### VisualVM
+
+# Security
+----------------------
+### RBAC
