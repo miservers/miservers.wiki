@@ -2,13 +2,15 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 **Table Of Contents**
 - [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
-- [Structure and Architecture](#structure-and-architecture)
-- [JBoss EAP Administration]
+- [QuickStart](#quickstart)
+- [Domain Mode Setup](#domain-mode-setup)
 - [Configuration](#configuration)
 - [CLI](#cli)
 - [Performance Tuning](#performance-tuning)
 	- [JVM Tuning](#jvm-tuning)
+	- [JConsole](#jconsole)
 - [Security](#security)
+	- [RBAC](#rbac)
 
 ### Jboss EAP, Wildfly and JBoss AS Versions
 
@@ -50,7 +52,7 @@ Change Console Password: Enter the username you want to change the password
 ### CLI
 	./jboss-cli.sh --controller=centos1:9990 --connect
 
-## Domain Mode SetUP
+## Domain Mode Setup
 ----------------------------------- 
 **Domain controller** is the central process controlling the managed domain.
 
@@ -145,17 +147,17 @@ Remove a Data source
 	reload
 
 ### Application deployment 
-#### Standalone server
+
+On **Standalone server**
 
 	[standalone@centos1:9990 /] deploy /opt/jboss-as-helloworld.war
 	
 	[standalone@centos1:9990 /] undeploy jboss-as-helloworld.war
 
-#### Domain
+On **Domain**
 
 
 ###  Logging
-
 Standalone Server
 >./standalone/log/server.log
 
