@@ -27,7 +27,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 ## SetUP
 ----------------------
-### Standalone
+### Standalone: Start/Stop
 Start: Standalone Mode
 >./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
  
@@ -35,7 +35,20 @@ Stop: Standalone
 > ./jboss-cli.sh --user=jbossadmin --password=Changeit2! 
                  --connect --controller=$HOST:9990  command=:shutdown
 
-### Domain Mode 
+### Console:
+> http://HOST:9990/console
+
+### Users	
+Add Management/Application Users
+
+	./add-user.sh
+
+Change Console Password: Enter the username you want to change the password
+	
+	./add-user.sh
+
+## Domain Mode Configuration
+----------------------------------- 
 **Domain controller** is the central process controlling the managed domain.
 
 **Host Controller** is launched when  **./domain.sh** is run on a host.
@@ -45,6 +58,12 @@ This config example, we have:
 - centos2(192.168.56.104) : slave server.
 
 #### Domain Controller Configuration
+Host : centos1(192.168.56.103) 
+
+The template **host-master.xml** can be used aa an entry point:
+
+	cp host-master.xml host.xml
+
 1. a host acts as domain controller via **domain-controller** declaration in **host.xml** 
 
 		<domain-controller>
@@ -59,19 +78,10 @@ This config example, we have:
 
 	Or via *domain.sh* argument : -bmanagement 192.168.56.103
   
-3. On the domain controller, create a new user(by **add-user.sh**) That can be used by slave host controllers  to connect no the domain controller. I create a user named 'slave'.
+3. On the domain controller, create a new user(by **add-user.sh**) that can be used by slave host controllers  to connect on the domain controller. I create a user named 'slave'.
 
-### Console:
-> http://HOST:9990/console
-
-### Users	
-Add Management/Application Users
-
-	./add-user.sh
-
-Change Console Password: Enter the username you want to change the password
-	
-	./add-user.sh
+#### Host Controller Configuration  
+Host: centos2(192.168.56.104)
 
      
 ## Configuration
