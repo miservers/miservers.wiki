@@ -3,7 +3,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 **Table Of Contents**
 - [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
 - [QuickStart](#quickstart)
-- [Domain Mode Setup](#domain-mode-setup)
+- [Domain Setup](#domain-setup)
 - [Configuration](#configuration)
 - [CLI](#cli)
 - [Performance Tuning](#performance-tuning)
@@ -52,15 +52,19 @@ Change Console Password: Enter the username you want to change the password
 ### CLI
 	./jboss-cli.sh --controller=centos1:9990 --connect
 
-## Domain Mode Setup
+## Domain Setup
 ----------------------------------- 
+A **Domain** consists of a domain controller, host controllers, server groups per host.
+
+A **server group** is a set of server instances, and are managed and configured as one. each server in a group shares the same configuration and deplyments.
+
 **Domain controller** is the central process controlling the managed domain.
 
 **Host Controller** is launched when  **./domain.sh** is run on a host.
 
 This config example, we have:
 - centos1(192.168.56.103) : domain controller host(master). 
-- centos2(192.168.56.104) : slave server.
+- centos2(192.168.56.104) : slave server host.
 
 #### Domain Controller Configuration
 Host : centos1(192.168.56.103) 
@@ -68,6 +72,10 @@ Host : centos1(192.168.56.103)
 The template **host-master.xml** can be used aa an entry point:
 
 	cp host-master.xml host.xml
+
+1. Choose a logical name of The domain controller: in *host.xml*
+
+		<host xmlns="urn:jboss:domain:16.0" name="master">
 
 1. a host acts as domain controller via **domain-controller** declaration in **host.xml** 
 
@@ -85,8 +93,46 @@ The template **host-master.xml** can be used aa an entry point:
   
 3. On the domain controller, create a new user(by **add-user.sh**) that can be used by slave host controllers  to connect on the domain controller. I create a user named 'slave'.
 
+4. Start The Master
+
+	./domain.sh -bmanagement 192.168.56.103
+
 #### Host Controller Configuration  
 Host: centos2(192.168.56.104)
+
+Use the Slave Host.xml template:
+
+	cp host-slave.xml host.xml
+
+To join a domain, a host controller configuration require 3 steps:
+1. the logical host name needs to be distinct
+	Edit domain/configuration/host.xml:
+
+		<host xmlns="urn:jboss:domain:16.0" name='centos2_slave'>
+
+2. Slave needs to know the password of the domain management user:
+
+	Edit host.xml: Use the password previousely created  in the domain controller: 
+
+		<security-realm name="ManagementRealm">
+                <server-identities>
+                    <secret value="Y2hhbmdlaXQ="/>
+                </server-identities>
+
+3. the Host Controller needs to now the Domain Controller IP.   
+
+	Edit host.xml:
+
+		<domain-controller>
+        	....
+			<static-discovery name="primary" protocol="${jboss.domain.master.protocol:remote+http}" 
+				host="${jboss.domain.master.address}" port="${jboss.domain.master.port:9990}"/>
+
+		
+4. Start The Slave:
+
+	./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 0.0.0.0
+
 
      
 ## Configuration
