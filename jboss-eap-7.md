@@ -25,7 +25,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 
 
-## SetUP
+## QuickStart
 ----------------------
 ### Standalone: Start/Stop
 Start: Standalone Mode
@@ -47,7 +47,10 @@ Change Console Password: Enter the username you want to change the password
 	
 	./add-user.sh
 
-## Domain Mode Configuration
+### CLI
+	./jboss-cli.sh --controller=centos1:9990 --connect
+
+## Domain Mode SetUP
 ----------------------------------- 
 **Domain controller** is the central process controlling the managed domain.
 
