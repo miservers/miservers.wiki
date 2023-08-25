@@ -25,19 +25,41 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 
 
-## Administration
+## SetUP
 ----------------------
-### Start/Stop
+### Standalone
 Start: Standalone Mode
 >./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
  
-Start: Domain Mode
-
 Stop: Standalone
 > ./jboss-cli.sh --user=jbossadmin --password=Changeit2! 
                  --connect --controller=$HOST:9990  command=:shutdown
 
-Stop: Domain Mode
+### Domain Mode 
+**Domain controller** is the central process controlling the managed domain.
+
+**Host Controller** is launched when  **./domain.sh** is run on a host.
+
+This config example, we have:
+- centos1(192.168.56.103) : domain controller host(master). 
+- centos2(192.168.56.104) : slave server.
+
+#### Domain Controller Configuration
+1. a host acts as domain controller via **domain-controller** declaration in **host.xml** 
+
+		<domain-controller>
+        	<local/>
+    	</domain-controller>
+
+2. Management Inteface: *host.xml*
+
+		<interface name="management">
+        	    <inet-address value="${jboss.bind.address.management:192.168.56.103}"/>
+    	</interface>
+
+	Or via *domain.sh* argument : -bmanagement 192.168.56.103
+  
+3. On the domain controller, create a new user(by **add-user.sh**) That can be used by slave host controllers  to connect no the domain controller. I create a user named 'slave'.
 
 ### Console:
 > http://HOST:9990/console
@@ -124,8 +146,6 @@ Remove a Data source
 Standalone Server
 >./standalone/log/server.log
 
-## Domain Setup
-----------------------
 
 
 ## CLI
