@@ -69,19 +69,19 @@ This config example, we have hosts:
 #### Domain Controller Configuration
 Host : centos1(192.168.56.103) 
 
-Use **host-master.xml** 
+Do steps 1-3 in **host-master.xml** :
 
-1. Choose a logical name of The domain controller: in *host-master.xml*
+1. Choose a logical name of The domain controller: I choose a name **master**
 
 		<host xmlns="urn:jboss:domain:16.0" name="master">
 
-1. a host acts as domain controller via **domain-controller** declaration in **host-master.xml** 
+2. a host acts as domain controller via **domain-controller** declaration 
 
 		<domain-controller>
         	<local/>
     	</domain-controller>
 
-2. Management Inteface: *host-master.xml*
+3. Management Inteface: 
 
 		<interface name="management">
         	    <inet-address value="${jboss.bind.address.management:192.168.56.103}"/>
@@ -89,26 +89,24 @@ Use **host-master.xml**
 
 	Or via *domain.sh* argument : -bmanagement 192.168.56.103
   
-3. On the domain controller, create a new user(by **add-user.sh**) that can be used by slave host(centos2) controllers  to connect on the domain controller. I create a user named **centos2**.
+4. On the domain controller, create a new user(by **add-user.sh**) that can be used by slave host(centos2) controllers  to connect on the domain controller. I create a user/slave named **centos2**.
 
-4. Start The Master
+5. Start The Master
 
-	./domain.sh -bmanagement 192.168.56.103
+	./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
 
 #### Host Controller Configuration  
-Host: centos2(192.168.56.104)
+Host: centos2(192.168.56.104) 
 
-Use the host-slave.xml 
+To join a domain, a host controller configuration require 3 steps: Use  **host-slave.xml**
 
-To join a domain, a host controller configuration require 3 steps:
 1. the logical host name needs to be distinct
-	Edit domain/configuration/host-slave.xml :
-
+	
 		<host xmlns="urn:jboss:domain:16.0" name='centos2'>
 
 2. Slave needs to know the password of the domain management user:
 
-	Edit host-slave.xml: Use the hashed password previousely created  in the domain controller: 
+	Use the hashed password previousely created  in the domain controller: 
 
 		<security-realm name="ManagementRealm">
                 <server-identities>
