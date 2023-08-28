@@ -62,28 +62,26 @@ A **server group** is a set of server instances, and are managed and configured 
 
 **Host Controller** is launched when  **./domain.sh** is run on a host.
 
-This config example, we have:
+This config example, we have hosts:
 - centos1(192.168.56.103) : domain controller host(master). 
 - centos2(192.168.56.104) : slave server host.
 
 #### Domain Controller Configuration
 Host : centos1(192.168.56.103) 
 
-The template **host-master.xml** can be used aa an entry point:
+Use **host-master.xml** 
 
-	cp host-master.xml host.xml
-
-1. Choose a logical name of The domain controller: in *host.xml*
+1. Choose a logical name of The domain controller: in *host-master.xml*
 
 		<host xmlns="urn:jboss:domain:16.0" name="master">
 
-1. a host acts as domain controller via **domain-controller** declaration in **host.xml** 
+1. a host acts as domain controller via **domain-controller** declaration in **host-master.xml** 
 
 		<domain-controller>
         	<local/>
     	</domain-controller>
 
-2. Management Inteface: *host.xml*
+2. Management Inteface: *host-master.xml*
 
 		<interface name="management">
         	    <inet-address value="${jboss.bind.address.management:192.168.56.103}"/>
@@ -91,7 +89,7 @@ The template **host-master.xml** can be used aa an entry point:
 
 	Or via *domain.sh* argument : -bmanagement 192.168.56.103
   
-3. On the domain controller, create a new user(by **add-user.sh**) that can be used by slave host controllers  to connect on the domain controller. I create a user named 'slave'.
+3. On the domain controller, create a new user(by **add-user.sh**) that can be used by slave host(centos2) controllers  to connect on the domain controller. I create a user named **centos2**.
 
 4. Start The Master
 
@@ -100,38 +98,39 @@ The template **host-master.xml** can be used aa an entry point:
 #### Host Controller Configuration  
 Host: centos2(192.168.56.104)
 
-Use the Slave Host.xml template:
-
-	cp host-slave.xml host.xml
+Use the host-slave.xml 
 
 To join a domain, a host controller configuration require 3 steps:
 1. the logical host name needs to be distinct
-	Edit domain/configuration/host.xml:
+	Edit domain/configuration/host-slave.xml :
 
-		<host xmlns="urn:jboss:domain:16.0" name='centos2_slave'>
+		<host xmlns="urn:jboss:domain:16.0" name='centos2'>
 
 2. Slave needs to know the password of the domain management user:
 
-	Edit host.xml: Use the password previousely created  in the domain controller: 
+	Edit host-slave.xml: Use the hashed password previousely created  in the domain controller: 
 
 		<security-realm name="ManagementRealm">
                 <server-identities>
                     <secret value="Y2hhbmdlaXQ="/>
                 </server-identities>
 
-3. the Host Controller needs to now the Domain Controller IP.   
+3. the Host Controller needs to now the Domain Controller name and IP.   
 
-	Edit host.xml:
+	Edit host-slave.xml :
 
 		<domain-controller>
         	....
-			<static-discovery name="primary" protocol="${jboss.domain.master.protocol:remote+http}" 
+			<static-discovery name="master" protocol="${jboss.domain.master.protocol:remote+http}" 
 				host="${jboss.domain.master.address}" port="${jboss.domain.master.port:9990}"/>
 
 		
 4. Start The Slave:
 
-	./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 0.0.0.0
+	./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 0.0.0.0 --host-config=host-slave.xml
+
+
+https://www.dbi-services.com/blog/jboss-eap-7-domain-configuration/
 
 
      
@@ -204,6 +203,8 @@ On **Domain**
 
 
 ###  Logging
+**logging.properties** : This is logging configuration is used when the server boots up until the logging subsystem kicks in.
+
 Standalone Server
 >./standalone/log/server.log
 
@@ -211,8 +212,10 @@ Standalone Server
 
 ## CLI
 ----------------------
+https://octopus.com/blog/using-the-wildfly-cli
+
 Intéractive mode
- > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990
+ > ./jboss-cli.sh  -c --controller=centos1:9990
  
 non-interactive mode  
 one command:
