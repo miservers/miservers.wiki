@@ -98,7 +98,9 @@ Do steps 1-3 in **host-master.xml** :
 #### Host Controller Configuration  
 Host: centos2(192.168.56.104) 
 
-To join a domain, a host controller configuration require 3 steps: Use  **host-slave.xml**
+To join a domain, a host controller configuration require 3 steps: 
+
+Do  steps 1-3 in  **host-slave.xml**:
 
 1. the logical host name needs to be distinct
 	
@@ -114,8 +116,6 @@ To join a domain, a host controller configuration require 3 steps: Use  **host-s
                 </server-identities>
 
 3. the Host Controller needs to now the Domain Controller name and IP.   
-
-	Edit host-slave.xml :
 
 		<domain-controller>
         	....
