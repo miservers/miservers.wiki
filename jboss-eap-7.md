@@ -130,6 +130,9 @@ Do  steps 1-3 in  **host-slave.xml**:
 
 https://www.dbi-services.com/blog/jboss-eap-7-domain-configuration/
 
+## Management Tasks
+----------------------
+### Start/Stop Servers in Managed Domain
 
      
 ## Configuration
