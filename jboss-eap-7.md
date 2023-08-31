@@ -49,7 +49,7 @@ Change Console Password: Enter the username you want to change the password
 	
 	./add-user.sh
 
-### CLI
+### CLI : Memos
 	./jboss-cli.sh --controller=centos1:9990 --connect
 
 ## Domain Setup
