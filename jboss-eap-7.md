@@ -229,7 +229,7 @@ multiple commands: comma separator
 
 
 ### Commands in Domain
-**Subsystems and Profiles**   
+- **Subsystems and Profiles**   
 The main diffence with the standalone, is that subsystems are not located in the root, but in a Profile.
 
 > [domain@centos1:9990 /] /profile=full/subsystem=datasources/data-source=ExampleDS:read-resource
