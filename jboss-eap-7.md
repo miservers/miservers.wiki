@@ -232,10 +232,10 @@ multiple commands: comma separator
 - **Subsystems and Profiles**   
 The main diffence with the standalone, is that subsystems are not located in the root, but in a Profile.
 
-> [domain@centos1:9990 /] /profile=full/subsystem=datasources/data-source=ExampleDS:read-resource
+	> [domain@centos1:9990 /] /profile=full/subsystem=datasources/data-source=ExampleDS:read-resource
 
-**Start a Server**  
-> [domain@centos1:9990 /] /host=centos2/server=server-one:start
+- **Start a Server**  
+	> [domain@centos1:9990 /] /host=centos2/server=server-one:start
 
 ## Performance Tuning
 ----------------------
