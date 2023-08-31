@@ -215,6 +215,8 @@ Standalone Server
 ----------------------
 https://octopus.com/blog/using-the-wildfly-cli
 
+http://www.jtips.info/WildFly/CLI
+
 Intéractive mode
  > ./jboss-cli.sh  -c --controller=centos1:9990
  
@@ -225,6 +227,35 @@ one command:
 multiple commands: comma separator
 > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --commands="cd /core-service,ls"
 
+### Operation Request
+An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*.    
+
+Syntax  
+	> [/node-type=node-name (/node-type=node-name)*] : operation-name [( [parameter-name=parameter-value (,parameter-name=parameter-value)*] )]
+
+For example:
+
+	> /subsystem=logging/root-logger=ROOT:change-root-log-level(level=WARN)
+ 
+### TAB Completion
+Very very useful.
+
+### Available Operations
+To List all available operations on a node: **read-operation-names**  
+
+		[domain@centos1:9990 /] /host=centos2/server=server-one:read-operation-names
+		 	....
+		    "read-children-names",
+	        "read-children-resources",
+	        "read-operation-names",
+	        "read-resource",
+	        "read-resource-description",
+	        "start",
+			"kill",
+			"stop",
+	        "undefine-attribute",
+	        "write-attribute"
+
 ### Commands Standalone
 
 
@@ -234,8 +265,10 @@ The main diffence with the standalone, is that subsystems are not located in the
 
 	> [domain@centos1:9990 /] /profile=full/subsystem=datasources/data-source=ExampleDS:read-resource
 
-- **Start a Server**  
+- **Start/Stop a Server**  
 	> [domain@centos1:9990 /] /host=centos2/server=server-one:start
+Others Operations: stop, restart, reload, read-operation-names
+
 
 ## Performance Tuning
 ----------------------
