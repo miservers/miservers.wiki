@@ -225,6 +225,17 @@ one command:
 multiple commands: comma separator
 > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --commands="cd /core-service,ls"
 
+### Commands Standalone
+
+
+### Commands in Domain
+**Subsystems and Profiles**   
+The main diffence with the standalone, is that subsystems are not located in the root, but in a Profile.
+
+> [domain@centos1:9990 /] /profile=full/subsystem=datasources/data-source=ExampleDS:read-resource
+
+
+
 ## Performance Tuning
 ----------------------
 ### JVM Tuning 
