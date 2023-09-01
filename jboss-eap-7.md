@@ -257,7 +257,7 @@ To List all available operations on a node: **read-operation-names**
 	        "write-attribute"
 
 ### Commands Standalone
-
+  
 
 ### Commands in Domain
 - **Subsystems and Profiles**   
