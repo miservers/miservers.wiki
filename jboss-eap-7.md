@@ -242,14 +242,10 @@ http://www.jtips.info/WildFly/CLI
 Intéractive mode
  > ./jboss-cli.sh  -c --controller=centos1:9990
  
-non-interactive mode  
-one command:
- > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --command=ls
- 
-multiple commands: comma separator
+non-interactive mode: 
 > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --commands="cd /core-service,ls"
 
-There are two types to interact with the management interface:
+There are two types to interact with the management interface:  
 	- High Level [Commands](#commands)
 	- Low Level [Operation Requests](#operation-requests)
 
