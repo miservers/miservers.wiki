@@ -137,11 +137,33 @@ https://www.dbi-services.com/blog/jboss-eap-7-domain-configuration/
      
 ## Configuration
 ----------------------
-### Standalone
-- configuration/standalone.xml 
-  - ports: http/8080, management/9990.
-  - port-offset: default 0. for example, port-offset=100 gives http port 8180 et console 10090. 
-- configuration/standalone-ha.xml: use this configuration to have clustering.
+### Doamin Configuration Files
+
+- **domain.xml**
+	- Contains servers settings, profiles, subsystems, deplyments...
+	- Parsed by domain controller(master), but not by slave hosts controllers. A slave host controller gets its configurations from the remote domain controller when it registers with it.
+
+- **host-master.xml**  
+	It specifies that a host controller should become a domain controller(Master). No servers will be started by the domain controller(recommended in Production).  
+
+	> $ bin/domain.sh --host-config=host-master.xml
+
+- **host-slave.xml**  
+	It specifies that a host controller should become a Secondary host controller(Slave). It should register with a remote domain controller. This configurartion specifies how many servers to launch, and  what server groups they belong to.   
+
+	> $ bin/domain.sh --host-config=host-slave.xml
+
+- **host.xml**  
+	Don't use it, use the two above config files.
+
+
+### Standalone Configuration Files
+- **standalone.xml**   
+	- ports: http/8080, management/9990.
+	- port-offset: default 0. for example, port-offset=100 gives http port 8180 et console 10090. 
+
+- **standalone-ha.xml**   
+	use this configuration to have clustering.
 	
 Run the standalone with a specefic config file
  >./standalone.sh -c standalone-ha.xml
@@ -227,7 +249,16 @@ one command:
 multiple commands: comma separator
 > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --commands="cd /core-service,ls"
 
-### Operation Request
+There are two types to interact with the management interface:
+	- High Level [Commands](#commands)
+	- Low Level [Operation Requests](#operation-requests)
+	
+### Commands
+[domain@centos1:9990 /] help --commands
+		deployment-info batch deploy deployment-info  deploy-file undeploy cd shutdown connect 
+		data-source xa-data-source reload quit info ...
+
+### Operation Requests
 An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*.    
 
 Syntax  
@@ -257,7 +288,7 @@ To List all available operations on a node: **read-operation-names**
 	        "write-attribute"
 
 ### Commands Standalone
-  
+
 
 ### Commands in Domain
 - **Subsystems and Profiles**   
