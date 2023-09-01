@@ -260,9 +260,8 @@ High level interactive mode with management interface.
 Low level interactive mode with management interface.
 
 An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*.    
-
-Syntax  
-	> [/node-type=node-name (/node-type=node-name)*] : operation-name [( [parameter-name=parameter-value (,parameter-name=parameter-value)*] )]
+ 
+> [/node-type=node-name (/node-type=node-name)*] : operation-name [( [parameter-name=parameter-value (,parameter-name=parameter-value)*] )]
 
 For example:
 
