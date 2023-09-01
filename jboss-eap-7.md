@@ -252,13 +252,17 @@ multiple commands: comma separator
 There are two types to interact with the management interface:
 	- High Level [Commands](#commands)
 	- Low Level [Operation Requests](#operation-requests)
-	
+
 ### Commands
-[domain@centos1:9990 /] help --commands
+High level interactive mode with management interface.
+
+	[domain@centos1:9990 /] help --commands
 		deployment-info batch deploy deployment-info  deploy-file undeploy cd shutdown connect 
 		data-source xa-data-source reload quit info ...
 
 ### Operation Requests
+Low level interactive mode with management interface.
+
 An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*.    
 
 Syntax  
