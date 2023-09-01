@@ -246,6 +246,7 @@ non-interactive mode:
 > ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --commands="cd /core-service,ls"
 
 There are two types to interact with the management interface:  
+
 	- High Level [Commands](#commands)
 	- Low Level [Operation Requests](#operation-requests)
 
