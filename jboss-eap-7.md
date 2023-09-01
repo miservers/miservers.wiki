@@ -259,13 +259,13 @@ High level interactive mode with management interface.
 ### Operation Requests
 Low level interactive mode with management interface.
 
-An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*.    
+An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*:      
  
 > [/node-type=node-name (/node-type=node-name)*] : operation-name [( [parameter-name=parameter-value (,parameter-name=parameter-value)*] )]
 
-For example:
+For example:  
 
-	> /subsystem=logging/root-logger=ROOT:change-root-log-level(level=WARN)
+> /subsystem=logging/root-logger=ROOT:change-root-log-level(level=WARN)
  
 ### TAB Completion
 Very very useful.
