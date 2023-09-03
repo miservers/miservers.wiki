@@ -1,3 +1,6 @@
+**Table Of Contents**
+- [Systemd](#systemd)
+- [SysV](#sysv)
 
 ## Systemd
 Ubuntu 20.04
@@ -36,7 +39,7 @@ A Service is defined as **Unit**. Unit files end with **.service**
 | # journalctl -p err                         | By Level               |
 
 
-## Systemd Commands
+### Systemd Commands
 
 | Command             			| Description                       |
 | ------------------------------| ----------------------------------|
@@ -47,7 +50,7 @@ A Service is defined as **Unit**. Unit files end with **.service**
 | # systemctl disable tomcat  	|  Disable a Service  				|
 
 
-##  Creating a New Service (Tomcat)
+###  Creating a New Service (Tomcat)
 
 1. Create The Unit : **/etc/systemd/system/tomcat.service**
 
@@ -112,4 +115,13 @@ Other Commands:
 ### Documentation
 - https://www.freedesktop.org/software/systemd/man/systemd.service.html
 
+
+## SysV
+Liste of all enabled services(sysV, level 4)  
+    $ ll /etc/rc4.d
+
+Enable/Disable a service (System V)  
+    $ update-rc.d mysql enable|disable
+  
+Enable will create a symlink in /etc/rc4.d/S02mysql -> ../init.d/mysql
 

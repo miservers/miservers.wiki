@@ -265,13 +265,13 @@ An Operation request basiquely consists of three parts: *address*, *operation na
 
 For example:  
 
-> /subsystem=logging/root-logger=ROOT:change-root-log-level(level=WARN)
+> /profile=full/subsystem=logging/root-logger=ROOT:write-attribute(name=level, value=INFO)
  
 ### TAB Completion
 Very very useful.
 
-### Available Operations
-To List all available operations on a node: **read-operation-names**  
+### Main Operations
+**read-operation-names** : List all available operations on a node  
 
 		[domain@centos1:9990 /] /host=centos2/server=server-one:read-operation-names
 		 	....
@@ -285,6 +285,20 @@ To List all available operations on a node: **read-operation-names**
 			"stop",
 	        "undefine-attribute",
 	        "write-attribute"
+
+**read-resource**: Display attributes/values of a resource  
+
+		[domain@centos1:9990 /] /server-group=main-server-group:read-resource
+			{
+			"profile" => "full",
+	         "socket-binding-default-interface" => undefined,
+	        "socket-binding-port-offset" => 0,
+	        "deployment" => {"jboss-as-helloworld.war" => undefined},
+	       
+**write-attribute** : Modify an attribute value.
+
+		[domain@centos1:9990 /] /server-group=main-server-group:write-attribute(name=socket-binding-port-offset, value=100)
+
 
 ### Commands Standalone
 

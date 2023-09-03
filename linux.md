@@ -1,3 +1,10 @@
+**Table Of Contents**
+- [Linux Admin](#linux-admin)
+- [Perfoemances](#perfoemances)
+- [SSH](#ssh)
+- [VI](#vi)
+- [NFS](#nfs)
+
 ## Linux Admin
 
 Shortcuts:
@@ -88,22 +95,6 @@ For root:
 	
 	
 
-## Hardware Infos
-
-  lscpu : report CPU infos
-  lshw  : report all hardwares
-  lspci : all hardware connected to the PCI bus.
-
-
-## Services
-Liste of all enabled services(sysV, level 4)  
-    $ ll /etc/rc4.d
-
-Enable/Disable a service (System V)  
-    $ update-rc.d mysql enable|disable
-  
-Enable will create a symlink in /etc/rc4.d/S02mysql -> ../init.d/mysql
-
 
 ## Perfoemances
 
@@ -190,7 +181,23 @@ vi: Terminal too wide
 
 	# stty columns 160
 
-	
+
+## NFS
+NFS Server : CentOS 7  
+NFS Client : Ubuntu 20.04  
+
+### NFS Server
+Install the NFS Server
+
+	$ yum install nfs-utils nfs-utils-lib
+
+Enable Service
+
+	$ systemctl enable --now rpcbind
+	$ systemctl enable --now nfs
+
+
+
 ## Miscs
 
 APT with Proxy
@@ -210,15 +217,3 @@ rm: cannot remove 'MQServer7': Operation not permitted
     chattr -i -a  MQServer7
     lsattr -a  MQServer7   
 
-
-## Refs
-
-- IEEE std utilities : https://en.m.wikipedia.org/wiki/List_of_Unix_commands
-- Bash tuto:
-  https://linuxconfig.org/bash-scripting-tutorial  
-- References Linux
-  https://linuxconfig.org
-  kernel.org
-- Forum/Question
-  http://stackoverflow.com
-  

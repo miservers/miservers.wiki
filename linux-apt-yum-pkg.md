@@ -1,5 +1,10 @@
+**Table of Contents**
+- [Apt](#apt)
+- [Dpkg](#dpkg)
+- [Yum](#yum)
 
-### apt
+
+### Apt
 
 debian package managment. apt-get is dpkg top couch  
 
@@ -20,7 +25,7 @@ debian package managment. apt-get is dpkg top couch
 
     echo 'Acquire::Languages "none";' >> /etc/apt/apt.conf.d/99translations
 
-### dpkg
+### Dpkg
 
 dpkg: https://www.cyberciti.biz/howto/question/linux/dpkg-cheat-sheet.php  
 
@@ -40,7 +45,15 @@ dpkg: https://www.cyberciti.biz/howto/question/linux/dpkg-cheat-sheet.php
 	apt install <package-name>=<version-number>
 ```
 
-### Misc commands
+**Misc commands**
 
     dpkg -l libgtk[0-9]* | grep ^i  ; search in installed
 
+
+### Yum
+
+	$ yum install [package-name]
+	$ yum remove [package-name]
+	$ yum list available
+	$ yum list installed
+	$ yum list installed | grep nfs
