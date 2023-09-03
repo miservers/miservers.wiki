@@ -186,7 +186,8 @@ vi: Terminal too wide
 NFS Server : CentOS 7  
 NFS Client : Ubuntu 20.04  
 
-### NFS Server
+**NFS Server Configuration**  
+
 Install the NFS Server
 
 	$ yum install nfs-utils nfs-utils-lib
@@ -196,7 +197,32 @@ Enable Service
 	$ systemctl enable --now rpcbind
 	$ systemctl enable --now nfs
 
+Edit **/etc/exports** 
 
+	/opt       192.168.56.1(rw,sync,no_root_squash)
+
+Apply 
+
+	$ exportfs -a
+
+Show exports
+
+	showmount -e
+
+For testing???
+
+	systemctl stop firewalld
+
+**NFS Client**
+
+	$ apt install nfs-common
+	$ mkdir /mnt/centos2_opt
+	$ mount centos2:/opt /mnt/centos2_opt
+
+
+
+
+	
 
 ## Miscs
 

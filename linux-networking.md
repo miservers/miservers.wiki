@@ -1,5 +1,11 @@
 Env. Ubuntu 20.04, Centos 7
 
+### Memos
+Wich IP is pinging me?
+
+	$ tcpdump -n -i enp0s8 icmp and icmp[icmptype]=icmp-echo
+
+
 ### IP vs Ifconfig
 IP is a replacement for ifconfig command. IP command is orginazed on two layers: Link Layer(**ip link**), IP Layer(**ip a**).
 
