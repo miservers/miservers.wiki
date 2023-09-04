@@ -216,6 +216,7 @@ For testing???
 **NFS Client**
 
 	$ apt install nfs-common
+	
 	$ mkdir /mnt/centos2_opt
 	$ mount centos2:/opt /mnt/centos2_opt
 
