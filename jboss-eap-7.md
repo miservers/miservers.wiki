@@ -4,13 +4,13 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 - [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
 - [QuickStart](#quickstart)
 - [Domain Setup](#domain-setup)
+- [Application deployment](#application-deployment)
 - [Configuration](#configuration)
 	- [Doamin Configuration Files](#doamin-configuration-files)
 	- [Standalone Configuration Files](#standalone-configuration-files)
 	- [Modules](#modules)
 	- [JDBC Driver](#jdbc-driver)
 	- [Data Sources](#data-sources)
-	- [Application deployment](#application-deployment)
 	- [Logging](#logging)
 - [CLI](#cli)
 - [Performance Tuning](#performance-tuning)
@@ -137,9 +137,27 @@ Do  steps 1-3 in  **host-slave.xml**:
 
 https://www.dbi-services.com/blog/jboss-eap-7-domain-configuration/
 
-## Management Tasks
-----------------------
-### Start/Stop Servers in Managed Domain
+
+## Application deployment 
+--------------------------------
+**Managed Domain**
+
+Deploy/Undeploy.
+
+	[domain@centos1:9990 /] deploy --server-groups=myapp-server-group /opt/helloworld-jboss.war 
+	[domain@centos1:9990 /] undeploy --server-groups=myapp-server-group helloworld-jboss.war 
+
+Deployment Status:
+
+	[domain@centos1:9990 /] /server-group=myapp-server-group/deployment=helloworld-jboss.war:read-resource
+
+
+**Standalone server**
+
+	[standalone@centos1:9990 /] deploy /opt/jboss-as-helloworld.war
+	
+	[standalone@centos1:9990 /] undeploy jboss-as-helloworld.war
+
 
      
 ## Configuration
@@ -220,16 +238,6 @@ Remove a Data source
 	data-source remove --name=PostgresDS
 
 	reload
-
-### Application deployment 
-
-On **Standalone server**
-
-	[standalone@centos1:9990 /] deploy /opt/jboss-as-helloworld.war
-	
-	[standalone@centos1:9990 /] undeploy jboss-as-helloworld.war
-
-On **Domain**
 
 
 ###  Logging
