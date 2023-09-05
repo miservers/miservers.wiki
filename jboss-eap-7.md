@@ -1,7 +1,6 @@
 These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 **Table Of Contents**
-- [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
 - [QuickStart](#quickstart)
 - [Domain Setup](#domain-setup)
 - [Application deployment](#application-deployment)
@@ -18,23 +17,11 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 	- [JConsole](#jconsole)
 - [Security](#security)
 	- [RBAC](#rbac)
-
-## 1 Jboss EAP, Wildfly and JBoss AS Versions
-
-| JBoss EAP  | Wildfly | JBoss AS (Old)|
-|------------|---------|---------------|
-| 8.0 Beta   | 27      | -             |
-| 7.4        | 23      | -             |
-| 7.3        | 18      | -             |
-| 7.0        | 10      | -             |
-| 6.4        | -       | 7.5           |
-| 6.0        | -       | 7.1           |
-| 5.x        | -       | 5.y           |
-| 4.x        | -       | 4.y           |
+- [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
 
 
-**QuickStart**
---------------------------------
+## QuickStart
+-------------------
 ### Standalone: Start/Stop
 Start: Standalone Mode
 >./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
@@ -369,7 +356,7 @@ Below configurations can be done on the [Console > Runtime]()
 
 
 ### JConsole
-/!\ Don't use JDK Jconsole, use EAP_HOME/bin/jconsole.sh
+:exclamation: Don't use JDK Jconsole, use EAP_HOME/bin/jconsole.sh
 
 Standalone:
 
@@ -410,4 +397,17 @@ Create Users:
 
 Use Console : Heading 'Access Control'. Password is named Realm.
 
+
+## Jboss EAP, Wildfly and JBoss AS Versions
+
+| JBoss EAP  | Wildfly | JBoss AS (Old)|
+|------------|---------|---------------|
+| 8.0 Beta   | 27      | -             |
+| 7.4        | 23      | -             |
+| 7.3        | 18      | -             |
+| 7.0        | 10      | -             |
+| 6.4        | -       | 7.5           |
+| 6.0        | -       | 7.1           |
+| 5.x        | -       | 5.y           |
+| 4.x        | -       | 4.y           |
 
