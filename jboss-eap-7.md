@@ -316,12 +316,25 @@ Others Operations: stop, restart, reload, read-operation-names
 
 ## Performance Tuning
 ----------------------
-### JVM Tuning 
-Standalone : standalone.conf
+### JVM Parameters 
+**Domain**  
+JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.
+
+- JVM Setting for a Server Group: **domain.xml**
+All servers of this group inherit these setting.   
+```xml
+	<server-group name="myapp-server-goup" profile="full">
+            <jvm name="default">
+                <heap size="128m" max-size="512m"/>
+            </jvm>
+```
+
+
+**Standalone** : standalone.conf
 
 	 JAVA_OPTS="-Xms1024m -Xmx1024m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m
 
-Domain: TODO
+
 
 
 ### JConsole
