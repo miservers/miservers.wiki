@@ -17,9 +17,8 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 	- [JConsole](#jconsole)
 7. [Security](#7-security)
 	- [RBAC](#rbac)
-8.[Miscs](#8-miscs)
-	- [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
-
+8. [Miscs](#8-miscs)
+	
 
 **1. QuickStart**
 -------------------------------------------------
