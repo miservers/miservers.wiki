@@ -328,7 +328,7 @@ Others Operations: stop, restart, reload, read-operation-names
 JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.
 
 - JVM Setting for a Server Group: **domain.xml**  
-  All servers of this group inherit these setting.   
+  All servers of this group inherit these settings.   
 	```xml
 	<server-group name="myapp-server-goup" profile="full">
         <jvm name="default">
@@ -337,7 +337,7 @@ JVM setting can be defined on different scope: For a Server Group, for a host, o
 	```
 
 - JVM Setting for a host: **host-slave.xml**   
-  These setting will be used if no setting are defined for the server group and for the server.   
+  These settings will be used if no setting are defined for the server group and for the server.   
 	```xml
 	<jvms>
         <jvm name="default">
@@ -345,7 +345,7 @@ JVM setting can be defined on different scope: For a Server Group, for a host, o
 	```
 
 - JVM Setting for a specific server: **host-slave.xml**    
-  If defined, these setting have priority.     
+  If defined, these settings have priority.     
 	```xml
     <server name="srv1" group="myapp-server-goup" auto-start="false">
         <jvm name="default">
