@@ -251,14 +251,14 @@ There are two types to interact with the management interface:
  - High Level [Commands](#commands)
  - Low Level [Operation Requests](#operation-requests)
 
-### Commands
+### 5.1 Commands
 High level interactive mode with management interface.
 
 	[domain@centos1:9990 /] help --commands
 		deployment-info batch deploy deployment-info  deploy-file undeploy cd shutdown connect 
 		data-source xa-data-source reload quit info ...
 
-### Operation Requests
+### 5.2 Operation Requests
 Low level interactive mode with management interface.
 
 An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*:      
@@ -269,10 +269,10 @@ For example:
 
 > /profile=full/subsystem=logging/root-logger=ROOT:write-attribute(name=level, value=INFO)
  
-### TAB Completion
+### 5.3 TAB Completion
 Very very useful.
 
-### Main Operations
+### 5.4 Main Operations
 **read-operation-names** : List all available operations on a node  
 
 		[domain@centos1:9990 /] /host=centos2/server=server-one:read-operation-names
@@ -302,10 +302,10 @@ Very very useful.
 		[domain@centos1:9990 /] /server-group=main-server-group:write-attribute(name=socket-binding-port-offset, value=100)
 
 
-### Commands Standalone
+### 5.5 Commands Standalone
+TODO
 
-
-### Commands in Domain
+### 5.6 Commands in Domain
 - **Subsystems and Profiles**   
 The main diffence with the standalone, is that subsystems are not located in the root, but in a Profile.
 
