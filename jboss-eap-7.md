@@ -1,7 +1,7 @@
 These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 **Table Of Contents**
-- [QuickStart](#quickstart)
+- [1. QuickStart](#1-quickstart)
 - [Domain Setup](#domain-setup)
 - [Application deployment](#application-deployment)
 - [Configuration](#configuration)
@@ -20,7 +20,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 - [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
 
 
-**QuickStart**
+**1. QuickStart**
 -------------------------------------------------
 
 ### Standalone: Start/Stop
