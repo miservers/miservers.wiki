@@ -5,18 +5,18 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 2. [Domain Setup](#2-domain-setup)
 3. [Application deployment](#3-application-deployment)
 4. [Configuration](#4-configuration)
-	- [Doamin Configuration Files](#doamin-configuration-files)
-	- [Standalone Configuration Files](#standalone-configuration-files)
-	- [Modules](#modules)
-	- [JDBC Driver](#jdbc-driver)
-	- [Data Sources](#data-sources)
-	- [Logging](#logging)
+	- [Doamin Configuration Files](#41-doamin-configuration-files)
+	- [Standalone Configuration Files](#42-standalone-configuration-files)
+	- [Modules](#43-modules)
+	- [JDBC Driver](#44-jdbc-driver)
+	- [Data Sources](#45-ata-sources)
+	- [Logging](#46-logging)
 5. [CLI](#5-cli)
 6. [Performance Tuning](#6-performance-tuning)
-	- [JVM Setting](#jvm-settings)
-	- [JConsole](#jconsole)
+	- [JVM Setting](#61-jvm-settings)
+	- [JConsole](#62-jconsole)
 7. [Security](#7-security)
-	- [RBAC](#rbac)
+	- [RBAC](#71-rbac)
 8. [Miscs](#8-miscs)
 	
 
@@ -149,7 +149,7 @@ Deployment Status:
      
 **4. Configuration**
 ----------------------------------------
-### Doamin Configuration Files
+### 4.1 Doamin Configuration Files
 
 - **domain.xml**
 	- Contains servers settings, profiles, subsystems, deplyments...
@@ -169,7 +169,7 @@ Deployment Status:
 	Don't use it, use the two above config files.
 
 
-### Standalone Configuration Files
+### 4.2 Standalone Configuration Files
 - **standalone.xml**   
 	- ports: http/8080, management/9990.
 	- port-offset: default 0. for example, port-offset=100 gives http port 8180 et console 10090. 
@@ -180,7 +180,7 @@ Deployment Status:
 Run the standalone with a specefic config file
  >./standalone.sh -c standalone-ha.xml
 
-### Modules
+### 4.3 Modules
 1. Add a Module with CLI
 
 		./jboss-cli.sh --controller=centos1:9990 --connect
@@ -194,7 +194,7 @@ The jar is copied into **modules/org/postgresql/main/**
 
 		module remove --name=org.postgresql
 
-### JDBC Driver
+### 4.4 JDBC Driver
 Add a JDBC Driver as a Module(Recommended) using CLI:
 
 	module add --name=org.postgresql --resources=~/postgresql-42.6.0.jar 
@@ -205,7 +205,7 @@ Add a JDBC Driver as a Module(Recommended) using CLI:
 							driver-class-name=org.postgresql.Driver)
 
 
-### Data Sources	 
+### 4.5 Data Sources	 
 Using Console, Easy. You can Test It!
 
 Using CLI
@@ -227,7 +227,7 @@ Remove a Data source
 	reload
 
 
-###  Logging
+###  4.6 Logging
 **logging.properties** : This is logging configuration is used when the server boots up until the logging subsystem kicks in.
 
 Standalone Server
@@ -318,7 +318,7 @@ Others Operations: stop, restart, reload, read-operation-names
 
 **6. Performance Tuning**
 -----------------------------------------------
-### JVM Settings 
+### 6.1 JVM Settings 
 **Domain**  
 JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.  
 Below configurations can be done on the [Console > Runtime]()  
@@ -356,7 +356,7 @@ Below configurations can be done on the [Console > Runtime]()
 
 
 
-### JConsole
+### 6.2 JConsole
 :exclamation: Don't use JDK Jconsole, use EAP_HOME/bin/jconsole.sh
 
 Standalone:
@@ -369,11 +369,11 @@ Standalone:
 	> service:jmx:http-remoting-jmx://192.168.56.103:9990
 
 
-### VisualVM
+### 6.3 VisualVM
 
 **7. Security**
 ----------------------
-### RBAC
+### 7.1 RBAC
 
 RBAC i an access control provider that gives you the possiblity to map users and groups to roles(administrator, Monitor,etc). The Default "simple" access control don't permit that. 
 
