@@ -327,7 +327,7 @@ Others Operations: stop, restart, reload, read-operation-names
 **Domain**  
 JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.
 
-- JVM Setting for a Server Group: **domain.xml**
+- JVM Setting for a Server Group: **domain.xml**  
 All servers of this group inherit these setting.   
 ```xml
 	<server-group name="myapp-server-goup" profile="full">
