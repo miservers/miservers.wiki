@@ -326,7 +326,7 @@ Others Operations: stop, restart, reload, read-operation-names
 ### JVM Settings 
 **Domain**  
 JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.  
-Below configurations can be done on the **Console > Runtime**  
+Below configurations can be done on the [Console > Runtime]  
 
 - JVM Setting for a Server Group: **domain.xml**  
   All servers of this group inherit these settings.   
