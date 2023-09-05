@@ -20,8 +20,9 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 - [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
 
 
-## QuickStart
--------------------
+**QuickStart**
+-------------------------------------------------
+
 ### Standalone: Start/Stop
 Start: Standalone Mode
 >./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
