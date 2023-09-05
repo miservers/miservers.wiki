@@ -19,7 +19,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 - [Security](#security)
 	- [RBAC](#rbac)
 
-### Jboss EAP, Wildfly and JBoss AS Versions
+## 1 Jboss EAP, Wildfly and JBoss AS Versions
 
 | JBoss EAP  | Wildfly | JBoss AS (Old)|
 |------------|---------|---------------|
@@ -33,9 +33,8 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 | 4.x        | -       | 4.y           |
 
 
-
-## QuickStart
-----------------------
+**QuickStart**
+--------------------------------
 ### Standalone: Start/Stop
 Start: Standalone Mode
 >./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
