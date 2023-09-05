@@ -1,23 +1,24 @@
 These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 **Table Of Contents**
-- [1. QuickStart](#1-quickstart)
-- [Domain Setup](#domain-setup)
-- [Application deployment](#application-deployment)
-- [Configuration](#configuration)
+1. [QuickStart](#1-quickstart)
+2. [Domain Setup](#2-domain-setup)
+3. [Application deployment](#application-deployment)
+4. [Configuration](#4-configuration)
 	- [Doamin Configuration Files](#doamin-configuration-files)
 	- [Standalone Configuration Files](#standalone-configuration-files)
 	- [Modules](#modules)
 	- [JDBC Driver](#jdbc-driver)
 	- [Data Sources](#data-sources)
 	- [Logging](#logging)
-- [CLI](#cli)
-- [Performance Tuning](#performance-tuning)
+5. [CLI](#5-cli)
+6. [Performance Tuning](#6-performance-tuning)
 	- [JVM Setting](#jvm-settings)
 	- [JConsole](#jconsole)
-- [Security](#security)
+7. [Security](#7-security)
 	- [RBAC](#rbac)
-- [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
+8.[Miscs](#8-miscs)
+	- [Jboss EAP, Wildfly and JBoss AS Versions](#jboss-eap-wildfly-and-jboss-as-versions)
 
 
 **1. QuickStart**
@@ -46,8 +47,8 @@ Change Console Password: Enter the username you want to change the password
 ### CLI : Memos
 	./jboss-cli.sh --controller=centos1:9990 --connect
 
-## Domain Setup
------------------------------------ 
+**2. Domain Setup**
+------------------------------------------------------ 
 A **Domain** consists of a domain controller, host controllers, server groups per host.
 
 A **server group** is a set of server instances, and are managed and configured as one. each server in a group shares the same configuration and deplyments.
@@ -125,7 +126,7 @@ Do  steps 1-3 in  **host-slave.xml**:
 https://www.dbi-services.com/blog/jboss-eap-7-domain-configuration/
 
 
-## Application deployment 
+**3. Application deployment** 
 --------------------------------
 **Managed Domain**
 
@@ -147,8 +148,8 @@ Deployment Status:
 
 
      
-## Configuration
-----------------------
+**4. Configuration**
+----------------------------------------
 ### Doamin Configuration Files
 
 - **domain.xml**
@@ -235,7 +236,7 @@ Standalone Server
 
 
 
-## CLI
+**5. CLI**
 ----------------------
 https://octopus.com/blog/using-the-wildfly-cli
 
@@ -316,8 +317,8 @@ The main diffence with the standalone, is that subsystems are not located in the
 Others Operations: stop, restart, reload, read-operation-names
 
 
-## Performance Tuning
-----------------------
+**6. Performance Tuning**
+-----------------------------------------------
 ### JVM Settings 
 **Domain**  
 JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.  
@@ -371,7 +372,7 @@ Standalone:
 
 ### VisualVM
 
-## Security
+**7. Security**
 ----------------------
 ### RBAC
 
@@ -398,8 +399,9 @@ Create Users:
 
 Use Console : Heading 'Access Control'. Password is named Realm.
 
-
-## Jboss EAP, Wildfly and JBoss AS Versions
+**8. Miscs**
+--------------------------------------------------
+### Jboss EAP, Wildfly and JBoss AS Versions
 
 | JBoss EAP  | Wildfly | JBoss AS (Old)|
 |------------|---------|---------------|
