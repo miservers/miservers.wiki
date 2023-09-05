@@ -329,12 +329,12 @@ JVM setting can be defined on different scope: For a Server Group, for a host, o
 
 - JVM Setting for a Server Group: **domain.xml**  
 All servers of this group inherit these setting.   
-```xml
-	<server-group name="myapp-server-goup" profile="full">
+	```xml
+		<server-group name="myapp-server-goup" profile="full">
             <jvm name="default">
                 <heap size="128m" max-size="512m"/>
             </jvm>
-```
+	```
 
 
 **Standalone** : standalone.conf
