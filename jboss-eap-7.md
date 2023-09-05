@@ -5,6 +5,13 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 - [QuickStart](#quickstart)
 - [Domain Setup](#domain-setup)
 - [Configuration](#configuration)
+	- [Doamin Configuration Files](#)
+	- [Standalone Configuration Files](#)
+	- [Modules](#)
+	- [JDBC Driver](#)
+	- [Data Sources](#)
+	- [Application deployment](#)
+	- [Logging](#)
 - [CLI](#cli)
 - [Performance Tuning](#performance-tuning)
 	- [JVM Setting](#jvm-settings)
@@ -66,7 +73,7 @@ This config example, we have hosts:
 - centos1(192.168.56.103) : domain controller host(master). 
 - centos2(192.168.56.104) : slave server host.
 
-#### Domain Controller Configuration
+### Domain Controller Configuration
 Host : centos1(192.168.56.103) 
 
 Do steps 1-3 in **host-master.xml** :
@@ -95,7 +102,7 @@ Do steps 1-3 in **host-master.xml** :
 
 	./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
 
-#### Host Controller Configuration  
+### Host Controller Configuration  
 Host: centos2(192.168.56.104) 
 
 To join a domain, a host controller configuration require 3 steps: 
@@ -182,7 +189,7 @@ The jar is copied into **modules/org/postgresql/main/**
 
 		module remove --name=org.postgresql
 
-### Driver JDBC
+### JDBC Driver
 Add a JDBC Driver as a Module(Recommended) using CLI:
 
 	module add --name=org.postgresql --resources=~/postgresql-42.6.0.jar 
