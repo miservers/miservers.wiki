@@ -7,7 +7,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 - [Configuration](#configuration)
 - [CLI](#cli)
 - [Performance Tuning](#performance-tuning)
-	- [JVM Tuning](#jvm-tuning)
+	- [JVM Setting](#jvm-settings)
 	- [JConsole](#jconsole)
 - [Security](#security)
 	- [RBAC](#rbac)
@@ -316,7 +316,7 @@ Others Operations: stop, restart, reload, read-operation-names
 
 ## Performance Tuning
 ----------------------
-### JVM Parameters 
+### JVM Settings 
 **Domain**  
 JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.
 
