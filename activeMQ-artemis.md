@@ -1,0 +1,49 @@
+ActiveMQ (Artemis) is a message brocker for exchanging messages between applications.  
+
+Old Version : ActiveMQ   
+New Version : Artemis
+
+Environment: Apache Artemis 2.30
+
+
+### Create ActiveMQ Artemis instance
+
+ 	$ ./artemis create --http-host 192.168.56.103 /opt/activemq-artemis/myBroker
+
+### Help
+
+	$ ./artemis --help
+	$ ./artemis help create
+
+### Start the Brocker
+
+	$ /opt/activemq-artemis/myBroker/bin/artemis run
+
+### Artemis Console 
+
+	http://192.168.56.103:8161/console
+
+### Send Messages
+
+	$ ./artemis producer --destination demoQueue2 --message "TEST2" --url tcp://192.168.56.103:61616  --user admin --password admin
+
+Producers
+
+![](images/artemis-producers.png)
+
+### Examples of JMS Client:
+
+	$ cd INSTALL_DIR/examples/features/standard/queue
+	$ mvn install
+
+
+mvn verify -PnoServer
+
+How To run Artemis Examples:
+
+	https://activemq.apache.org/components/artemis/documentation/latest/examples.html
+
+
+
+
+

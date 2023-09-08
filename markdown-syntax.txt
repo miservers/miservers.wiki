@@ -40,6 +40,21 @@ https://www.markdownguide.org/hacks
         </jvm>
 	```
 
+*** Headings
+
+## Heading level 2
+
+Or:
+
+**Heading level 2**
+-------------------------------
+
+# Heading level 1
+
+Or :
+
+**Heading level 1**
+=================================
 
 *** Code
 ```xml

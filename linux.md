@@ -72,17 +72,6 @@ Run 100000 requests, 100 ones at time:
     nohup command > /dev/null 2>&1 &
 	nohup sh -c standalone.sh -c clustered.xml > /dev/null 2>&1 &
 
-**Crontab**
-> Cron search jobs in:  /var/spool/cron/crontabs, /etc/cron.d, /etc/crontab
-
-For a user:
-
-    crontab -u username -l
-
-For root:
-
-	crontab  -l
-
 **Recover deleted file(currently used by a process)**
  
     nohup tail -c +0 -f /proc/8827/fd/120 > catalina.out&
@@ -93,6 +82,16 @@ For root:
     openssl rand -base64 32
 	
 	
+### Crontab
+Create/Edit a job evry 5 minutes:  
+
+	$ crontab -e
+
+	5 * * * * ~/magOS.wiki/commit.sh
+
+List of current user jobs:
+
+	$ crontab  -l
 	
 
 

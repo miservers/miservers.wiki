@@ -1,8 +1,9 @@
 **Table Of Contents**
   - [Bash Scripts](#bash-scripts)
 
-## Bash Scripts
+**Bash Scripts**
 -------------------------------
+
 ### Select
 ```
   #!/bin/bash

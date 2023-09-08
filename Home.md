@@ -14,18 +14,16 @@ App Servers
 - [Jboss EAP 7](jboss-eap-7)
 - [Jboss v4, v5, v6](jboss4.5.6)  
 - [Weblogic](weblogic)
-- [](websphereMQ)
 
 Web Servers
 ---------------------
 
 - [Apache](apache)
 - [Apache Dev](apache-dev)
-- []()	
-- []()
-- []()
-- []()
-- []()
+
+Middleware
+---------------------
+- [Activemq Artemis](./activeMQ-artemis.md)	
 
 
 Linux & Unix
@@ -50,19 +48,15 @@ Data Base
 - [Mysql](mysql)
 - [Postgresql](postgresql)	
 
-Scripts
+Scripting
 ---------------------
 
-- []()
-- []()
-- []()	
+- [Bash](./bash.md)
 
 
 Developpement
 ---------------------
 
 - []()
-- []()
-- []()	
 
 
