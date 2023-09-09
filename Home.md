@@ -23,7 +23,7 @@ Web Servers
 
 Middleware
 ---------------------
-- [Activemq Artemis](./activeMQ-artemis.md)	
+- [ActiveMQ Artemis](activeMQ-artemis)	
 
 
 Linux & Unix
@@ -51,7 +51,7 @@ Data Base
 Scripting
 ---------------------
 
-- [Bash](./bash.md)
+- [Bash](bash)
 
 
 Developpement

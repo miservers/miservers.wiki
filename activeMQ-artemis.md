@@ -25,7 +25,8 @@ Environment: Apache Artemis 2.30
 
 ### Send Messages
 
-	$ ./artemis producer --destination demoQueue2 --message "TEST2" --url tcp://192.168.56.103:61616  --user admin --password admin
+	$ ./artemis producer --destination demoQueue3  --message-count 10 --url tcp://192.168.56.103:61616  --user admin --password admin
+
 
 Producers
 
