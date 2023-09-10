@@ -1,6 +1,5 @@
 Production
 ---------------------
-
 - [Production](production)
 - [Load-balancing](load-balancing)
 - [Jmeter](jmeter)	
@@ -9,7 +8,6 @@ Production
 
 App Servers
 ---------------------
-	
 - [Tomcat](tomcat)
 - [Jboss EAP 7](jboss-eap-7)
 - [Jboss v4, v5, v6](jboss4.5.6)  
@@ -17,7 +15,6 @@ App Servers
 
 Web Servers
 ---------------------
-
 - [Apache](apache)
 - [Apache Dev](apache-dev)
 
@@ -25,10 +22,13 @@ Middleware
 ---------------------
 - [ActiveMQ](activeMQ)	
 
+JVM
+---------------------
+- [JVM](jvm)
+- [JVM Implementation](jvm-implementation)
 
 Linux & Unix
 ---------------------
-
 - [Linux](linux)
 - [Unix](unix)
 - [Networking](linux-networking)
@@ -43,20 +43,18 @@ Linux & Unix
 
 Data Base
 ---------------------
-
 - [Oracle](oracle)
 - [Mysql](mysql)
 - [Postgresql](postgresql)	
 
 Scripting
 ---------------------
-
 - [Bash](bash)
 
 
 Developpement
 ---------------------
-
-- []()
+- [Java](java-dev)
+- [Java EE](java-ee-dev)
 
 

@@ -1,4 +1,10 @@
 
+### Eclipse optimisation
+ [7-tips-to-speed-up-eclipse](http://www.nicolasbize.com/blog/7-tips-to-speed-up-eclipse/)  
+
+### Eclipse Install/update software is very SLOW
+Go to `Preferences > Install/Update > Available Software Sites` and uncheck unnecessary ones.
+
 ## Java 8 new features
 ### Lambda expressions
 Lambda expression allow instancing **Functinal interfaces**(inteface with a single abstract function). It implemente the only abstract function, and so implemente the interface. 
