@@ -13,8 +13,16 @@ Start
 Logs
 > data/activemq.log
 
-Configuration File
-> conf/activemq.xml
+Configuration File : conf/**activemq.xml**
+
+Web Console
+> http://192.168.56.103:8161/admin
+
+Change the IP for the Web Console: **jetty.xml**
+	```xml
+	<bean id="jettyPort" class="org.apache.activemq.web.WebConsolePort" init-method="start">
+    	    <property name="host" value="192.168.56.103"/>
+	```
 
 **ActiveMQ Artemis**
 -----------------------------------
