@@ -16,7 +16,7 @@ Logs
 Configuration File : conf/**activemq.xml**
 
 Web Console
-> http://192.168.56.103:8161/admin
+> http://192.168.56.103:8161/admin   user/pass:admin/admin
 
 Change the IP for the Web Console: **jetty.xml**
 	```xml
