@@ -25,6 +25,7 @@ Change the IP for the Web Console: **jetty.xml**
 	<bean id="jettyPort" class="org.apache.activemq.web.WebConsolePort" init-method="start">
     	    <property name="host" value="192.168.56.103"/>
 	```
+**Java Example of Producer/Consumer**   
 
 **ActiveMQ Artemis**
 -----------------------------------
