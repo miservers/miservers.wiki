@@ -26,6 +26,7 @@ Change the IP for the Web Console: **jetty.xml**
     	    <property name="host" value="192.168.56.103"/>
 	```
 **Java Example of Producer/Consumer**   
+https://github.com/magos3/magOS/tree/master/workspace/activemq
 
 **ActiveMQ Artemis**
 -----------------------------------
