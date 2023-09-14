@@ -19,12 +19,16 @@ v5.
 **Web Console**
 > http://192.168.56.103:8161/admin   user/pass:admin/admin
 
+![](activemq-console.png)
+
 **Remote Access**   
 Change the IP for the Web Console: **jetty.xml**
+
 	```xml
 	<bean id="jettyPort" class="org.apache.activemq.web.WebConsolePort" init-method="start">
     	    <property name="host" value="192.168.56.103"/>
 	```
+
 **Java Example of Producer/Consumer**   
 https://github.com/magos3/magOS/tree/master/workspace/activemq
 
