@@ -19,7 +19,8 @@ v5.
 **Web Console**
 > http://192.168.56.103:8161/admin   user/pass:admin/admin
 
-![](activemq-console.png)
+![](images/activemq-console.png)
+
 
 **Remote Access**   
 Change the IP for the Web Console: **jetty.xml**
