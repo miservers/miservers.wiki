@@ -5,19 +5,21 @@ ActiveMQ is a message brocker for exchanging messages between applications.
 ----------------------------------
 v5.
 
-Start
+**Start/Stop**
 
 	$ bin/activemq start
 	$ bin/activemq stop
 
-Logs
+**Logs**
 > data/activemq.log
 
-Configuration File : conf/**activemq.xml**
+**Configuration File**  
+> conf/**activemq.xml**
 
-Web Console
+**Web Console**
 > http://192.168.56.103:8161/admin   user/pass:admin/admin
 
+**Remote Access**   
 Change the IP for the Web Console: **jetty.xml**
 	```xml
 	<bean id="jettyPort" class="org.apache.activemq.web.WebConsolePort" init-method="start">
