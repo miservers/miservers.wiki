@@ -1,11 +1,33 @@
+
+**IBM MQ**
+-------------------
+Environment : IBM MQ 9.3, Centos 7.4
+
+### Installation
+Creating user/group
+	
+	groupadd mqm
+    useradd -g mqm -m -d /opt/mqm mqm
+
+Prepare the FS  
+must be done properly for a production installation. See the manual.
+
+	$ tar xvf 9.3.0.0-IBM-MQTRIAL-LinuxX64.tar.gz
+	
+Accept Licence
+	
+	$ cd  MQServer
+	$ ./mqlicense.sh
+
+
 ### Commands MQ
 
 	$ dspmqver				; display the version of MQ
 	$ dspmq					; check status of queue managers
 	$ endmqm -i QM_ORANGE	; shutdown immediate of qm
 
-### Installation of Websphere MQ
-----
+**Installation of Websphere MQ**
+---------------------------------------
 At a minimum, you must install the MQSeriesRuntime and the MQSeriesServer.
 
 Environnement
@@ -51,7 +73,7 @@ To uninstall WebsphereMQ
     rm -rf /usr/mqm /var/mqm /opt/mqm
 
 ### MQ Explorer
-----
+
 Installation
 
     rpm -ivh --nodeps --force-debian MQSeriesExplorer-*.rpm 
