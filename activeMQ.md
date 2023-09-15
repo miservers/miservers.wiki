@@ -5,6 +5,12 @@ ActiveMQ is a message brocker for exchanging messages between applications.
 ----------------------------------
 v5.
 
+**Queue**
+Once a Message is received by a consumer, it is removed from the FIFO Queue.  
+
+**Topic**  
+Messages sent to a Topic will be delivered to actively(only) listening subscribers.
+
 **Start/Stop**
 
 	$ bin/activemq start
@@ -30,7 +36,10 @@ Change the IP for the Web Console: **jetty.xml**
     	    <property name="host" value="192.168.56.103"/>
 	```
 
-**Java Example of Producer/Consumer**   
+**ActiveMQ Examples**   
+https://activemq.apache.org/examples
+
+**Java Example of Producer/Consumer**    
 https://github.com/magos3/magOS/tree/master/workspace/activemq
 
 **ActiveMQ Artemis**
