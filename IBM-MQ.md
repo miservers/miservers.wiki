@@ -3,22 +3,24 @@
 -------------------
 Environment : IBM MQ 9.3, Centos 7.4
 
-### Installation
-Creating user/group
+### Installing IBM MQ using rpm
+1. Creating user/group
 	
-	groupadd mqm
-    useradd -g mqm -m -d /opt/mqm mqm
+		$ groupadd mqm
+    	$ useradd -g mqm -m -d /opt/mqm mqm
 
-Prepare the FS  
+2. Prepare the FS  
 must be done properly for a production installation. See the manual.
 
-	$ tar xvf 9.3.0.0-IBM-MQTRIAL-LinuxX64.tar.gz
+		$ tar xvf 9.3.0.0-IBM-MQTRIAL-LinuxX64.tar.gz
 	
-Accept Licence
-	
-	$ cd  MQServer
-	$ ./mqlicense.sh
+3. Accept Licence
 
+		$ cd  MQServer
+		$ ./mqlicense.sh
+4. Installing IBM MQ
+		
+		$ rpm -Uvh MQSeries*.rpm
 
 ### Commands MQ
 
