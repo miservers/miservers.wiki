@@ -21,7 +21,7 @@ Web Servers
 Middleware
 ---------------------
 - [ActiveMQ](activeMQ)	
-- [IBM MQ](IBM MQ)
+- [IBM MQ](IBM-MQ)
 
 JVM
 ---------------------
