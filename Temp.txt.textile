@@ -1,4 +1,5 @@
 - WebSphere MQ Queues reside in, and are managed by, a queue manager. Programs access queues via the services provided by the queue manager.
+- Queue managers are the MQ servers that host the queues.
 
 - History
 MQ series 1993
