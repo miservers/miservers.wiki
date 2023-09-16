@@ -3,6 +3,11 @@
 -------------------
 Environment : IBM MQ 9.3, Centos 7.4
 
+### History
+- 2014: IBM MQ 
+- 2002: Websphere MQ
+- 1993: MQ Series
+
 ### Installing IBM MQ using rpm
 1. Creating user/group
 	
@@ -12,67 +17,27 @@ Environment : IBM MQ 9.3, Centos 7.4
 2. Prepare the FS  
 must be done properly for a production installation. See the manual.
 
+3. Unzip the file
+
 		$ tar xvf 9.3.0.0-IBM-MQTRIAL-LinuxX64.tar.gz
 	
-3. Accept Licence
+4. Accept Licence
 
 		$ cd  MQServer
 		$ ./mqlicense.sh
-4. Installing IBM MQ
+5. Installing IBM MQ
 		
 		$ rpm -Uvh MQSeries*.rpm
+
+### Queue Manager
+It is a service that provides a logical container for message queue. It is also responsible for tranfering data to other queue managers using Channels.
+
 
 ### Commands MQ
 
 	$ dspmqver				; display the version of MQ
 	$ dspmq					; check status of queue managers
 	$ endmqm -i QM_ORANGE	; shutdown immediate of qm
-
-**Installation of Websphere MQ**
----------------------------------------
-At a minimum, you must install the MQSeriesRuntime and the MQSeriesServer.
-
-Environnement
-
-    Websphere MQ 8
-    Ubuntu 16.04
-    see: http://www-01.ibm.com/support/docview.wss?uid=swg21656068
-
-Log in as root
-
-Prepare the machine
-
-    groupadd mqm
-    useradd -g mqm -m -d /opt/mqm mqm
-    passwd mqm
-
-Install rpm for Ubuntu
-  
-    apt install rpm
-
-Create the licence
-
-    ./mqlicense.sh -text_only
-
-
-Installation, default dir /opt/mqm
-
-    ; install MQSeriesRuntime before other packages
-    rpm -ivh --nodeps --force-debian MQSeriesRuntime*.rpm
-    rpm -ivh --nodeps --force-debian MQSeriesServer*.rpm 
-    rpm -ivh --nodeps --force-debian MQSeriesJRE*.rpm MQSeriesJava*.rpm MQSeriesAMS-*.rpm
-    rpm -ivh --nodeps --force-debian MQSeriesExplorer*.rpm
-    /opt/mqm/bin/setmqinst -i -p /opt/mqm   ; set this as default installation 
-
-! No Java found: for MQ Explorer
-
-    cd /opt/mqm/java/jre64
-    tar xvfz mq_jre64.tar.gz
-
-To uninstall WebsphereMQ
-    
-    rpm -qa | grep MQSeries | xargs rpm -ev  
-    rm -rf /usr/mqm /var/mqm /opt/mqm
 
 ### MQ Explorer
 
