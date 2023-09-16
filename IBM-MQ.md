@@ -30,7 +30,7 @@ must be done properly for a production installation. See the manual.
 		$ rpm -Uvh MQSeries*.rpm
 
 ### Queue Manager
-It is a service that provides a logical container for message queue. It is also responsible for tranfering data to other queue managers using Channels.
+It is the Runtime that provides a logical container for message queue. It is also responsible for tranfering data to other queue managers using Channels.
 
 
 ### Commands MQ
