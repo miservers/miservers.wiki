@@ -65,7 +65,7 @@ Let's take a look at  /var/mqm/**mqs.ini**:
 	$ dspmq -m QM_SAFAR
 		QMNAME(QM_SAFAR)        STATUS(Running)
 
-**Stop the QM**    	
+**Stop the QM**    	 
 
 	$ endmqm QM_SAFAR
 
