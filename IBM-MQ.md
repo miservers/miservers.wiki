@@ -25,13 +25,53 @@ must be done properly for a production installation. See the manual.
 
 		$ cd  MQServer
 		$ ./mqlicense.sh
-5. Installing IBM MQ
+
+5. Installing the IBM MQ
 		
 		$ rpm -Uvh MQSeries*.rpm
 
 ### Queue Manager
 It is the Runtime that provides a logical container for message queue. It is also responsible for tranfering data to other queue managers using Channels.
 
+**Create a Queue Manager**
+
+	$ su - mqm
+	$ crtmqm QM_SAFAR
+
+Create a QM with options:
+
+	$ crtmqm -p 1414 -ld /path/to/logs -md /path/to/qmgrs QM_SAFAR
+
+Some Options for crtmqm:   
+* -md : data files Directory, by default '/var/mqm/qmgrs'
+* -ld : directory for data log files.
+* -p : port. Default 1414
+* -u : Dead-letter(undelivered-message) queue name. Dafault SYSTEM.DEAD.LETTER.QUEUE
+
+Let's take a look at  /var/mqm/**mqs.ini**:
+
+		QueueManager:
+		   Name=QM_SAFAR
+		   Prefix=/var/mqm
+		   Directory=QM_SAFAR
+		   InstallationName=Installation1
+
+**Start the QM**
+
+	$ strmqm QM_SAFAR
+
+**Dispaly the Status of the QM** 
+	
+	$ dspmq -m QM_SAFAR
+		QMNAME(QM_SAFAR)        STATUS(Running)
+
+**Stop the QM**    	
+
+	$ endmqm QM_SAFAR
+
+
+### Configuring an Active/Passive multi-instances IBM MQ
+See : https://www.ibm.com/support/pages/node/6985543 
 
 ### Commands MQ
 
