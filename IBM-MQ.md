@@ -40,7 +40,7 @@ It is the Runtime that provides a logical container for message queue. It is als
 
 Create a QM with options:
 
-	$ crtmqm -p 1414 -ld /path/to/logs -md /path/to/qmgrs QM_SAFAR
+	$ crtmqm -ld /path/to/logs -md /path/to/qmgrs QM_SAFAR
 
 Some Options for crtmqm:   
 * -md : data files Directory, by default '/var/mqm/qmgrs'
