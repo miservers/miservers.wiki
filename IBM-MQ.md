@@ -75,7 +75,7 @@ Channels are a communication link, used to connect Client to queue manager , or 
 There are two types of channels
 1. **Message Channels**: 
 	- link between two queue managers using MCA(Message Channel Agent). 
-	- Both channels at the two QMs should have the same name
+	- Both channels at the two QMs should have the **same name**
 	- TCP/IP is widely used.
 
 	Subtypes of the Message Channels:  
@@ -83,8 +83,6 @@ There are two types of channels
 	1.1 **Sender -Receiver channel**  
 	1.2 **Server - Requester channel**: Used to send messages from one QM to other QM.   
 	
-	Syntax
-
 	Server:
 
 		DEFINE CHANNEL ('channel.name') CHLTYPE(SVR) DESCR('description') TRPTYPE(TCP) XMITQ(xmitq.name) CONNAME('hostname(portno)')
@@ -96,6 +94,14 @@ There are two types of channels
 	1.3 **Cluster sender - Receiver channel**  
 
 2. **MQI Channels**: used to connect a IBM MQ Client to a Queue manager or IBM MQ Server.
+
+	Server:
+
+		DEFINE CHANNEL ('channel.name') CHLTYPE(SVRCONN) DESCR('description')
+
+	Client:
+
+		DEFINE CHANNEL ('channel.name') CHLTYPE(CLNTCONN) CONNAME('hostname(portno)') TRPTYPE(TCP) DESCR('description')
 
 ### Configuring an Active/Passive multi-instances IBM MQ
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
