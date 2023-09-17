@@ -157,16 +157,16 @@ Env: Ubuntu 20.04
 
 **Connect MQ Exlorer to a remote Queue Manager**
 
-1. Create a new Channel 
+1. Create a new Server Channel 
 
 	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
 
 2. Authentication by user/passwd
- 
+
 	$ useradd -g web mqadm
 	
-	SET CHLAUTH(SYSTEM.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
-	SET CHLAUTH(SYSTEM.ADMIN.SVRCONN) TYPE(USERMAP) CLNTUSER(abrahali) USERSRC(MAP) MCAUSER(mqadm)
+	SET CHLAUTH(PROD.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
+	SET CHLAUTH(PROD.ADMIN.SVRCONN) TYPE(USERMAP) CLNTUSER(abrahali) USERSRC(MAP) MCAUSER(mqadm)
 	REFRESH security
 
 	DISPLAY CHLAUTH(*)
