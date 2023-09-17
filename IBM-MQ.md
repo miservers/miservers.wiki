@@ -73,18 +73,18 @@ Let's take a look at  /var/mqm/**mqs.ini**:
 Channels are a communication link, used to connect Client to queue manager , or QM to QM.
 
 There are two types of channels
-1. Message Channels: 
+1. **Message Channels**: 
 	- link between two queue managers using MCA(Message Channel Agent). 
 	- Both channels at the two QMs should have the same name
 	- TCP/IP is widely used.
 
 	Subtypes of the Message Channels:  
 		
-	1.1 Sender -Receiver channel  
-	1.2 **Server - Requester channel**: Used to send messages from one QM to other QM. 
-	1.3 Cluster sender - Cluster Receiver channel  
+	1.1 **Sender -Receiver channel**  
+	1.2 **Server - Requester channel**: Used to send messages from one QM to other QM.   
+	1.3 **Cluster sender - Receiver channel**  
 
-2. MQI Channels: called client channels.
+2. **MQI** Channels: called client channels.
 
 ### Configuring an Active/Passive multi-instances IBM MQ
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
