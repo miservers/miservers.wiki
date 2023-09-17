@@ -104,6 +104,7 @@ Example of Create a Local queue:
 	Commands: ALTER, CLEAR, DEFINE, DELETE, DISPLAY, END, ...
 	Objects : AUTHINFO QREMOTE CHANNEL QUEUE  CONN PROCESS SERVICE  LISTENER, QALIAS, ...
 
+Examples of MQMS
 
 **MQ Explorer**
 ------------------------------------
