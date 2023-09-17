@@ -84,7 +84,7 @@ There are two types of channels
 	1.2 **Server - Requester channel**: Used to send messages from one QM to other QM.   
 	1.3 **Cluster sender - Receiver channel**  
 
-2. **MQI** Channels: called client channels.
+2. **MQI Channels**: used to connect a IBM MQ Client to a Queue manager or IBM MQ Server.
 
 ### Configuring an Active/Passive multi-instances IBM MQ
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
