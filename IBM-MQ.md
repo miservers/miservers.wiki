@@ -84,8 +84,18 @@ See [this technote](https://www.ibm.com/support/pages/node/6985543)
 -----------------------------------
 The tool **runmqsc** runs scripts on the queue manager.
 
+Example of Create a Local queue:
+
 1. Start the script tool
+
 		$ runmqsc QM_SAFAR
+2. Create the a local queue LQ1
+
+		DEFINE QLOCAL(LQ1)
+
+3. End
+
+		END
 
 **MQ Explorer**
 ------------------------------------
