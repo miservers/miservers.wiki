@@ -77,10 +77,12 @@ There are two types of channels
 	- link between two queue managers using MCA(Message Channel Agent). 
 	- Both channels at the two QMs should have the same name
 	- TCP/IP is widely used.
-	- Subtypes of the Message Channels:  
-		1.1 Sender -Receiver channel  
-		1.2 Server - Requester channel  
-		1.3 Cluster sender - Cluster Receiver channel  
+
+	Subtypes of the Message Channels:  
+		
+	1.1 Sender -Receiver channel  
+	1.2 **Server - Requester channel**: Used to send messages from one QM to other QM. 
+	1.3 Cluster sender - Cluster Receiver channel  
 
 2. MQI Channels: called client channels.
 
