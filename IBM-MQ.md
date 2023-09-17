@@ -97,7 +97,11 @@ Connect MQ Exlorer to a remote queue
 	REFRESH security
 
 	DISPLAY CHLAUTH(*)
-	
+
+
+**Websphere MQ**
+----------------------------------
+
 ### Queue Manager
 ----
 Connect using user **mqm**
@@ -182,7 +186,7 @@ Stop/Start Listener
 	runmqlsr -m QM_ORANGE -t TCP -p 1414
     endmqlsr -m QM_ORANGE
 
-Same listener can service multiple queue managers,
+Same listMQ Explorerener can service multiple queue managers,
 	
 #### Channel 
 Communication between queue managers relies on a channel. A channel is uni-directional; a second channel is required to return data.
