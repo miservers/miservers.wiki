@@ -73,11 +73,16 @@ Let's take a look at  /var/mqm/**mqs.ini**:
 ### Configuring an Active/Passive multi-instances IBM MQ
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
 
+
 ### Commands MQ
 
 	$ dspmqver				; display the version of MQ
 	$ dspmq					; check status of queue managers
 	$ endmqm -i QM_ORANGE	; shutdown immediate of qm
+
+**MQSC** : MQ Script Commands
+-----------------------------------
+
 
 
 **MQ Explorer**
