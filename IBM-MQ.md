@@ -161,6 +161,8 @@ Env: Ubuntu 20.04
 
 	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
 
+	DISPLAY CHANNEL(PROD.ADMIN.SVRCONN) 
+
 2. Authentication by user/passwd
 
 	$ useradd -g mqm mqadmin
