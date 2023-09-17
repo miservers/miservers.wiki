@@ -72,6 +72,11 @@ Let's take a look at  /var/mqm/**mqs.ini**:
 #### Channels
 Channels are a communication link, used to connect Client to queue manager , or QM to QM.
 
+There are two types of channels
+1. Message Channels: link between two queue managers. 
+1.1
+2. MQI Channels: called client channels.
+
 ### Configuring an Active/Passive multi-instances IBM MQ
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
 
