@@ -36,11 +36,11 @@ It is the Runtime that provides a logical container for message queue. It is als
 **Create a Queue Manager**
 
 	$ su - mqm
-	$ crtmqm PROD_MYAPP_QM1
+	$ crtmqm PROD_QM1
 
 Create a QM with options:
 
-	$ crtmqm -ld /path/to/logs -md /path/to/qmgrs QM_SAFAR
+	$ crtmqm -ld /path/to/logs -md /path/to/qmgrs PROD_QM1
 
 Some Options for crtmqm:   
 * -md : data files Directory, by default '/var/mqm/qmgrs'
@@ -51,23 +51,23 @@ Some Options for crtmqm:
 Let's take a look at  /var/mqm/**mqs.ini**:
 
 		QueueManager:
-		   Name=QM_SAFAR
+		   Name=PROD_QM1
 		   Prefix=/var/mqm
-		   Directory=QM_SAFAR
+		   Directory=PROD_QM1
 		   InstallationName=Installation1
 
 **Start the QM**
 
-	$ strmqm QM_SAFAR
+	$ strmqm PROD_QM1
 
 **Dispaly the Status of the QM** 
 	
-	$ dspmq -m QM_SAFAR
-		QMNAME(QM_SAFAR)        STATUS(Running)
+	$ dspmq -m PROD_QM1
+		QMNAME(PROD_QM1)        STATUS(Running)
 
 **Stop the QM**    	 
 
-	$ endmqm QM_SAFAR
+	$ endmqm PROD_QM1
 
 
 ### Configuring an Active/Passive multi-instances IBM MQ
@@ -88,7 +88,7 @@ Example of Create a Local queue:
 
 1. Start the script tool (su - mqm)
 
-		$ runmqsc QM_SAFAR
+		$ runmqsc PROD_QM1
 
 2. Create the a local queue LQ1
 
