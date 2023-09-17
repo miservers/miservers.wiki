@@ -79,22 +79,11 @@ See : https://www.ibm.com/support/pages/node/6985543
 	$ dspmq					; check status of queue managers
 	$ endmqm -i QM_ORANGE	; shutdown immediate of qm
 
-### MQ Explorer
 
+**MQ Explorer**
+------------------------------------
 Installation
 
-    rpm -ivh --nodeps --force-debian MQSeriesExplorer-*.rpm 
-
-
-Install as Plugin in Eclipse
-
-    Eclipse : Kepler 4.3.2
-    Plugin eclipse must be installed: GEF
-    Pugin archive: /opt/mqm/mqexlorer/eclipse/MQExplorerSDK.zip
-
-open the perspective *MQ Explorer* :
-[see this](https://www.ibm.com/support/knowledgecenter/en/SSFKSJ_8.0.0/com.ibm.mq.explorer.doc/
-                e_install_in_eclipse.htm)
 
 
 Connect MQ Exlorer to a remote queue
