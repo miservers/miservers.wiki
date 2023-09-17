@@ -75,7 +75,8 @@ Channels are a communication link, used to connect Client to queue manager , or 
 There are two types of channels
 1. **Message Channels**: 
 	- link between two queue managers using MCA(Message Channel Agent). 
-	- Both channels at the two QMs should have the **same name**
+	- Both channels at the two QMs should have the __same name__
+
 	- TCP/IP is widely used.
 
 	Subtypes of the Message Channels:  
