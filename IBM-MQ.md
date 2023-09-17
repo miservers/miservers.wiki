@@ -46,7 +46,7 @@ Some Options for crtmqm:
 * -md : data files Directory, by default '/var/mqm/qmgrs'
 * -ld : directory for data log files.
 * -p : port. Default 1414
-* -u : Dead-letter(undelivered-message) queue name. Dafault SYSTEM.DEAD.LETTER.QUEUE
+* -u : dead letter queue, for undeliverable messages. Dafault SYSTEM.DEAD.LETTER.QUEUE
 
 Let's take a look at  /var/mqm/**mqs.ini**:
 
