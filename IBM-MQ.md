@@ -147,13 +147,15 @@ Examples of MQSC
 
 **MQ Explorer**
 ------------------------------------
-Installation
+Env: Ubuntu 20.04 
+
+Installating
 
 	$ tar xvf ....tar.gz
 	$ ./Setup.bin ( as root)
 
 
-Connect MQ Exlorer to a remote queue
+Connect MQ Exlorer to a remote queue:
 
 
 	DEFINE CHANNEL(SYSTEM.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
