@@ -5,3 +5,6 @@
 MQ series 1993
 Websphere MQ 2002
 IBM MQ 2014
+
+- Do NOT use the SYSTEM.* channel. Create a new one (i.e. MY.APPL.CHL) and use it
+
