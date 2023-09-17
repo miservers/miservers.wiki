@@ -163,7 +163,7 @@ Env: Ubuntu 20.04
 
 2. Authentication by user/passwd
 
-	$ useradd -g web mqadm
+	$ useradd -g mqm mqadmin
 	
 	SET CHLAUTH(PROD.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
 	SET CHLAUTH(PROD.ADMIN.SVRCONN) TYPE(USERMAP) CLNTUSER(ali) USERSRC(MAP) MCAUSER(mqadmin)
