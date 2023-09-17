@@ -84,6 +84,7 @@ See : https://www.ibm.com/support/pages/node/6985543
 ------------------------------------
 Installation
 
+	$ ./Setup.bin ( as root)
 
 
 Connect MQ Exlorer to a remote queue
