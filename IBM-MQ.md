@@ -86,9 +86,10 @@ The tool **runmqsc** runs scripts on the queue manager.
 
 Example of Create a Local queue:
 
-1. Start the script tool
+1. Start the script tool (su - mqm)
 
 		$ runmqsc QM_SAFAR
+
 2. Create the a local queue LQ1
 
 		DEFINE QLOCAL(LQ1)
@@ -105,6 +106,8 @@ Example of Create a Local queue:
 	Objects : AUTHINFO QREMOTE CHANNEL QUEUE  CONN PROCESS SERVICE  LISTENER, QALIAS, ...
 
 Examples of MQMS
+
+
 
 **MQ Explorer**
 ------------------------------------
