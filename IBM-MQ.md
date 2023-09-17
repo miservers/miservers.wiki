@@ -101,6 +101,10 @@ Example of Create a Local queue:
 
 	Command OBJECT(name) PARAM1(value1) PARAM2(value2)
 
+	Commands: ALTER, CLEAR, DEFINE, DELETE, DISPLAY, END, ...
+	Objects : AUTHINFO QREMOTE CHANNEL QUEUE  CONN PROCESS SERVICE  LISTENER, QALIAS, ...
+
+
 **MQ Explorer**
 ------------------------------------
 Installation
