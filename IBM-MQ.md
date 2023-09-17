@@ -105,8 +105,10 @@ Example of Create a Local queue:
 	Commands: ALTER, CLEAR, DEFINE, DELETE, DISPLAY, END, ...
 	Objects : AUTHINFO QREMOTE CHANNEL QUEUE  CONN PROCESS SERVICE  LISTENER, QALIAS, ...
 
-Examples of MQMS
+Examples of MQSC
 
+	DISPLAY CHANNEL(*) ALL  --> Diplay all columns of all channel      
+	DISPLAY CHANNEL(*) CHLTYPE TRPTYPE --> display only columns name, chltype and trptype
 
 
 **MQ Explorer**
