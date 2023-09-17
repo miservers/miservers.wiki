@@ -84,6 +84,7 @@ See : https://www.ibm.com/support/pages/node/6985543
 ------------------------------------
 Installation
 
+	$ tar xvf ....tar.gz
 	$ ./Setup.bin ( as root)
 
 
