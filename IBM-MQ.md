@@ -97,6 +97,10 @@ Example of Create a Local queue:
 
 		END
 
+**Syntax of MQSC Commands**   
+
+	Command OBJECT(name) PARAM1(value1) PARAM2(value2)
+
 **MQ Explorer**
 ------------------------------------
 Installation
