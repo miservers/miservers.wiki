@@ -36,7 +36,7 @@ It is the Runtime that provides a logical container for message queue. It is als
 **Create a Queue Manager**
 
 	$ su - mqm
-	$ crtmqm QM_SAFAR
+	$ crtmqm PROD.MYAPP.QM1
 
 Create a QM with options:
 
