@@ -69,6 +69,8 @@ Let's take a look at  /var/mqm/**mqs.ini**:
 
 	$ endmqm PROD_QM1
 
+#### Channels
+Channels are a communication link, used to connect Client to queue manager , or QM to QM.
 
 ### Configuring an Active/Passive multi-instances IBM MQ
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
