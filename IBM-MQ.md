@@ -82,8 +82,10 @@ See [this technote](https://www.ibm.com/support/pages/node/6985543)
 
 **MQSC** : MQ Script Commands
 -----------------------------------
+The tool **runmqsc** runs scripts on the queue manager.
 
-
+1. Start the script tool
+		$ runmqsc QM_SAFAR
 
 **MQ Explorer**
 ------------------------------------
