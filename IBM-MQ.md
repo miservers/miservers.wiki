@@ -71,7 +71,7 @@ Let's take a look at  /var/mqm/**mqs.ini**:
 
 
 ### Configuring an Active/Passive multi-instances IBM MQ
-See : https://www.ibm.com/support/pages/node/6985543 
+See [this technote](https://www.ibm.com/support/pages/node/6985543) 
 
 ### Commands MQ
 
