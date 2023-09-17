@@ -82,6 +82,17 @@ There are two types of channels
 		
 	1.1 **Sender -Receiver channel**  
 	1.2 **Server - Requester channel**: Used to send messages from one QM to other QM.   
+	
+	Syntax
+
+	Server:
+
+		DEFINE CHANNEL ('channel.name') CHLTYPE(SVR) DESCR('description') TRPTYPE(TCP) XMITQ(xmitq.name) CONNAME('hostname(portno)')
+	
+	Requester:
+
+		DEFINE CHANNEL ('channel.name1') CHLTYPE(RQSTR) DESCR('description') CONNAME('hostname(portno)')
+
 	1.3 **Cluster sender - Receiver channel**  
 
 2. **MQI Channels**: used to connect a IBM MQ Client to a Queue manager or IBM MQ Server.
