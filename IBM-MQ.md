@@ -6,7 +6,7 @@
 	- [Active/Passive multi-instances](#activepassive-multi-instances)
 	- [Commands](#commands)
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
-
+- [MQ Explorer](#mq-explorer)
 ### History
 - 2014: IBM MQ 
 - 2002: Websphere MQ
