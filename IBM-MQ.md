@@ -177,11 +177,9 @@ There are 2 auth types(AUTHTYPE attribute):
 
 Dump authorisation
 
-	dmpmqaut -m PROD_QM1                        ;dump all 
-	dmpmqaut -m PROD_QM1 -n MYAPP.JMS.SVRCONN   ;dump a profile(ie channel) auth
+	$ dmpmqaut -m PROD_QM1                        ;dump all 
+	$ dmpmqaut -m PROD_QM1 -n MYAPP.JMS.SVRCONN   ;dump a profile(ie channel) auth
 	
-	
--- https://engineeernitesh.blogspot.fr/2017/02/mq-error-2035-mqrcnotauthorized-or.html
 
 ### Authorization
 https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-mq.html
