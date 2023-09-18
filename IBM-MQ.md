@@ -3,6 +3,7 @@
 - [Configuration](#configuration)
 	- [Queue Manager](#queue-manager)
 	- [Channels](#channels)
+	- [Listeners](#listeners)
 	- [Authentication](#authentication)
 	- [Authorization](#authorization)
 	- [Active/Passive multi-instances](#activepassive-multi-instances)
