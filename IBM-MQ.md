@@ -7,6 +7,8 @@
 	- [Commands](#commands)
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
 - [MQ Explorer](#mq-explorer)
+- [Websphere MQ](#websphere-mq)
+
 ### History
 - 2014: IBM MQ 
 - 2002: Websphere MQ
