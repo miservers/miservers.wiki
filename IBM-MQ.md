@@ -120,7 +120,7 @@ There are two types of channels
 
 		DEFINE CHANNEL ('channel.name') CHLTYPE(CLNTCONN) CONNAME('hostname(portno)') TRPTYPE(TCP) DESCR('description')
 
-**Start/Stop Channels**
+**Start/Stop Channels/Listener**
 
 Two ways:
 
@@ -155,7 +155,7 @@ There are 2 auth types(AUTHTYPE attribute):
 	     CHCKCLNT(REQUIRED)
 
 	REFRESH SECURITY TYPE(CONNAUTH)
-	
+
 	```
 
 setmqaut -m MYQMGR -t qmgr -p myuser +connect +inq +dsp
