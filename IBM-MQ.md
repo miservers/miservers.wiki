@@ -110,10 +110,11 @@ Two ways:
 
 1. via runmqlsr
 
-	runmqlsr -t tcp -m PROD_QM1
+	$ runmqlsr -t tcp -m PROD_QM1
+
 2. via MQSC
 
-	START CHANNEL( PROD_QM1)
+	START CHANNEL(PROD.ADMIN.SVRCONN)
 
 
 ### Configuring an Active/Passive multi-instances IBM MQ
