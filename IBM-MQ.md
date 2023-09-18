@@ -4,6 +4,7 @@
 	- [Queue Manager](#queue-manager)
 	- [Channels](#channels)
 	- [Active/Passive multi-instances](#activepassive-multi-instances)
+	- [Commands](#commands)
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
 
 ### History
@@ -132,7 +133,7 @@ Two ways:
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
 
 
-### Commands MQ
+### Commands
 
 	$ dspmqver				; display the version of MQ
 	$ dspmq					; check status of queue managers
