@@ -185,6 +185,12 @@ https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
 
 
+
+### Logs
+
+QM Logs Directory:  **/var/mqm/qmgrs/PROD_QM1/errors**  
+
+
 ### Commands
 
 	$ dspmqver				; display the version of MQ
