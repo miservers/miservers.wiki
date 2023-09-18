@@ -139,6 +139,8 @@ There are 2 auth types(AUTHTYPE attribute):
 - **IDPWOS**: the queue manager uses the local operating system to authenticate the user ID and password.
 - **IDPWLDAP**: the queue manager uses an LDAP server to authenticate the user ID and password. 
 
+1. Enable authentication by User/Password on the QM:
+
  	$ runmqsc PROD_QM1
    
 	```
@@ -157,10 +159,14 @@ There are 2 auth types(AUTHTYPE attribute):
 	REFRESH SECURITY TYPE(CONNAUTH)
 
 	```
-$ useradd webi -g mqm 
-$ setmqaut -m PROD_QM1 -t qmgr -p webi +all
+2. Create an OS User ID and grant it 
 
-$ setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +connect +get +put +browse +inq
+		$ useradd webi -g mqm 
+		
+		$ setmqaut -m PROD_QM1 -t qmgr -p webi +connect +get +put +browse +inq
+
+		$ setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +connect +get +put +browse +inq
+
 
 $ runmqsc PROD_QM1  
 REFRESH SECURITY TYPE(CONNAUTH)
