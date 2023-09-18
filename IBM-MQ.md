@@ -158,7 +158,7 @@ There are 2 auth types(AUTHTYPE attribute):
 
 	```
 
-setmqaut -m PROD_QM1 -t qmgr -p webi +connect +get +put +browse +inq
+setmqaut -m PROD_QM1 -t qmgr -p webi +all
 
 setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +connect +get +put +browse +inq
 
