@@ -1,9 +1,9 @@
 **Table Of Contents**
 - [Installing IBM MQ](#installing-ibm-mq)
 - [Configuration](#configuration)
-	- [Queue Manager]
-	- [Channels]
-	- []
+	- [Queue Manager](#queue-manager)
+	- [Channels](#channels)
+	- [Active/Passive multi-instances](#activepassive-multi-instances)
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
 
 ### History
@@ -128,7 +128,7 @@ Two ways:
 	START CHANNEL(PROD.ADMIN.SVRCONN)
 
 
-### Active/Passive multi-instances IBM MQ
+### Active/Passive multi-instances
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
 
 
