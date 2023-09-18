@@ -188,9 +188,9 @@ https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-
     
     $ runmqsc PROD_QM1
 	
-		REFRESH SECURITY TYPE(CONNAUTH)
+	REFRESH SECURITY TYPE(CONNAUTH)
 
-    	DISPLAY CHLAUTH(*)
+    DISPLAY CHLAUTH(*)
     
 
 ### Active/Passive multi-instances
