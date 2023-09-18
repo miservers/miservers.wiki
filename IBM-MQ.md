@@ -131,6 +131,56 @@ Two ways:
 	START CHANNEL(PROD.ADMIN.SVRCONN)
 
 
+### Authentication
+There are 2 auth types(AUTHTYPE attribute):
+* IDPWOS: the queue manager uses the local operating system to authenticate the user ID and password.
+* IDPWLDAP: the queue manager uses an LDAP server to authenticate the user ID and password. 
+
+```
+display qmgr CONNAUTH
+
+DISPLAY CHLAUTH(*)
+   CHLAUTH(SYSTEM.ADMIN.SVRCONN)           TYPE(USERMAP)
+   CLNTUSER(ABSAFAR)                       MCAUSER(MQADMIN)
+   
+
+ALTER QMGR CONNAUTH(SYSTEM.DEFAULT.AUTHINFO.IDPWOS)
+     DEFINE AUTHINFO(SYSTEM.DEFAULT.AUTHINFO.IDPWOS) +
+     AUTHTYPE(IDPWOS) +
+     FAILDLAY(10) +
+     CHCKLOCL(OPTIONAL) +
+     CHCKCLNT(REQUIRED)
+
+REFRESH SECURITY TYPE(CONNAUTH)
+
+
+```
+
+setmqaut -m MYQMGR -t qmgr -p myuser +connect +inq +dsp
+
+setmqaut -m QM_ORANGE -t qmgr -p safar +connect +inq +dsp
+
+setmqaut -m QM_ORANGE -n Q1 -t q -g mqm +get +put +browse +inq
+
+setmqaut -m QM_ORANGE -n Q1 -t q -g mqm +get +put +browse +inq
+
+Dump authorisation
+
+	dmpmqaut -m QM_ORANGE                        ;dump all 
+	dmpmqaut -m QM_ORANGE -n MYAPP.JMS.SVRCONN   ;dump a profile(ie channel) auth
+	
+	
+-- https://engineeernitesh.blogspot.fr/2017/02/mq-error-2035-mqrcnotauthorized-or.html
+
+### Authorization
+https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-mq.html
+    
+    $ setmqaut -m QM_ORANGE -n a.* -t queue -p anass +all
+    
+    $ runmqsc QM_ORANGE
+    DISPLAY CHLAUTH(*)
+    
+
 ### Active/Passive multi-instances
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
 
@@ -330,56 +380,6 @@ display CHANNEL(SYSTEM.DEF.SVRCONN)
 display CHANNEL(*)
 	
 ```
-
-#### Authentication
-There are 2 auth types(AUTHTYPE attribute):
-* IDPWOS: the queue manager uses the local operating system to authenticate the user ID and password.
-* IDPWLDAP: the queue manager uses an LDAP server to authenticate the user ID and password. 
-
-```
-display qmgr CONNAUTH
-
-DISPLAY CHLAUTH(*)
-   CHLAUTH(SYSTEM.ADMIN.SVRCONN)           TYPE(USERMAP)
-   CLNTUSER(ABSAFAR)                       MCAUSER(MQADMIN)
-   
-
-ALTER QMGR CONNAUTH(SYSTEM.DEFAULT.AUTHINFO.IDPWOS)
-     DEFINE AUTHINFO(SYSTEM.DEFAULT.AUTHINFO.IDPWOS) +
-     AUTHTYPE(IDPWOS) +
-     FAILDLAY(10) +
-     CHCKLOCL(OPTIONAL) +
-     CHCKCLNT(REQUIRED)
-
-REFRESH SECURITY TYPE(CONNAUTH)
-
-
-```
-
-setmqaut -m MYQMGR -t qmgr -p myuser +connect +inq +dsp
-
-setmqaut -m QM_ORANGE -t qmgr -p safar +connect +inq +dsp
-
-setmqaut -m QM_ORANGE -n Q1 -t q -g mqm +get +put +browse +inq
-
-setmqaut -m QM_ORANGE -n Q1 -t q -g mqm +get +put +browse +inq
-
-Dump authorisation
-
-	dmpmqaut -m QM_ORANGE                        ;dump all 
-	dmpmqaut -m QM_ORANGE -n MYAPP.JMS.SVRCONN   ;dump a profile(ie channel) auth
-	
-	
--- https://engineeernitesh.blogspot.fr/2017/02/mq-error-2035-mqrcnotauthorized-or.html
-
-#### Authorization
-https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-mq.html
-    
-    $ setmqaut -m QM_ORANGE -n a.* -t queue -p anass +all
-    
-    $ runmqsc QM_ORANGE
-    DISPLAY CHLAUTH(*)
-    
     
 ### Miscs
 Problem MQExplorer: Access no permitted. You are not authorised to perform this operation. (AMQ4036)  
