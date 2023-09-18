@@ -155,8 +155,7 @@ There are 2 auth types(AUTHTYPE attribute):
 	     CHCKCLNT(REQUIRED)
 
 	REFRESH SECURITY TYPE(CONNAUTH)
-
-
+	
 	```
 
 setmqaut -m MYQMGR -t qmgr -p myuser +connect +inq +dsp
