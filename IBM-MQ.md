@@ -187,7 +187,10 @@ https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-
     $ setmqaut -m PROD_QM1 -n a.* -t queue -p anass +all
     
     $ runmqsc PROD_QM1
-    DISPLAY CHLAUTH(*)
+	
+		REFRESH SECURITY TYPE(CONNAUTH)
+
+    	DISPLAY CHLAUTH(*)
     
 
 ### Active/Passive multi-instances
@@ -257,13 +260,7 @@ Env: Ubuntu 20.04
 
 2. Authentication by user/passwd
 
-	$ useradd -g mqm mqadmin
-	
-	SET CHLAUTH(PROD.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
-	SET CHLAUTH(PROD.ADMIN.SVRCONN) TYPE(USERMAP) CLNTUSER(jadmin) USERSRC(MAP) MCAUSER(mqadmin)
-	REFRESH security
-
-	DISPLAY CHLAUTH(PROD.ADMIN.SVRCONN)
+	See [Authentication](#authentication)
 
 
 **Websphere MQ**
