@@ -160,7 +160,7 @@ setmqaut -m MYQMGR -t qmgr -p myuser +connect +inq +dsp
 
 setmqaut -m PROD_QM1 -t qmgr -p safar +connect +inq +dsp
 
-setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +get +put +browse +inq
+setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +connect +get +put +browse +inq
 
 setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +get +put +browse +inq
 
