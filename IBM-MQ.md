@@ -104,6 +104,18 @@ There are two types of channels
 
 		DEFINE CHANNEL ('channel.name') CHLTYPE(CLNTCONN) CONNAME('hostname(portno)') TRPTYPE(TCP) DESCR('description')
 
+**Start/Stop Channels**
+
+Two ways:
+
+1. via runmqlsr
+
+	runmqlsr -t tcp -m PROD_QM1
+2. via MQSC
+
+	START CHANNEL( PROD_QM1)
+
+
 ### Configuring an Active/Passive multi-instances IBM MQ
 See [this technote](https://www.ibm.com/support/pages/node/6985543) 
 
