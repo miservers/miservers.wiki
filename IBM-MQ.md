@@ -126,7 +126,7 @@ Two ways:
 
 1. via runmqlsr
 
-	$ runmqlsr -t tcp -m PROD_QM1
+	$ runmqlsr -t tcp -p 1414 -m PROD_QM1
 
 2. via MQSC
 
