@@ -1,5 +1,5 @@
 **Table Of Contents**
-
+- 
 
 ### History
 - 2014: IBM MQ 
@@ -11,7 +11,7 @@
 Environment : IBM MQ 9.3, Centos 7.4
 
 
-### Installing IBM MQ using rpm
+### Installing IBM MQ 
 1. Creating user/group
 	
 		$ groupadd mqm
@@ -35,6 +35,7 @@ must be done properly for a production installation. See the manual.
 
 **Configuration**
 --------------------------------
+
 ### Queue Manager
 It is the Runtime that provides a logical container for message queue. It is also responsible for tranfering data to other queue managers using Channels.
 
