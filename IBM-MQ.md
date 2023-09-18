@@ -139,6 +139,8 @@ There are 2 auth types(AUTHTYPE attribute):
 - **IDPWOS**: the queue manager uses the local operating system to authenticate the user ID and password.
 - **IDPWLDAP**: the queue manager uses an LDAP server to authenticate the user ID and password. 
 
+ $ runmqsc PROD_QM1
+   
 ```
 DISPLAY qmgr CONNAUTH
 
