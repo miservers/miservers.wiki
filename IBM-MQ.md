@@ -265,13 +265,16 @@ Env: Ubuntu 20.04
 
 **Connect MQ Exlorer to a remote Queue Manager**
 
-1. Create a new Server Channel 
+1. Create a new Server Channel  
 
 	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
 
 	DISPLAY CHANNEL(PROD.ADMIN.SVRCONN) 
 
-2. Authentication by user/passwd
+2. Listener must be UP  
+	see : [Listeners](#listeners)
+
+3. Authentication by user/passwd  
 
 	See [Authentication](#authentication)
 
