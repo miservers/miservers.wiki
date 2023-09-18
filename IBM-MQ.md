@@ -160,16 +160,16 @@ REFRESH SECURITY TYPE(CONNAUTH)
 
 setmqaut -m MYQMGR -t qmgr -p myuser +connect +inq +dsp
 
-setmqaut -m QM_ORANGE -t qmgr -p safar +connect +inq +dsp
+setmqaut -m PROD_QM1 -t qmgr -p safar +connect +inq +dsp
 
-setmqaut -m QM_ORANGE -n Q1 -t q -g mqm +get +put +browse +inq
+setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +get +put +browse +inq
 
-setmqaut -m QM_ORANGE -n Q1 -t q -g mqm +get +put +browse +inq
+setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +get +put +browse +inq
 
 Dump authorisation
 
-	dmpmqaut -m QM_ORANGE                        ;dump all 
-	dmpmqaut -m QM_ORANGE -n MYAPP.JMS.SVRCONN   ;dump a profile(ie channel) auth
+	dmpmqaut -m PROD_QM1                        ;dump all 
+	dmpmqaut -m PROD_QM1 -n MYAPP.JMS.SVRCONN   ;dump a profile(ie channel) auth
 	
 	
 -- https://engineeernitesh.blogspot.fr/2017/02/mq-error-2035-mqrcnotauthorized-or.html
@@ -177,9 +177,9 @@ Dump authorisation
 ### Authorization
 https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-mq.html
     
-    $ setmqaut -m QM_ORANGE -n a.* -t queue -p anass +all
+    $ setmqaut -m PROD_QM1 -n a.* -t queue -p anass +all
     
-    $ runmqsc QM_ORANGE
+    $ runmqsc PROD_QM1
     DISPLAY CHLAUTH(*)
     
 
@@ -191,7 +191,7 @@ See [this technote](https://www.ibm.com/support/pages/node/6985543)
 
 	$ dspmqver				; display the version of MQ
 	$ dspmq					; check status of queue managers
-	$ endmqm -i QM_ORANGE	; shutdown immediate of qm
+	$ endmqm -i PROD_QM1	; shutdown immediate of qm
 
 **MQSC** : MQ Script Commands
 -----------------------------------
@@ -262,11 +262,11 @@ Connect using user **mqm**
 
 #### Create a Queue Manager
 
-    crtmqm  QM_ORANGE
+    crtmqm  PROD_QM1
     
 #### Files
 
-    qm.ini: /var/mqm/qmgrs/QM_ORANGE/qm.ini
+    qm.ini: /var/mqm/qmgrs/PROD_QM1/qm.ini
     /var/mqm	gestionnaire et files
     /var/mqm/log	logs des gestionnaires	
 	/usr/lpp/mqm	code MQSERIES AIX
@@ -281,15 +281,15 @@ UNIX: /var/mqm/log/
 
 #### Start/Start Queue Manager
 
-    strmqm QM_ORANGE
-    endmqm QM_ORANGE
+    strmqm PROD_QM1
+    endmqm PROD_QM1
 
     $ ps -ef | grep mqm
-      mqm      13934  2298   /opt/mqm/bin/amqzxma0 -m QM_ORANGE -u mqm
+      mqm      13934  2298   /opt/mqm/bin/amqzxma0 -m PROD_QM1 -u mqm
 
 
 #### Create a Local Queue
-    runmqsc QM_ORANGE
+    runmqsc PROD_QM1
     define qlocal (Q1)
 
 #### Display QMGR
@@ -299,7 +299,7 @@ UNIX: /var/mqm/log/
 
 #### Start MQSC for queue manager QMGR1
 
-    runmqsc QM_ORANGE
+    runmqsc PROD_QM1
 
 
 #### Create a Test Queue
@@ -312,33 +312,33 @@ UNIX: /var/mqm/log/
 Send and Read a message: using Sample programs(**MQSeriesAMS-*.rpm**)
 
     cd samp/bin/
-    ./amqsput TESTQ QM_ORANGE  ; put message test in queue 
-    ./amqsbcg TESTQ QM_ORANGE  ; display headers
-    ./amqsget TESTQ QM_ORANGE  ; get and remove message from queue
+    ./amqsput TESTQ PROD_QM1  ; put message test in queue 
+    ./amqsbcg TESTQ PROD_QM1  ; display headers
+    ./amqsget TESTQ PROD_QM1  ; get and remove message from queue
 
 
 #### Listener
 
-    runmqsc QM_ORANGE
+    runmqsc PROD_QM1
     
-    DEFINE LISTENER(QM_ORANGE.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.93.107)
-    START LISTENER(QM_ORANGE.lsnr)
+    DEFINE LISTENER(PROD_QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.93.107)
+    START LISTENER(PROD_QM1.lsnr)
     end    
     
     ps -ef | grep runmqlsr
-    mqm       3135  2643 /opt/mqm/bin/runmqlsr -r -m QM_ORANGE -t TCP -p 1414 -i 192.168.93.107
+    mqm       3135  2643 /opt/mqm/bin/runmqlsr -r -m PROD_QM1 -t TCP -p 1414 -i 192.168.93.107
     
     ; to delete a listener
-    DELETE LISTENER(QM_ORANGE.lsnr)
+    DELETE LISTENER(PROD_QM1.lsnr)
 
 Stop/Start Listener
 
 	display LISTENER(*)
-	START LISTENER(QM_ORANGE.lsnr)
+	START LISTENER(PROD_QM1.lsnr)
 
 
-	runmqlsr -m QM_ORANGE -t TCP -p 1414
-    endmqlsr -m QM_ORANGE
+	runmqlsr -m PROD_QM1 -t TCP -p 1414
+    endmqlsr -m PROD_QM1
 
 Same listMQ Explorerener can service multiple queue managers,
 	
@@ -362,11 +362,11 @@ you need to manage using MQ explorer
 	
 #### DISPLAY
 ```
-$ runmqsc QM_ORANGE
+$ runmqsc PROD_QM1
 DISPLAY
 
-DISPLAY QM_ORANGE 
-   QMNAME(QM_ORANGE)                       ACCTCONO(DISABLED)
+DISPLAY PROD_QM1 
+   QMNAME(PROD_QM1)                       ACCTCONO(DISABLED)
    ACCTINT(1800)                           ACCTMQI(OFF)
    CRDATE(2017-10-24)                      CRTIME(22.27.40)
    MAXMSGL(4194304)                        MAXPROPL(NOLIMIT)
@@ -376,7 +376,7 @@ DISPLAY QM_ORANGE
 dis qmgr
    
 display LISTENER(*)	
-display LISTENER(QM_ORANGE.lsnr)
+display LISTENER(PROD_QM1.lsnr)
 
 display CHANNEL(SYSTEM.DEF.SVRCONN)
 display CHANNEL(*)
@@ -385,7 +385,7 @@ display CHANNEL(*)
     
 ### Miscs
 Problem MQExplorer: Access no permitted. You are not authorised to perform this operation. (AMQ4036)  
-    $ runmqsc QM_ORANGE
+    $ runmqsc PROD_QM1
     SET CHLAUTH(*) TYPE(BLOCKUSER) USERLIST('nobody','*MQADMIN')
     SET CHLAUTH(SYSTEM.ADMIN.*) TYPE(BLOCKUSER) USERLIST('nobody')
 see: <http://www-01.ibm.com/support/docview.wss?uid=swg21577137>
@@ -401,22 +401,22 @@ Check the version of MQ:
 	
 	$ dspmqver
 
-Create the QM_ORANGE  queue managers
+Create the PROD_QM1  queue managers
 
-	crtmqm QM_ORANGE	
+	crtmqm PROD_QM1	
 
-Start the QM_ORANGE  queue managers:
+Start the PROD_QM1  queue managers:
 	
-	strmqm QM_ORANGE	
+	strmqm PROD_QM1	
 
 
 Check the status of the queue managers:
 
-	$ dspmq	-m QM_ORANGE
+	$ dspmq	-m PROD_QM1
 	
-Create the required objects under the QM_ORANGE queue manager:
+Create the required objects under the PROD_QM1 queue manager:
 
-	$ runmqsc QM_ORANGE	
+	$ runmqsc PROD_QM1	
 	
 	Define the local queue:
 	DEFINE QL(Q1.IN.QL)
@@ -425,19 +425,19 @@ Create the required objects under the QM_ORANGE queue manager:
 	DEFINE CHANNEL(MY.JMS.SVRCONN) CHLTYPE(SVRCONN)
 	
 	Define the listeners:
-	DEFINE LISTENER(QM_ORANGE.LIS) TRPTYPE(TCP) PORT(1414) CONTROL(QMGR)
+	DEFINE LISTENER(PROD_QM1.LIS) TRPTYPE(TCP) PORT(1414) CONTROL(QMGR)
 	
 	Start the listener:
-	START LISTENER(QM_ORANGE.LIS)
+	START LISTENER(PROD_QM1.LIS)
 	
-Create the client-connection channel for QM_ORANGE  queue manager:
+Create the client-connection channel for PROD_QM1  queue manager:
 	
-	DEFINE CHANNEL(MY.JMS.SVRCONN) CHLTYPE(CLNTCONN) CONNAME('192.168.56.101(1414)') QMNAME(QM_ORANGE)
+	DEFINE CHANNEL(MY.JMS.SVRCONN) CHLTYPE(CLNTCONN) CONNAME('192.168.56.101(1414)') QMNAME(PROD_QM1)
 
-Provide the authorizations for the QM_ORANGE queue manager for the Integration node to connect to the queue manager:
+Provide the authorizations for the PROD_QM1 queue manager for the Integration node to connect to the queue manager:
 	useradd -g web -G mqm wlsadm
-	setmqaut -m QM_ORANGE -t qmgr -p wlsadm +connect
-	setmqaut -m QM_ORANGE -n Q1.IN.QL -t q -p wlsadm +inq +get
+	setmqaut -m PROD_QM1 -t qmgr -p wlsadm +connect
+	setmqaut -m PROD_QM1 -n Q1.IN.QL -t q -p wlsadm +inq +get
 
 Ensure that all authorizations reflect the queue manager that is being used:
 		
