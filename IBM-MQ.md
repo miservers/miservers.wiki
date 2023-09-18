@@ -159,7 +159,7 @@ There are 2 auth types(AUTHTYPE attribute):
 	REFRESH SECURITY TYPE(CONNAUTH)
 
 	```
-2. Create an OS User ID and grant it to access a the QM  
+2. Create an OS User ID and grant it to access the QM  
 
 		$ useradd webi -g mqm 
 		
