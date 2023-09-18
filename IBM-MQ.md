@@ -139,25 +139,25 @@ There are 2 auth types(AUTHTYPE attribute):
 - **IDPWOS**: the queue manager uses the local operating system to authenticate the user ID and password.
 - **IDPWLDAP**: the queue manager uses an LDAP server to authenticate the user ID and password. 
 
- $ runmqsc PROD_QM1
+ 	$ runmqsc PROD_QM1
    
-```
-DISPLAY qmgr CONNAUTH
+	```
+	DISPLAY qmgr CONNAUTH
 
-DISPLAY CHLAUTH(*)
+	DISPLAY CHLAUTH(*)
    
 
-ALTER QMGR CONNAUTH(PROD.DEFAULT.AUTHINFO.IDPWOS)
-     DEFINE AUTHINFO(PROD.DEFAULT.AUTHINFO.IDPWOS) +
-     AUTHTYPE(IDPWOS) +
-     FAILDLAY(10) +
-     CHCKLOCL(OPTIONAL) +
-     CHCKCLNT(REQUIRED)
+	ALTER QMGR CONNAUTH(PROD.DEFAULT.AUTHINFO.IDPWOS)
+	     DEFINE AUTHINFO(PROD.DEFAULT.AUTHINFO.IDPWOS) +
+	     AUTHTYPE(IDPWOS) +
+	     FAILDLAY(10) +
+	     CHCKLOCL(OPTIONAL) +
+	     CHCKCLNT(REQUIRED)
 
-REFRESH SECURITY TYPE(CONNAUTH)
+	REFRESH SECURITY TYPE(CONNAUTH)
 
 
-```
+	```
 
 setmqaut -m MYQMGR -t qmgr -p myuser +connect +inq +dsp
 
