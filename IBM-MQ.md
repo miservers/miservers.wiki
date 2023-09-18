@@ -280,6 +280,11 @@ Env: Ubuntu 20.04
 	See [Authentication](#authentication)
 
 
+**Uses cases of IBM MQ**
+----------------------------------
+http://webspherepundit.com/websphere-mq
+
+
 **Websphere MQ**
 ----------------------------------
 
