@@ -3,6 +3,8 @@
 - [Configuration](#configuration)
 	- [Queue Manager](#queue-manager)
 	- [Channels](#channels)
+	- [Authentication](#authentication)
+	- [Authorization](#authorization)
 	- [Active/Passive multi-instances](#activepassive-multi-instances)
 	- [Commands](#commands)
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
