@@ -159,17 +159,21 @@ There are 2 auth types(AUTHTYPE attribute):
 	REFRESH SECURITY TYPE(CONNAUTH)
 
 	```
-2. Create an OS User ID and grant it 
+2. Create an OS User ID and grant it to access a the QM  
 
 		$ useradd webi -g mqm 
 		
 		$ setmqaut -m PROD_QM1 -t qmgr -p webi +connect +get +put +browse +inq
 
+3. Grant all users of mqm group to access to Q1 queue
+
 		$ setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +connect +get +put +browse +inq
 
+4. Refresh security
 
-$ runmqsc PROD_QM1  
-REFRESH SECURITY TYPE(CONNAUTH)
+		$ runmqsc PROD_QM1  
+			
+		REFRESH SECURITY TYPE(CONNAUTH)
 
 Dump authorisation
 
