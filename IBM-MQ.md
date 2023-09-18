@@ -157,10 +157,13 @@ There are 2 auth types(AUTHTYPE attribute):
 	REFRESH SECURITY TYPE(CONNAUTH)
 
 	```
+$ useradd webi -g mqm 
+$ setmqaut -m PROD_QM1 -t qmgr -p webi +all
 
-setmqaut -m PROD_QM1 -t qmgr -p webi +all
+$ setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +connect +get +put +browse +inq
 
-setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +connect +get +put +browse +inq
+$ runmqsc PROD_QM1  
+REFRESH SECURITY TYPE(CONNAUTH)
 
 Dump authorisation
 
