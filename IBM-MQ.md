@@ -120,17 +120,30 @@ There are two types of channels
 
 		DEFINE CHANNEL ('channel.name') CHLTYPE(CLNTCONN) CONNAME('hostname(portno)') TRPTYPE(TCP) DESCR('description')
 
-**Start/Stop Channels/Listener**
+### Listeners
 
-Two ways:
+    $ runmqsc PROD_QM1
+    
+    DEFINE LISTENER(PROD_QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
+    START LISTENER(PROD_QM1.lsnr)
+    end    
+    
+    ps -ef | grep runmqlsr
+    mqm       3135  2643 /opt/mqm/bin/runmqlsr -r -m PROD_QM1 -t TCP -p 1414 
+    
+    ; to delete a listener
+    DELETE LISTENER(PROD_QM1.lsnr)
 
-1. via runmqlsr
+Stop/Start Listener
 
-	$ runmqlsr -t tcp -p 1414 -m PROD_QM1
+	display LISTENER(*)
+	START LISTENER(PROD_QM1.lsnr)
 
-2. via MQSC
 
-	START CHANNEL(PROD.ADMIN.SVRCONN)
+	runmqlsr -m PROD_QM1 -t TCP -p 1414
+    endmqlsr -m PROD_QM1
+
+Same listener can service multiple queue managers,
 
 
 ### Authentication
@@ -327,30 +340,6 @@ Send and Read a message: using Sample programs(**MQSeriesAMS-*.rpm**)
     ./amqsget TESTQ PROD_QM1  ; get and remove message from queue
 
 
-#### Listener
-
-    runmqsc PROD_QM1
-    
-    DEFINE LISTENER(PROD_QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.93.107)
-    START LISTENER(PROD_QM1.lsnr)
-    end    
-    
-    ps -ef | grep runmqlsr
-    mqm       3135  2643 /opt/mqm/bin/runmqlsr -r -m PROD_QM1 -t TCP -p 1414 -i 192.168.93.107
-    
-    ; to delete a listener
-    DELETE LISTENER(PROD_QM1.lsnr)
-
-Stop/Start Listener
-
-	display LISTENER(*)
-	START LISTENER(PROD_QM1.lsnr)
-
-
-	runmqlsr -m PROD_QM1 -t TCP -p 1414
-    endmqlsr -m PROD_QM1
-
-Same listMQ Explorerener can service multiple queue managers,
 	
 #### Channel 
 Communication between queue managers relies on a channel. A channel is uni-directional; a second channel is required to return data.
