@@ -184,7 +184,7 @@ There are 2 auth types(AUTHTYPE attribute):
 2. Create an OS User ID and grant it to access the QM  
 
 		$ useradd webi -g mqm 
-		$ setmqaut -m PROD_QM1 -n PROD.* -t q -p app +all
+		$ setmqaut -m PROD_QM1 -n PROD.* -t q -p webi +all
 
 		$ setmqaut -m PROD_QM1 -t qmgr -p webi +connect +get +put +browse +inq
 		$ setmqaut -m DEV.QM1 -t qmgr -p webi +all
