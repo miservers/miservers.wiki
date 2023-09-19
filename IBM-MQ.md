@@ -293,6 +293,18 @@ Env: Ubuntu 20.04
 http://webspherepundit.com/websphere-mq
 
 
+**Programming Clients**
+----------------------------------
+- Clients
+There are two Client programming models: 
+
+- MQI (MQCONN  MQCONNX MQDISC MQOPEN  MQCLOSE MQSUB MQPUT  MQPUT1 MQGET MQCB  MQCTL...)
+- JMS (for non-Java languages use XMS)
+
+Each remotely connected client will have a SVRCONN channel running on its behalf. It is possible to have many thousands of these channels running into a single Queue Manager.
+
+The client must be able to identify which channel it should use to communicate with the queue manager.
+
 
 **Websphere MQ**
 ----------------------------------
