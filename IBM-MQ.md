@@ -149,8 +149,10 @@ Same listener can service multiple queue managers,
 ### Queues
 
 Queue Types:
-- Local Queue: A queue is known to a program as local if it is owned by the queue manager to which the program is connected. 
-- Remote Queue: To a program, a queue is remote if it is owned by a different queue manager to the one to which the program is connected.
+- **Local Queue**: A queue is known to a program as local if it is owned by the queue manager to which the program is connected. 
+- **Remote Queue**: To a program, a queue is remote if it is owned by a different queue manager to the one to which the program is connected.
+
+
 
 ### Authentication
 There are 2 auth types(AUTHTYPE attribute):
