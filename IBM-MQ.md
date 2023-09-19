@@ -271,13 +271,13 @@ Examples of MQSC
 ------------------------------------
 Env: Ubuntu 20.04 
 
-**Installating MQ Explorer**
+### Installating MQ Explorer
 
 	$ tar xvf ....tar.gz
 	$ ./Setup.bin ( as root)
 
 
-**Connect MQ Exlorer to a remote Queue Manager**
+### Connect MQ Exlorer to a remote Queue Manager
 
 See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allow-mq-explorer-remote-administration-mq-queue-manager-unix
 )
