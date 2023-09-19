@@ -8,6 +8,7 @@
 	- [Authorization](#authorization)
 	- [Active/Passive multi-instances](#activepassive-multi-instances)
 	- [Commands](#commands)
+	- [Logs](#logs)
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
 - [MQ Explorer](#mq-explorer)
 - [Websphere MQ](#websphere-mq)
@@ -222,9 +223,9 @@ See [this technote](https://www.ibm.com/support/pages/node/6985543)
 
 ### Logs
 
-QM Logs Directory:  **/var/mqm/qmgrs/PROD_QM1/errors** 
- 
-	 AMQERR01.LOG
+> $ ls **/var/mqm/qmgrs/PROD_QM1/errors** 
+
+		AMQERR01.LOG
 
 ### Commands
 
