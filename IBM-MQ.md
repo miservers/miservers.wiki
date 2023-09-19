@@ -11,6 +11,7 @@
 	- [Logs](#logs)
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
 - [MQ Explorer](#mq-explorer)
+- [Resolved Errors](#resolved-errors)
 - [Websphere MQ](#websphere-mq)
 - [Docs](#docs)
 
