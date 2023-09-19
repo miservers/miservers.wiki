@@ -187,6 +187,7 @@ There are 2 auth types(AUTHTYPE attribute):
 		$ setmqaut -m PROD_QM1 -n PROD.* -t q -p app +all
 
 		$ setmqaut -m PROD_QM1 -t qmgr -p webi +connect +get +put +browse +inq
+		$ setmqaut -m DEV.QM1 -t qmgr -p m.adam +connect +get +put +browse +inq
 
 3. Grant all users of mqm group to access to Q1 queue
 
