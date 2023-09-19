@@ -12,6 +12,7 @@
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
 - [MQ Explorer](#mq-explorer)
 - [Websphere MQ](#websphere-mq)
+- [Docs](#docs)
 
 ### History
 - 2014: IBM MQ 
@@ -480,8 +481,9 @@ Ensure that all authorizations reflect the queue manager that is being used:
 	
 	
 	
-## Docs
-----
+**Docs**
+--------------------------
+- Blog : https://www.freekb.net/Articles?tag=IBM%20MQ
 - WQM tutos: https://www.ibm.com/support/knowledgecenter/en/SSFKSJ_7.5.0/com.ibm.mq.explorer.doc/bi00112_.htm
 - https://webspheremqadministrator.blogspot.fr/2014/06/part-iv-websphere-mq-interview-questions.html
 - https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-mq.html
