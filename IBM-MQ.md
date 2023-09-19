@@ -279,6 +279,8 @@ Env: Ubuntu 20.04
 
 **Connect MQ Exlorer to a remote Queue Manager**
 
+See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allow-mq-explorer-remote-administration-mq-queue-manager-unix
+)
 1. Create a new Server Channel  
 
 	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
