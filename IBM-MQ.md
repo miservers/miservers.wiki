@@ -313,7 +313,9 @@ The client must be able to identify which channel it should use to communicate w
 
 **Resolved Errors**
 ----------------------------------
-
+- AMQ5534E: User ID 'm.adam' authentication failed
+  AMQ5542I: The failed authentication check was caused by the queue manager
+			CONNAUTH CHCKCLNT(REQUIRED) configuration.	
 
 **Websphere MQ**
 ----------------------------------
@@ -489,6 +491,7 @@ Ensure that all authorizations reflect the queue manager that is being used:
 **Docs**
 --------------------------
 - Blog : https://www.freekb.net/Articles?tag=IBM%20MQ
+- Use cases: http://webspherepundit.com/distributed-mq-channel-setup-single-way-communication
 - WQM tutos: https://www.ibm.com/support/knowledgecenter/en/SSFKSJ_7.5.0/com.ibm.mq.explorer.doc/bi00112_.htm
 - https://webspheremqadministrator.blogspot.fr/2014/06/part-iv-websphere-mq-interview-questions.html
 - https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-mq.html
