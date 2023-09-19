@@ -222,8 +222,9 @@ See [this technote](https://www.ibm.com/support/pages/node/6985543)
 
 ### Logs
 
-QM Logs Directory:  **/var/mqm/qmgrs/PROD_QM1/errors**  
-
+QM Logs Directory:  **/var/mqm/qmgrs/PROD_QM1/errors** 
+ 
+	 AMQERR01.LOG
 
 ### Commands
 
