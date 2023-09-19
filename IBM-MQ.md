@@ -292,9 +292,10 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 2. Listener must be UP  
 	see : [Listeners](#listeners)
 
-3. Authentication by user/passwd  
-
-	See [Authentication](#authentication)
+3. Authentication by user/passwd     
+   There are several options:  
+   3.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
+		$ usermod -a -G mqm m.adam
 
 
 **Uses cases of IBM MQ**
