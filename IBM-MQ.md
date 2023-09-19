@@ -281,8 +281,8 @@ Env: Ubuntu 20.04
 
 See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allow-mq-explorer-remote-administration-mq-queue-manager-unix
 )
-1. The Queue Manager must be running
- 
+1. The [Queue Manager](#queue-manager) must be running
+
 1. Create a new Server Channel  
 
 	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
