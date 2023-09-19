@@ -310,6 +310,10 @@ Each remotely connected client will have a SVRCONN channel running on its behalf
 The client must be able to identify which channel it should use to communicate with the queue manager.
 
 
+**Resolved Errors**
+----------------------------------
+
+
 **Websphere MQ**
 ----------------------------------
 
