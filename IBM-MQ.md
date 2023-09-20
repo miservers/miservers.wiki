@@ -165,24 +165,24 @@ There are 2 auth types(AUTHTYPE attribute):
 
 1. Enable authentication by **IDPWOS** on the QM:
 
- 	$ runmqsc DEV.QM1
-   
-	```
-	DISPLAY qmgr CONNAUTH
+	 	$ runmqsc DEV.QM1
+	and
+	
+		DISPLAY qmgr CONNAUTH
 
-	DISPLAY CHLAUTH(*)
+		DISPLAY CHLAUTH(*)
    
 
-	ALTER QMGR CONNAUTH(DEV.DEFAULT.AUTHINFO.IDPWOS)
-	     DEFINE AUTHINFO(DEV.DEFAULT.AUTHINFO.IDPWOS) +
+		ALTER QMGR CONNAUTH(DEV.DEFAULT.AUTHINFO.IDPWOS)
+	    
+		DEFINE AUTHINFO(DEV.DEFAULT.AUTHINFO.IDPWOS) +
 	     AUTHTYPE(IDPWOS) +
 	     FAILDLAY(10) +
 	     CHCKLOCL(OPTIONAL) +
 	     CHCKCLNT(REQUIRED)
 
-	REFRESH SECURITY TYPE(CONNAUTH)
+		REFRESH SECURITY TYPE(CONNAUTH)
 
-	```
 2. Create an OS User ID and grant it to access the QM  
 
 		$ useradd webi -g mqm 
@@ -212,7 +212,7 @@ https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-
     
     $ setmqaut -m DEV.QM1 -n a.* -t queue -p anass +all
     
-	And refresh the Security:
+And refresh the Security:
 
     runmqsc:
 		REFRESH SECURITY TYPE(CONNAUTH)
@@ -286,7 +286,7 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 
 1. Create a new Server Channel  
 
-	DEFINE CHANNEL(DEV.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
+		DEFINE CHANNEL(DEV.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
 
 2. Listener must be UP  
 	see : [Listeners](#listeners)
@@ -297,13 +297,16 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 	and [this](https://www.ibm.com/docs/en/ibm-mq/9.2?topic=issues-creating-new-chlauth-rules-users)
 
 	- Block the MCAUSER "nobody".  
-		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
+		
+			SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
 
 	- Remove all access to DEV.ADMIN.SVRCONN ...  
-		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(*) ACTION(REMOVE)
+		
+			SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(*) ACTION(REMOVE)
 
 	- Add an entry for the client(ipaddr) that needs access.
-		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
+		
+			SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
 
 4. [Enable Authentication by user/passwd](#authentication)     
    There are several options:    
