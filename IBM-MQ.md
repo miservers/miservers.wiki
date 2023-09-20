@@ -212,6 +212,8 @@ https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-
     
     $ setmqaut -m DEV.QM1 -n a.* -t queue -p anass +all
     
+	And refresh the Security:
+
     runmqsc:
 		REFRESH SECURITY TYPE(CONNAUTH)
 
@@ -308,6 +310,11 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
    4.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
 		$ usermod -a -G mqm m.adam
 
+
+	And refresh the Security:
+	
+    runmqsc:   
+		REFRESH SECURITY TYPE(CONNAUTH)
 
 **Uses cases of IBM MQ**
 ----------------------------------
