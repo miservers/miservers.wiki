@@ -288,14 +288,14 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
 
 2. Set Authentication
-	The first rule blocks MCAUSER "nobody".
-	SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
+	- Block the MCAUSER "nobody".  
+		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
 
-	The second rule removes all access to SYSTEM.ADMIN.SVRCONN ...
-	SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(*) ACTION(REMOVE)
+	- Remove all access to DEV.ADMIN.SVRCONN ...  
+		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(*) ACTION(REMOVE)
 
-	... and the third rule adds an entry for the server that needs access.
-	SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(9.27.4x.7y) USERSRC(CHANNEL)
+	- Add an entry for the server that needs access.
+		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(9.27.4x.7y) USERSRC(CHANNEL)
 
 2. Listener must be UP  
 	see : [Listeners](#listeners)
