@@ -301,7 +301,7 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 	- Remove all access to DEV.ADMIN.SVRCONN ...  
 		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(*) ACTION(REMOVE)
 
-	- Add an entry for the server that needs access.
+	- Add an entry for the client(ipaddr) that needs access.
 		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
 
 4. [Authentication](#authentication) by user/passwd     
