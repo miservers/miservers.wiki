@@ -288,6 +288,8 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
 
 2. Set Authentication
+	See this [thechnote](https://www.ibm.com/support/pages/mq-rc-2035-mqrcnotauthorized-or-amq4036-or-jmswmq2013-when-using-client-connection-mq-administrator-chlauth-channel-authentication-records)
+
 	- Block the MCAUSER "nobody".  
 		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
 
