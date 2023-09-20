@@ -56,11 +56,11 @@ It is the Runtime that provides a logical container for message queue. It is als
 **Create a Queue Manager**
 
 	$ su - mqm
-	$ crtmqm PROD_QM1
+	$ crtmqm DEV.QM1
 
 Create a QM with options:
 
-	$ crtmqm -ld /path/to/logs -md /path/to/qmgrs PROD_QM1
+	$ crtmqm -ld /path/to/logs -md /path/to/qmgrs DEV.QM1
 
 Some Options for crtmqm:   
 * -md : data files Directory, by default '/var/mqm/qmgrs'
@@ -71,23 +71,23 @@ Some Options for crtmqm:
 Let's take a look at  /var/mqm/**mqs.ini**:
 
 		QueueManager:
-		   Name=PROD_QM1
+		   Name=DEV.QM1
 		   Prefix=/var/mqm
-		   Directory=PROD_QM1
+		   Directory=DEV.QM1
 		   InstallationName=Installation1
 
 **Start the QM**
 
-	$ strmqm PROD_QM1
+	$ strmqm DEV.QM1
 
 **Dispaly the Status of the QM** 
 	
-	$ dspmq -m PROD_QM1
-		QMNAME(PROD_QM1)        STATUS(Running)
+	$ dspmq -m DEV.QM1
+		QMNAME(DEV.QM1)        STATUS(Running)
 
 **Stop the QM**    	 
 
-	$ endmqm PROD_QM1
+	$ endmqm DEV.QM1
 
 ### Channels
 Channels are a communication link, used to connect Client to queue manager , or QM to QM.
@@ -126,26 +126,26 @@ There are two types of channels
 
 ### Listeners
 
-    $ runmqsc PROD_QM1
+    $ runmqsc DEV.QM1
     
-    DEFINE LISTENER(PROD_QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
-    START LISTENER(PROD_QM1.lsnr)
+    DEFINE LISTENER(DEV.QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
+    START LISTENER(DEV.QM1.lsnr)
     end    
     
     ps -ef | grep runmqlsr
-    mqm       3135  2643 /opt/mqm/bin/runmqlsr -r -m PROD_QM1 -t TCP -p 1414 
+    mqm       3135  2643 /opt/mqm/bin/runmqlsr -r -m DEV.QM1 -t TCP -p 1414 
     
     ; to delete a listener
-    DELETE LISTENER(PROD_QM1.lsnr)
+    DELETE LISTENER(DEV.QM1.lsnr)
 
 Stop/Start Listener
 
 	display LISTENER(*)
-	START LISTENER(PROD_QM1.lsnr)
+	START LISTENER(DEV.QM1.lsnr)
 
 
-	runmqlsr -m PROD_QM1 -t TCP -p 1414
-    endmqlsr -m PROD_QM1
+	runmqlsr -m DEV.QM1 -t TCP -p 1414
+    endmqlsr -m DEV.QM1
 
 Same listener can service multiple queue managers,
 
@@ -165,7 +165,7 @@ There are 2 auth types(AUTHTYPE attribute):
 
 1. Enable authentication by **IDPWOS** on the QM:
 
- 	$ runmqsc PROD_QM1
+ 	$ runmqsc DEV.QM1
    
 	```
 	DISPLAY qmgr CONNAUTH
@@ -173,8 +173,8 @@ There are 2 auth types(AUTHTYPE attribute):
 	DISPLAY CHLAUTH(*)
    
 
-	ALTER QMGR CONNAUTH(PROD.DEFAULT.AUTHINFO.IDPWOS)
-	     DEFINE AUTHINFO(PROD.DEFAULT.AUTHINFO.IDPWOS) +
+	ALTER QMGR CONNAUTH(DEV.DEFAULT.AUTHINFO.IDPWOS)
+	     DEFINE AUTHINFO(DEV.DEFAULT.AUTHINFO.IDPWOS) +
 	     AUTHTYPE(IDPWOS) +
 	     FAILDLAY(10) +
 	     CHCKLOCL(OPTIONAL) +
@@ -186,33 +186,33 @@ There are 2 auth types(AUTHTYPE attribute):
 2. Create an OS User ID and grant it to access the QM  
 
 		$ useradd webi -g mqm 
-		$ setmqaut -m PROD_QM1 -n PROD.* -t q -p webi +all
+		$ setmqaut -m DEV.QM1 -n DEV.* -t q -p webi +all
 
-		$ setmqaut -m PROD_QM1 -t qmgr -p webi +connect +get +put +browse +inq
+		$ setmqaut -m DEV.QM1 -t qmgr -p webi +connect +get +put +browse +inq
 		$ setmqaut -m DEV.QM1 -t qmgr -p webi +all
 
 3. Grant all users of mqm group to access to Q1 queue
 
-		$ setmqaut -m PROD_QM1 -n Q1 -t q -g mqm +connect +get +put +browse +inq 
+		$ setmqaut -m DEV.QM1 -n Q1 -t q -g mqm +connect +get +put +browse +inq 
 
 4. Refresh security
 
-		$ runmqsc PROD_QM1  
+		$ runmqsc DEV.QM1  
 			
 		REFRESH SECURITY TYPE(CONNAUTH)
 
 Dump authorisation
 
-	$ dmpmqaut -m PROD_QM1                        ;dump all 
-	$ dmpmqaut -m PROD_QM1 -n MYAPP.JMS.SVRCONN   ;dump a profile(ie channel) auth
+	$ dmpmqaut -m DEV.QM1                        ;dump all 
+	$ dmpmqaut -m DEV.QM1 -n MYAPP.JMS.SVRCONN   ;dump a profile(ie channel) auth
 	
 
 ### Authorization
 https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-mq.html
     
-    $ setmqaut -m PROD_QM1 -n a.* -t queue -p anass +all
+    $ setmqaut -m DEV.QM1 -n a.* -t queue -p anass +all
     
-    $ runmqsc PROD_QM1
+    $ runmqsc DEV.QM1
 	
 	REFRESH SECURITY TYPE(CONNAUTH)
 
@@ -226,7 +226,7 @@ See [this technote](https://www.ibm.com/support/pages/node/6985543)
 
 ### Logs
 
-> $ ls **/var/mqm/qmgrs/PROD_QM1/errors** 
+> $ ls **/var/mqm/qmgrs/DEV.QM1/errors** 
 
 		AMQERR01.LOG
 
@@ -234,7 +234,7 @@ See [this technote](https://www.ibm.com/support/pages/node/6985543)
 
 	$ dspmqver				; display the version of MQ
 	$ dspmq					; check status of queue managers
-	$ endmqm -i PROD_QM1	; shutdown immediate of qm
+	$ endmqm -i DEV.QM1	; shutdown immediate of qm
 
 **MQSC** : MQ Script Commands
 -----------------------------------
@@ -244,7 +244,7 @@ Example of Create a Local queue:
 
 1. Start the script tool (su - mqm)
 
-		$ runmqsc PROD_QM1
+		$ runmqsc DEV.QM1
 
 2. Create the a local queue LQ1
 
@@ -285,7 +285,7 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 
 1. Create a new Server Channel  
 
-	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
+	DEFINE CHANNEL(DEV.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
 
 2. Listener must be UP  
 	see : [Listeners](#listeners)
@@ -343,11 +343,11 @@ Connect using user **mqm**
 
 #### Create a Queue Manager
 
-    crtmqm  PROD_QM1
+    crtmqm  DEV.QM1
     
 #### Files
 
-    qm.ini: /var/mqm/qmgrs/PROD_QM1/qm.ini
+    qm.ini: /var/mqm/qmgrs/DEV.QM1/qm.ini
     /var/mqm	gestionnaire et files
     /var/mqm/log	logs des gestionnaires	
 	/usr/lpp/mqm	code MQSERIES AIX
@@ -362,15 +362,15 @@ UNIX: /var/mqm/log/
 
 #### Start/Start Queue Manager
 
-    strmqm PROD_QM1
-    endmqm PROD_QM1
+    strmqm DEV.QM1
+    endmqm DEV.QM1
 
     $ ps -ef | grep mqm
-      mqm      13934  2298   /opt/mqm/bin/amqzxma0 -m PROD_QM1 -u mqm
+      mqm      13934  2298   /opt/mqm/bin/amqzxma0 -m DEV.QM1 -u mqm
 
 
 #### Create a Local Queue
-    $ runmqsc PROD_QM1
+    $ runmqsc DEV.QM1
     define qlocal (Q1)
 
 #### Display QMGR
@@ -380,7 +380,7 @@ UNIX: /var/mqm/log/
 
 #### Start MQSC for queue manager QMGR1
 
-    runmqsc PROD_QM1
+    runmqsc DEV.QM1
 
 
 #### Create a Test Queue
@@ -393,9 +393,9 @@ UNIX: /var/mqm/log/
 Send and Read a message: using Sample programs(**MQSeriesAMS-*.rpm**)
 
     cd samp/bin/
-    ./amqsput TESTQ PROD_QM1  ; put message test in queue 
-    ./amqsbcg TESTQ PROD_QM1  ; display headers
-    ./amqsget TESTQ PROD_QM1  ; get and remove message from queue
+    ./amqsput TESTQ DEV.QM1  ; put message test in queue 
+    ./amqsbcg TESTQ DEV.QM1  ; display headers
+    ./amqsget TESTQ DEV.QM1  ; get and remove message from queue
 
 
 	
@@ -419,11 +419,11 @@ you need to manage using MQ explorer
 	
 #### DISPLAY
 ```
-$ runmqsc PROD_QM1
+$ runmqsc DEV.QM1
 DISPLAY
 
-DISPLAY PROD_QM1 
-   QMNAME(PROD_QM1)                       ACCTCONO(DISABLED)
+DISPLAY DEV.QM1 
+   QMNAME(DEV.QM1)                       ACCTCONO(DISABLED)
    ACCTINT(1800)                           ACCTMQI(OFF)
    CRDATE(2017-10-24)                      CRTIME(22.27.40)
    MAXMSGL(4194304)                        MAXPROPL(NOLIMIT)
@@ -433,7 +433,7 @@ DISPLAY PROD_QM1
 dis qmgr
    
 display LISTENER(*)	
-display LISTENER(PROD_QM1.lsnr)
+display LISTENER(DEV.QM1.lsnr)
 
 display CHANNEL(SYSTEM.DEF.SVRCONN)
 display CHANNEL(*)
@@ -442,7 +442,7 @@ display CHANNEL(*)
     
 ### Miscs
 Problem MQExplorer: Access no permitted. You are not authorised to perform this operation. (AMQ4036)  
-    $ runmqsc PROD_QM1
+    $ runmqsc DEV.QM1
     SET CHLAUTH(*) TYPE(BLOCKUSER) USERLIST('nobody','*MQADMIN')
     SET CHLAUTH(SYSTEM.ADMIN.*) TYPE(BLOCKUSER) USERLIST('nobody')
 see: <http://www-01.ibm.com/support/docview.wss?uid=swg21577137>
@@ -458,22 +458,22 @@ Check the version of MQ:
 	
 	$ dspmqver
 
-Create the PROD_QM1  queue managers
+Create the DEV.QM1  queue managers
 
-	crtmqm PROD_QM1	
+	crtmqm DEV.QM1	
 
-Start the PROD_QM1  queue managers:
+Start the DEV.QM1  queue managers:
 	
-	strmqm PROD_QM1	
+	strmqm DEV.QM1	
 
 
 Check the status of the queue managers:
 
-	$ dspmq	-m PROD_QM1
+	$ dspmq	-m DEV.QM1
 	
-Create the required objects under the PROD_QM1 queue manager:
+Create the required objects under the DEV.QM1 queue manager:
 
-	$ runmqsc PROD_QM1	
+	$ runmqsc DEV.QM1	
 	
 	Define the local queue:
 	DEFINE QL(Q1.IN.QL)
@@ -482,19 +482,19 @@ Create the required objects under the PROD_QM1 queue manager:
 	DEFINE CHANNEL(MY.JMS.SVRCONN) CHLTYPE(SVRCONN)
 	
 	Define the listeners:
-	DEFINE LISTENER(PROD_QM1.LIS) TRPTYPE(TCP) PORT(1414) CONTROL(QMGR)
+	DEFINE LISTENER(DEV.QM1.LIS) TRPTYPE(TCP) PORT(1414) CONTROL(QMGR)
 	
 	Start the listener:
-	START LISTENER(PROD_QM1.LIS)
+	START LISTENER(DEV.QM1.LIS)
 	
-Create the client-connection channel for PROD_QM1  queue manager:
+Create the client-connection channel for DEV.QM1  queue manager:
 	
-	DEFINE CHANNEL(MY.JMS.SVRCONN) CHLTYPE(CLNTCONN) CONNAME('192.168.56.101(1414)') QMNAME(PROD_QM1)
+	DEFINE CHANNEL(MY.JMS.SVRCONN) CHLTYPE(CLNTCONN) CONNAME('192.168.56.101(1414)') QMNAME(DEV.QM1)
 
-Provide the authorizations for the PROD_QM1 queue manager for the Integration node to connect to the queue manager:
+Provide the authorizations for the DEV.QM1 queue manager for the Integration node to connect to the queue manager:
 	useradd -g web -G mqm wlsadm
-	setmqaut -m PROD_QM1 -t qmgr -p wlsadm +connect
-	setmqaut -m PROD_QM1 -n Q1.IN.QL -t q -p wlsadm +inq +get
+	setmqaut -m DEV.QM1 -t qmgr -p wlsadm +connect
+	setmqaut -m DEV.QM1 -n Q1.IN.QL -t q -p wlsadm +inq +get
 
 Ensure that all authorizations reflect the queue manager that is being used:
 		
