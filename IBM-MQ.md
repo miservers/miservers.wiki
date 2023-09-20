@@ -132,6 +132,8 @@ Create a Listener
     
     DEFINE LISTENER(DEV.QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
 
+	DISPLAY LISTENER(*)
+	
 Start a Listener:
 
 	START LISTENER(DEV.QM1.lsnr)
@@ -147,9 +149,11 @@ To delete a listener
 
 Stop/Start Listener
 
-	display LISTENER(*)
+via runmqsc: 
+
 	START LISTENER(DEV.QM1.lsnr)
 
+Via shell:
 
 	runmqlsr -m DEV.QM1 -t TCP -p 1414
     endmqlsr -m DEV.QM1
