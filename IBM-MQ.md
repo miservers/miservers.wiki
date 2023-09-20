@@ -306,15 +306,15 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
 
 4. [Enable Authentication by user/passwd](#authentication)     
-   There are several options:  
+   There are several options:    
    4.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
-		$ usermod -a -G mqm m.adam
 
+		$ usermod -a -G mqm m.adam
 
 	And refresh the Security:
 	
-    runmqsc:   
-		REFRESH SECURITY TYPE(CONNAUTH)
+	    runmqsc:   
+			REFRESH SECURITY TYPE(CONNAUTH)
 
 **Uses cases of IBM MQ**
 ----------------------------------
