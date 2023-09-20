@@ -295,7 +295,7 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(*) ACTION(REMOVE)
 
 	- Add an entry for the server that needs access.
-		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(9.27.4x.7y) USERSRC(CHANNEL)
+		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
 
 2. Listener must be UP  
 	see : [Listeners](#listeners)
