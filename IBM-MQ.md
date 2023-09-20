@@ -287,7 +287,11 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 
 	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
 
-2. Set Authentication
+2. Listener must be UP  
+	see : [Listeners](#listeners)
+
+
+3. Set CHLAUTH  
 	See this [thechnote](https://www.ibm.com/support/pages/mq-rc-2035-mqrcnotauthorized-or-amq4036-or-jmswmq2013-when-using-client-connection-mq-administrator-chlauth-channel-authentication-records)
 
 	- Block the MCAUSER "nobody".  
@@ -299,12 +303,9 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 	- Add an entry for the server that needs access.
 		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
 
-2. Listener must be UP  
-	see : [Listeners](#listeners)
-
-3. [Authentication](#authentication) by user/passwd     
+4. [Authentication](#authentication) by user/passwd     
    There are several options:  
-   3.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
+   4.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
 		$ usermod -a -G mqm m.adam
 
 
