@@ -201,7 +201,7 @@ There are 2 auth types(AUTHTYPE attribute):
 			
 		REFRESH SECURITY TYPE(CONNAUTH)
 
-Dump authorisation
+**Dump authorisation**
 
 	$ dmpmqaut -m DEV.QM1                        ;dump all 
 	$ dmpmqaut -m DEV.QM1 -n MYAPP.JMS.SVRCONN   ;dump a profile(ie channel) auth
