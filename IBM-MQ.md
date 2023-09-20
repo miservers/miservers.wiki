@@ -287,12 +287,20 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 
 	DEFINE CHANNEL(PROD.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
 
-	DISPLAY CHANNEL(PROD.ADMIN.SVRCONN) 
+2. Set Authentication
+	The first rule blocks MCAUSER "nobody".
+	SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
+
+	The second rule removes all access to SYSTEM.ADMIN.SVRCONN ...
+	SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(*) ACTION(REMOVE)
+
+	... and the third rule adds an entry for the server that needs access.
+	SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(9.27.4x.7y) USERSRC(CHANNEL)
 
 2. Listener must be UP  
 	see : [Listeners](#listeners)
 
-3. Authentication by user/passwd     
+3. [Authentication](#authentication) by user/passwd     
    There are several options:  
    3.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
 		$ usermod -a -G mqm m.adam
