@@ -133,7 +133,7 @@ Create a Listener
     DEFINE LISTENER(DEV.QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
 
 	DISPLAY LISTENER(*)
-	
+
 Start a Listener:
 
 	START LISTENER(DEV.QM1.lsnr)
@@ -149,14 +149,14 @@ To delete a listener
 
 Stop/Start Listener
 
-via runmqsc: 
+- via runmqsc: 
 
-	START LISTENER(DEV.QM1.lsnr)
+		START LISTENER(DEV.QM1.lsnr)
 
-Via shell:
+- Via shell:
 
-	runmqlsr -m DEV.QM1 -t TCP -p 1414
-    endmqlsr -m DEV.QM1
+		runmqlsr -m DEV.QM1 -t TCP -p 1414
+    	endmqlsr -m DEV.QM1
 
 Same listener can service multiple queue managers,
 
