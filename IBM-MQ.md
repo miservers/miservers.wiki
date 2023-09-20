@@ -212,11 +212,10 @@ https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-
     
     $ setmqaut -m DEV.QM1 -n a.* -t queue -p anass +all
     
-    $ runmqsc DEV.QM1
-	
-	REFRESH SECURITY TYPE(CONNAUTH)
+    runmqsc:
+		REFRESH SECURITY TYPE(CONNAUTH)
 
-    DISPLAY CHLAUTH(*)
+    	DISPLAY CHLAUTH(*)
     
 
 ### Active/Passive multi-instances
