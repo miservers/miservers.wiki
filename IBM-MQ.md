@@ -293,6 +293,7 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 
 3. Set CHLAUTH  
 	See this [thechnote](https://www.ibm.com/support/pages/mq-rc-2035-mqrcnotauthorized-or-amq4036-or-jmswmq2013-when-using-client-connection-mq-administrator-chlauth-channel-authentication-records)
+	and [this](https://www.ibm.com/docs/en/ibm-mq/9.2?topic=issues-creating-new-chlauth-rules-users)
 
 	- Block the MCAUSER "nobody".  
 		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
