@@ -126,19 +126,23 @@ There are two types of channels
 
 ### Listeners
 
+Create a Listener
+
     $ runmqsc DEV.QM1
     
     DEFINE LISTENER(DEV.QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
-    
-	START LISTENER(DEV.QM1.lsnr)
-    end    
 
- Check
+Start a Listener:
+
+	START LISTENER(DEV.QM1.lsnr)
+
+Check the listener
 
     $ ps -ef | grep runmqlsr
     mqm       3135  2643 /opt/mqm/bin/runmqlsr -r -m DEV.QM1 -t TCP -p 1414 
     
-To delete a listener
+To delete a listener  
+
     DELETE LISTENER(DEV.QM1.lsnr)
 
 Stop/Start Listener
