@@ -363,12 +363,8 @@ Listener can be started with :
 
 		$ ps -ef | grep runmqlsr
 
-- Enable connexion from Explorer MQ
-		setmqaut -m QM2 -t qmgr -p adam +all
-
-		runmqsc QM2
-			
-			REFRESH SECURITY TYPE(CONNAUTH)
+- [Enable connexion from Explorer MQ](#connect-mq-exlorer-to-a-remote-queue-manager)
+		
 
 **Source QM1**:
 - Create QM, Transmission Queue
@@ -390,11 +386,11 @@ NOTE : The Sender Channel Name created here should be same as the Receive Channe
 
 Usually the naming  convention is source.to.destination for ease of understanding the infra
 
-		DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME(‘192.168.111.128(1414)’) XMITQ(QM2.XMITQ)
+		DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME('192.168.56.103(1414)') XMITQ(QM2.XMITQ)
 
 Define the Remote Queue Definitions with Remote Queue Name and Remote Qmgr Name
 
-	DEFINE QREMOTE(QRMT02) RNAME(QL.A) RQMNAME(QM2) XMITQ(QM2.XMITQ)
+	DEFINE QREMOTE(QRMT.2) RNAME(QL.1) RQMNAME(QM2) XMITQ(QM2.XMITQ)
 
 - Start the Sender Channel QM1.QM2
 
@@ -405,6 +401,8 @@ NOTE: As the receiver channel is still not created and started, … the sender c
 - Display the Channel Status QM1.QM2
 
 		display chstatus(QM1.QM2)
+
+- - [Enable connexion from Explorer MQ](#connect-mq-exlorer-to-a-remote-queue-manager)
 
 
 **Programming Clients**
