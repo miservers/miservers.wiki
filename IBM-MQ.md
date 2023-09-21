@@ -404,8 +404,25 @@ NOTE: As the receiver channel is still not created and started, … the sender c
 
 - Listener (Optional)
 
-	DEFINE LISTENER(QM1.LISTENER) TRPTYPE(TCP) PORT(1415) IPADDR(192.168.56.103)
-	START LISTENER(QM1.LISTENER)
+		DEFINE LISTENER(QM1.LISTENER) TRPTYPE(TCP) PORT(1415) IPADDR(192.168.56.103)
+		START LISTENER(QM1.LISTENER)
+
+- Auth
+			
+			DEFINE CHANNEL (DEV.APP.SVRCONN) CHLTYPE(SVRCONN) DESCR('description')
+			
+			ALTER QMGR CONNAUTH(DEV.AUTHINFO.IDPWOS)
+			DEFINE AUTHINFO(DEV.AUTHINFO.IDPWOS) AUTHTYPE(IDPWOS) FAILDLAY(10) CHCKLOCL(OPTIONAL) CHCKCLNT(REQUIRED)
+
+			$ useradd adam -p changeit
+			$ setmqaut -m QM1 -n QM2.XMITQ -t queue -p adam +all
+			$ setmqaut -m QM1 -t qmgr -p adam +all
+
+- refresh Security
+
+		$ runmqsc QM1
+			
+			REFRESH SECURITY TYPE(CONNAUTH)
 
 
 - [Enable connexion from Explorer MQ](#connect-mq-exlorer-to-a-remote-queue-manager)
