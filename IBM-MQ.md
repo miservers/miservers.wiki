@@ -335,7 +335,49 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 http://webspherepundit.com/websphere-mq
 
 ### Single way communication between two QM : DEV.QM1 to DEV.QM2
+Remote QM2:
+crtmqm QMC02
+strmqm QMC01
+runmqsc QMC01
+DEFINE QLOCAL(QL.A)
+DEFINE LISTENER(QMC02.LISTENER) TRPTYPE(TCP) PORT(1414) IPADDR(192.168.111.128)
+START LISTENER(QMC02.LISTENER)
+/opt/mqm/bin/runmqlsr -r -m QMC02 -t TCP -p 1414 -i 192.168.111.128
 
+Receiver Channel
+DEFINE CHL(QMC01.QMC02) CHLTYPE(RCVR) REPLACE TRPTYPE(TCP)
+START CHANNEL(QMC01.QMC02)
+DISPLAY LSSTATUS (QMC02.LISTENER)
+DISPLAY CHSTATUS(QMC01.QMC02)
+ps -ef | grep runmqlsr
+
+Source QM1:
+$ crtmqm QMC01
+$ strmqm QMC01
+$ runmqsc QMC01
+Create Transmission Queue:
+
+DEFINE QLOCAL(QMC02.XMITQ) REPLACE USAGE(XMITQ)
+
+Create the Sender Channel QMC01.QMC02  with these details
+a)  CHLTYPE and TRPTYPE ( as we are using TCP protocol for connection )
+b) CONNAME ( Use the Ip address of the Destination QMgr and the port of the Dest Listener)
+c) XMITQ ( Use the Transmission Queue for the senders channel )
+
+NOTE : The Sender Channel Name created here should be same as the Receive Channel created for the Destination QMgr QMC02
+
+Usually the naming  convention is source.to.destination for ease of understanding the infra
+DEFINE CHANNEL(QMC01.QMC02) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME(‘192.168.111.128(1414)’) XMITQ(QMC02.XMITQ)
+
+Step6: Define the Remote Queue Definitions with Remote Queue Name and Remote Qmgr Name
+DEFINE QREMOTE(QRMT02) RNAME(QL.A) RQMNAME(QMC02) XMITQ(QMC02.XMITQ)
+
+Step7: Start the Sender Channel QMC01.QMC02
+NOTE: As the receiver channel is still not created and started, … the sender channel will still not be in the running status
+START CHANNEL(QMC01.QMC02)
+
+Step8: Display the Channel Status QMC01.QMC02
+display chstatus(QMC01.QMC02)
 
 
 **Programming Clients**
