@@ -334,6 +334,8 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 ----------------------------------
 http://webspherepundit.com/websphere-mq
 
+### Single way communication between two QM : DEV.QM1 to DEV.QM2
+
 
 **Programming Clients**
 ----------------------------------
