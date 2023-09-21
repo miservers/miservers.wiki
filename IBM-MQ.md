@@ -329,7 +329,7 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 	    runmqsc:   
 			REFRESH SECURITY TYPE(CONNAUTH)
 
-**Uses cases of IBM MQ**
+**Use cases of IBM MQ**
 ----------------------------------
 http://webspherepundit.com/websphere-mq
 
