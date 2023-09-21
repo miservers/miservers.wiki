@@ -11,6 +11,7 @@
 	- [Logs](#logs)
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
 - [MQ Explorer](#mq-explorer)
+- [Use cases](#use-cases)
 - [Resolved Errors](#resolved-errors)
 - [Websphere MQ](#websphere-mq)
 - [Docs](#docs)
@@ -329,7 +330,7 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 	    runmqsc:   
 			REFRESH SECURITY TYPE(CONNAUTH)
 
-**Use cases of IBM MQ**
+**Use cases**
 ----------------------------------
 http://webspherepundit.com/websphere-mq
 
