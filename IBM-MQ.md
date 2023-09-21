@@ -360,33 +360,41 @@ Listener can be started with :
 
 		$ ps -ef | grep runmqlsr
 
-Source QM1:
-$ crtmqm QM1
-$ strmqm QM1
-$ runmqsc QM1
+**Source QM1**:
+- Create QM, Transmission Queue
+
+		$ crtmqm QM1
+		$ strmqm QM1
+		$ runmqsc QM1
+
 Create Transmission Queue:
 
-DEFINE QLOCAL(QM2.XMITQ) REPLACE USAGE(XMITQ)
+		DEFINE QLOCAL(QM2.XMITQ) REPLACE USAGE(XMITQ)
 
-Create the Sender Channel QM1.QM2  with these details
-a)  CHLTYPE and TRPTYPE ( as we are using TCP protocol for connection )
-b) CONNAME ( Use the Ip address of the Destination QMgr and the port of the Dest Listener)
-c) XMITQ ( Use the Transmission Queue for the senders channel )
+- Create the Sender Channel QM1.QM2  with these details
+-- CHLTYPE and TRPTYPE ( as we are using TCP protocol for connection )
+-- CONNAME ( Use the Ip address of the Destination QMgr and the port of the Dest Listener)
+-- XMITQ ( Use the Transmission Queue for the senders channel )
 
 NOTE : The Sender Channel Name created here should be same as the Receive Channel created for the Destination QMgr QM2
 
 Usually the naming  convention is source.to.destination for ease of understanding the infra
-DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME(‘192.168.111.128(1414)’) XMITQ(QM2.XMITQ)
 
-Step6: Define the Remote Queue Definitions with Remote Queue Name and Remote Qmgr Name
-DEFINE QREMOTE(QRMT02) RNAME(QL.A) RQMNAME(QM2) XMITQ(QM2.XMITQ)
+		DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME(‘192.168.111.128(1414)’) XMITQ(QM2.XMITQ)
 
-Step7: Start the Sender Channel QM1.QM2
+Define the Remote Queue Definitions with Remote Queue Name and Remote Qmgr Name
+
+	DEFINE QREMOTE(QRMT02) RNAME(QL.A) RQMNAME(QM2) XMITQ(QM2.XMITQ)
+
+- Start the Sender Channel QM1.QM2
+
 NOTE: As the receiver channel is still not created and started, … the sender channel will still not be in the running status
-START CHANNEL(QM1.QM2)
 
-Step8: Display the Channel Status QM1.QM2
-display chstatus(QM1.QM2)
+		START CHANNEL(QM1.QM2)
+
+- Display the Channel Status QM1.QM2
+
+		display chstatus(QM1.QM2)
 
 
 **Programming Clients**
