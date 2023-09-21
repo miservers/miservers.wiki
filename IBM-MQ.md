@@ -335,14 +335,19 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 http://webspherepundit.com/websphere-mq
 
 ### Single way communication between two QM : DEV.QM1 to DEV.QM2
-Remote QM2:
-crtmqm QMC02
-strmqm QMC01
-runmqsc QMC01
-DEFINE QLOCAL(QL.A)
-DEFINE LISTENER(QMC02.LISTENER) TRPTYPE(TCP) PORT(1414) IPADDR(192.168.111.128)
-START LISTENER(QMC02.LISTENER)
-/opt/mqm/bin/runmqlsr -r -m QMC02 -t TCP -p 1414 -i 192.168.111.128
+**Remote QM2**:
+
+	$ crtmqm QMC02
+	$ strmqm QMC01
+	$ runmqsc QMC01
+		DEFINE QLOCAL(QL.A)
+		
+		DEFINE LISTENER(QMC02.LISTENER) TRPTYPE(TCP) PORT(1414) IPADDR(192.168.111.128)
+		START LISTENER(QMC02.LISTENER)
+
+Listener can be started with :
+
+		$runmqlsr -r -m QMC02 -t TCP -p 1414 -i 192.168.111.128
 
 Receiver Channel
 DEFINE CHL(QMC01.QMC02) CHLTYPE(RCVR) REPLACE TRPTYPE(TCP)
