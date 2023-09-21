@@ -132,7 +132,7 @@ Create a Listener
     $ runmqsc DEV.QM1
     
     DEFINE LISTENER(DEV.QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
-
+DEFINE LISTENER(QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
 	DISPLAY LISTENER(*)
 
 Start a Listener:
@@ -402,7 +402,13 @@ NOTE: As the receiver channel is still not created and started, … the sender c
 
 		display chstatus(QM1.QM2)
 
-- - [Enable connexion from Explorer MQ](#connect-mq-exlorer-to-a-remote-queue-manager)
+- Listener (Optional)
+
+	DEFINE LISTENER(QM1.LISTENER) TRPTYPE(TCP) PORT(1415) IPADDR(192.168.56.103)
+	START LISTENER(QM1.LISTENER)
+
+
+- [Enable connexion from Explorer MQ](#connect-mq-exlorer-to-a-remote-queue-manager)
 
 
 **Programming Clients**
