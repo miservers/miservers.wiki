@@ -363,6 +363,11 @@ Listener can be started with :
 
 		$ ps -ef | grep runmqlsr
 
+- Enable connexion from Explorer MQ
+		runmqsc QM2
+			
+			REFRESH SECURITY TYPE(CONNAUTH)
+
 **Source QM1**:
 - Create QM, Transmission Queue
 
