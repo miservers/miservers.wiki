@@ -323,7 +323,7 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
    There are several options:    
    4.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
 
-		$ usermod -a -G mqm m.adam
+		$ usermod -a -G mqm adam
 
 	And refresh the Security:
 	
@@ -364,6 +364,8 @@ Listener can be started with :
 		$ ps -ef | grep runmqlsr
 
 - Enable connexion from Explorer MQ
+		setmqaut -m QM2 -t qmgr -p adam +all
+
 		runmqsc QM2
 			
 			REFRESH SECURITY TYPE(CONNAUTH)
