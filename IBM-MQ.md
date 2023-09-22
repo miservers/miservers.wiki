@@ -12,6 +12,7 @@
 - [MQSC : MQ Script Commands](#mqsc--mq-script-commands)
 - [MQ Explorer](#mq-explorer)
 - [Use cases](#use-cases)
+	* [Single way communication between two QMs](#single-way-communication-between-two-qms)
 - [Resolved Errors](#resolved-errors)
 - [Websphere MQ](#websphere-mq)
 - [Docs](#docs)
@@ -370,24 +371,21 @@ Listener can be started with :
 		
 
 **Source QM1**:
-- Create QM, Transmission Queue
+- Create QM
 
 		$ crtmqm QM1
 		$ strmqm QM1
-		$ runmqsc QM1
 
 Create Transmission Queue:
 
 		DEFINE QLOCAL(QM2.XMITQ) REPLACE USAGE(XMITQ)
 
 - Create the Sender Channel QM1.QM2  with these details
--- CHLTYPE and TRPTYPE ( as we are using TCP protocol for connection )
--- CONNAME ( Use the Ip address of the Destination QMgr and the port of the Dest Listener)
--- XMITQ ( Use the Transmission Queue for the senders channel )
+	- CHLTYPE and TRPTYPE ( as we are using TCP protocol for connection )
+	- CONNAME ( Use the Ip address of the Destination QMgr and the port of the Dest Listener)
+	- XMITQ ( Use the Transmission Queue for the senders channel )
 
 NOTE : The Sender Channel Name created here should be same as the Receive Channel created for the Destination QMgr QM2
-
-Usually the naming  convention is source.to.destination for ease of understanding the infra
 
 		DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME('192.168.56.103(1414)') XMITQ(QM2.XMITQ)
 
