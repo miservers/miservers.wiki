@@ -309,17 +309,12 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 	See this [thechnote](https://www.ibm.com/support/pages/mq-rc-2035-mqrcnotauthorized-or-amq4036-or-jmswmq2013-when-using-client-connection-mq-administrator-chlauth-channel-authentication-records)
 	and [this](https://www.ibm.com/docs/en/ibm-mq/9.2?topic=issues-creating-new-chlauth-rules-users)
 
-	- Block the MCAUSER "nobody".  
-		
-			SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
-
-	- Remove all access to DEV.ADMIN.SVRCONN ...  
-		
-			SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(*) ACTION(REMOVE)
+		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(BLOCKUSER) USERLIST('nobody')
+		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(*) ACTION(REMOVE)
 
 	- Add an entry for the client(ipaddr) that needs access.
 		
-			SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
+		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
 
 4. [Enable Authentication by user/passwd](#authentication)     
    There are several options:    
@@ -354,7 +349,7 @@ http://webspherepundit.com/websphere-mq
 			DEFINE LISTENER(QM2.LISTENER) TRPTYPE(TCP) PORT(1414) IPADDR(192.168.56.103)
 			START LISTENER(QM2.LISTENER)
 
-Listener can be started with :
+	Listener can be started with :
 
 		$runmqlsr -r -m QM2 -t TCP -p 1414 -i 192.168.111.128
 
@@ -367,8 +362,19 @@ Listener can be started with :
 
 		$ ps -ef | grep runmqlsr
 
-- [Enable connexion from Explorer MQ](#connect-mq-exlorer-to-a-remote-queue-manager)
-		
+- Authentication by userid/password : so QM1 can transmit message on QM2/QL.1
+
+			$ useradd adam ; passwd changeit
+			$ setmqaut -m QM2 -n QL.1 -t queue -p adam +all
+			$ setmqaut -m QM2 -t qmgr -p adam +all
+
+			ALTER QMGR CONNAUTH(DEV.AUTHINFO.IDPWOS)
+			DEFINE AUTHINFO(DEV.AUTHINFO.IDPWOS) AUTHTYPE(IDPWOS) FAILDLAY(10) CHCKLOCL(OPTIONAL) CHCKCLNT(REQUIRED)
+			REFRESH SECURITY TYPE(CONNAUTH)
+
+
+	❗ userid (e.g adam) should NOT belong to **mqm** group. Else the connexion will be rejected.
+
 
 **Source QM1**:
 - Create QM
@@ -381,25 +387,21 @@ Create Transmission Queue:
 		DEFINE QLOCAL(QM2.XMITQ) REPLACE USAGE(XMITQ)
 
 - Create the Sender Channel QM1.QM2  with these details
-	- CHLTYPE and TRPTYPE ( as we are using TCP protocol for connection )
 	- CONNAME ( Use the Ip address of the Destination QMgr and the port of the Dest Listener)
 	- XMITQ ( Use the Transmission Queue for the senders channel )
 
 NOTE : The Sender Channel Name created here should be same as the Receive Channel created for the Destination QMgr QM2
 
-		DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME('192.168.56.103(1414)') XMITQ(QM2.XMITQ)
+		DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME('192.168.56.103(1414)') XMITQ(QM2.XMITQ) USERID('adam') PASSWORD('changeit')
 
-Define the Remote Queue Definitions with Remote Queue Name and Remote Qmgr Name
+- Define the Remote Queue
 
 	DEFINE QREMOTE(QRMT.2) RNAME(QL.1) RQMNAME(QM2) XMITQ(QM2.XMITQ)
 
 - Start the Sender Channel QM1.QM2
 
-NOTE: As the receiver channel is still not created and started, … the sender channel will still not be in the running status
 
 		START CHANNEL(QM1.QM2)
-
-- Display the Channel Status QM1.QM2
 
 		display chstatus(QM1.QM2)
 
@@ -408,25 +410,23 @@ NOTE: As the receiver channel is still not created and started, … the sender c
 		DEFINE LISTENER(QM1.LISTENER) TRPTYPE(TCP) PORT(1415) IPADDR(192.168.56.103)
 		START LISTENER(QM1.LISTENER)
 
-- Auth
+- Authentication by userid/password to put message on QM1/QRMT.2 queue:
 			
+			$ useradd m.ali ; passwd changeit
+			$ setmqaut -m QM1 -n QRMT.2 -t queue -p m.ali +all
+			$ setmqaut -m QM1 -t qmgr -p m.ali +all
+
 			DEFINE CHANNEL (DEV.APP.SVRCONN) CHLTYPE(SVRCONN) DESCR('description')
 			
 			ALTER QMGR CONNAUTH(DEV.AUTHINFO.IDPWOS)
 			DEFINE AUTHINFO(DEV.AUTHINFO.IDPWOS) AUTHTYPE(IDPWOS) FAILDLAY(10) CHCKLOCL(OPTIONAL) CHCKCLNT(REQUIRED)
 
-			$ useradd adam -p changeit
-			$ setmqaut -m QM1 -n QM2.XMITQ -t queue -p adam +all
-			$ setmqaut -m QM1 -t qmgr -p adam +all
-
-- refresh Security
-
-		$ runmqsc QM1
-			
 			REFRESH SECURITY TYPE(CONNAUTH)
 
+	❗ userid (e.g m.ali) should NOT belong to **mqm** group. Else the connexion will be rejected.
 
-- [Enable connexion from Explorer MQ](#connect-mq-exlorer-to-a-remote-queue-manager)
+			
+- [Enable Explorer MQ on MQ1 and MQ2](#connect-mq-exlorer-to-a-remote-queue-manager)
 
 
 **Programming Clients**
