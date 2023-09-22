@@ -131,9 +131,10 @@ Create a Listener
 
     $ runmqsc DEV.QM1
     
-    DEFINE LISTENER(DEV.QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
-DEFINE LISTENER(QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
-	DISPLAY LISTENER(*)
+    	DEFINE LISTENER(DEV.QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
+		DEFINE LISTENER(QM1.lsnr) TRPTYPE(tcp) PORT(1414) IPADDR(192.168.56.103)
+	
+		DISPLAY LISTENER(*)
 
 Start a Listener:
 
@@ -323,8 +324,10 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
    There are several options:    
    4.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
 
-		$ usermod -a -G mqm adam
+		$ usermod -a -G mqm mqadmin
 
+	❗ userid (eg mqadmin) must belong to **mqm** group. 
+	
 	And refresh the Security:
 	
 	    runmqsc:   
