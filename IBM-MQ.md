@@ -337,7 +337,7 @@ http://webspherepundit.com/websphere-mq
 
 ![ibm mq](./images/IBM-MQ-2mq.drawio.png)
 
-**QM1 to QM2** : Messages are Sent by a JMS application  a
+**QM1 to QM2** : Messages are Sent by a JMS application  to QM1 wich transmit them to a remote queue manager QM2.
 
 Environment: IBM MQ 9.3, Centos 7.
 
