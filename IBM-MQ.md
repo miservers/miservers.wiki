@@ -337,7 +337,7 @@ http://webspherepundit.com/websphere-mq
 
 ![ibm mq](./images/IBM-MQ-2mq.drawio.png)
 
-**DEV.QM1 to DEV.QM2**
+**QM1 to QM2**
 
 **Remote QM2**:
 
