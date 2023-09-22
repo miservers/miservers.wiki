@@ -335,6 +335,8 @@ http://webspherepundit.com/websphere-mq
 
 ### Single way communication between two QMs
 
+![ibm mq](./images/IBM-MQ-2mq.drawio.png)
+
 **DEV.QM1 to DEV.QM2**
 
 **Remote QM2**:
