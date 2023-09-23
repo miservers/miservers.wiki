@@ -189,11 +189,7 @@ There are 2 auth types(AUTHTYPE attribute):
 
 		ALTER QMGR CONNAUTH(DEV.DEFAULT.AUTHINFO.IDPWOS)
 	    
-		DEFINE AUTHINFO(DEV.DEFAULT.AUTHINFO.IDPWOS) +
-	     AUTHTYPE(IDPWOS) +
-	     FAILDLAY(10) +
-	     CHCKLOCL(OPTIONAL) +
-	     CHCKCLNT(REQUIRED)
+		DEFINE AUTHINFO(DEV.DEFAULT.AUTHINFO.IDPWOS) AUTHTYPE(IDPWOS) FAILDLAY(10) CHCKLOCL(OPTIONAL) CHCKCLNT(REQUIRED)
 
 		REFRESH SECURITY TYPE(CONNAUTH)
 
@@ -316,17 +312,20 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 		
 		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
 
-4. [Enable Authentication by user/passwd](#authentication)     
+4. Enable Authentication by user/passwd     
    There are several options:    
    4.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
+		$ useradd -g mqm mqadmin
 
-		$ usermod -a -G mqm mqadmin
-
-	❗ userid (eg mqadmin) must belong to **mqm** group. 
+		❗ userid (eg mqadmin) must belong to **mqm** group. 
 	
-	And refresh the Security:
+		And define AUTHINFO Object:
 	
 	    runmqsc:   
+			ALTER QMGR CONNAUTH(DEV.DEFAULT.AUTHINFO.IDPWOS)
+	    
+			DEFINE AUTHINFO(DEV.DEFAULT.AUTHINFO.IDPWOS) AUTHTYPE(IDPWOS) FAILDLAY(10) CHCKLOCL(OPTIONAL) CHCKCLNT(REQUIRED)
+		
 			REFRESH SECURITY TYPE(CONNAUTH)
 
 **Use cases**
