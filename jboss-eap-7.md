@@ -25,10 +25,12 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 
 ### Standalone: Start/Stop
 Start: Standalone Mode
->./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
+
+	./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
  
 Stop: Standalone
-> ./jboss-cli.sh --user=jbossadmin --password=Changeit2! 
+
+	./jboss-cli.sh --user=jbossadmin --password=Changeit2! 
                  --connect --controller=$HOST:9990  command=:shutdown
 
 ### Console:
@@ -158,12 +160,12 @@ Deployment Status:
 - **host-master.xml**  
 	It specifies that a host controller should become a domain controller(Master). No servers will be started by the domain controller(recommended in Production).  
 
-	> $ bin/domain.sh --host-config=host-master.xml
+	$ bin/domain.sh --host-config=host-master.xml
 
 - **host-slave.xml**  
 	It specifies that a host controller should become a Secondary host controller(Slave). It should register with a remote domain controller. This configurartion specifies how many servers to launch, and  what server groups they belong to.   
 
-	> $ bin/domain.sh --host-config=host-slave.xml
+	$ bin/domain.sh --host-config=host-slave.xml
 
 - **host.xml**  
 	Don't use it, use the two above config files.
@@ -178,7 +180,8 @@ Deployment Status:
 	use this configuration to have clustering.
 	
 Run the standalone with a specefic config file
- >./standalone.sh -c standalone-ha.xml
+
+	./standalone.sh -c standalone-ha.xml
 
 ### 4.3 Modules
 1. Add a Module with CLI
@@ -270,11 +273,11 @@ Low level interactive mode with management interface.
 
 An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*:      
  
-		[/node-type=node-name(/node-type=node-name)*]:operation-name [([(param-name=param-value)*])]
+	[/node-type=node-name(/node-type=node-name)*]:operation-name [([(param-name=param-value)*])]
 
 For example:  
 
-		/profile=full/subsystem=logging/root-logger=ROOT:write-attribute(name=level, value=INFO)
+	/profile=full/subsystem=logging/root-logger=ROOT:write-attribute(name=level, value=INFO)
  
 ### 5.3 TAB Completion
 Very very useful.
@@ -298,10 +301,10 @@ Very very useful.
 
 	[domain@centos1:9990 /] /server-group=main-server-group:read-resource
 			{
-				"profile" => "full",
-				"socket-binding-default-interface" => undefined,
-				"socket-binding-port-offset" => 0,
-				"deployment" => {"jboss-as-helloworld.war" => undefined},
+			"profile" => "full",
+			"socket-binding-default-interface" => undefined,
+			"socket-binding-port-offset" => 0,
+			"deployment" => {"jboss-as-helloworld.war" => undefined},
 	       
 **write-attribute** : Modify an attribute value.
 
