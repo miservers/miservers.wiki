@@ -247,10 +247,12 @@ https://octopus.com/blog/using-the-wildfly-cli
 http://www.jtips.info/WildFly/CLI
 
 Intéractive mode
- > ./jboss-cli.sh  -c --controller=centos1:9990
+
+	./jboss-cli.sh  -c --controller=centos1:9990
  
 non-interactive mode: 
-> ./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --commands="cd /core-service,ls"
+
+	./jboss-cli.sh -u=jboss -p=pass123  -c --controller=localhost:9990 --commands="cd /core-service,ls"
 
 There are two types to interact with the management interface:  
  - High Level [Commands](#commands)
@@ -268,11 +270,11 @@ Low level interactive mode with management interface.
 
 An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*:      
  
-> [/node-type=node-name (/node-type=node-name)*] : operation-name [( [parameter-name=parameter-value (,parameter-name=parameter-value)*] )]
+		[/node-type=node-name(/node-type=node-name)*]:operation-name [( 			[(param-name=param-value)*])]
 
 For example:  
 
-> /profile=full/subsystem=logging/root-logger=ROOT:write-attribute(name=level, value=INFO)
+		/profile=full/subsystem=logging/root-logger=ROOT:write-attribute(name=level, value=INFO)
  
 ### 5.3 TAB Completion
 Very very useful.
@@ -281,26 +283,26 @@ Very very useful.
 **read-operation-names** : List all available operations on a node  
 
 		[domain@centos1:9990 /] /host=centos2/server=server-one:read-operation-names
-		 	....
-		    "read-children-names",
-	        "read-children-resources",
-	        "read-operation-names",
-	        "read-resource",
-	        "read-resource-description",
-	        "start",
-			"kill",
-			"stop",
-	        "undefine-attribute",
-	        "write-attribute"
+			 	....
+			    "read-children-names",
+		        "read-children-resources",
+		        "read-operation-names",
+		        "read-resource",
+		        "read-resource-description",
+		        "start",
+				"kill",
+				"stop",
+		        "undefine-attribute",
+		        "write-attribute"
 
 **read-resource**: Display attributes/values of a resource  
 
 		[domain@centos1:9990 /] /server-group=main-server-group:read-resource
 			{
-			"profile" => "full",
-	         "socket-binding-default-interface" => undefined,
-	        "socket-binding-port-offset" => 0,
-	        "deployment" => {"jboss-as-helloworld.war" => undefined},
+				"profile" => "full",
+		         "socket-binding-default-interface" => undefined,
+		        "socket-binding-port-offset" => 0,
+		        "deployment" => {"jboss-as-helloworld.war" => undefined},
 	       
 **write-attribute** : Modify an attribute value.
 
