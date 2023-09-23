@@ -11,6 +11,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 	- [JDBC Driver](#44-jdbc-driver)
 	- [Data Sources](#45-ata-sources)
 	- [Logging](#46-logging)
+	- [Resource Adapters](#47-resource-adapters)
 5. [CLI](#5-cli)
 6. [Performance Tuning](#6-performance-tuning)
 	- [JVM Setting](#61-jvm-settings)
@@ -23,12 +24,12 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 **1. QuickStart**
 -------------------------------------------------
 
-### Standalone: Start/Stop
-Start: Standalone Mode
+### Standalone
+**Start**: Standalone Mode
 
 	./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
  
-Stop: Standalone
+**Stop**: Standalone
 
 	./jboss-cli.sh --user=jbossadmin --password=Changeit2! 
                  --connect --controller=$HOST:9990  command=:shutdown
@@ -41,11 +42,21 @@ Add Management/Application Users
 
 	./add-user.sh
 
-Change Console Password: Enter the username you want to change the password
+**Change Console Password**: Enter the username you want to change the password
 	
 	./add-user.sh
 
+### Domain
+**Start Domain Controller**:
+
+	 ./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
+
+**Stop Domain Controller**:
+
+	[domain@centos1:9990 /] /host=master:shutdown
+
 ### CLI : Memos
+
 	./jboss-cli.sh --controller=centos1:9990 --connect
 
 **2. Domain Setup**
@@ -241,7 +252,16 @@ Two steps to declare a new resource adapter:
 1. Deploy the .rar archive
 	Obtain  **wmq.jmsra.rar** in /opt/mqm/java/lib/jca/wmq.jmsra.rar
 
+		CLI:
+		
+		deploy --server-groups=myapp-server-group /opt/mqm/java/lib/jca/wmq.jmsra.rar
+
+		/profile=full/subsystem=resource-adapters/resource-adapter=wmq.jmsra.rar:add(archive=wmq.jmsra.rar, transaction-support=XATransaction)
+
+
 2. define the resource adapter within the subsystem *resource-adapters*
+
+
 
 **5. CLI**
 ----------------------
