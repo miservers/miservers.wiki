@@ -233,7 +233,12 @@ Remove a Data source
 Standalone Server
 >./standalone/log/server.log
 
+### 4.7 Resource Adapters
+Two steps to declare a new resource adapter:  
+1. Deploy the .rar archive
+	Obtain  **wmq.jmsra.rar** in /opt/mqm/java/lib/jca/wmq.jmsra.rar
 
+2. define the resource adapter within the subsystem *resource-adapters*
 
 **5. CLI**
 ----------------------
@@ -309,11 +314,13 @@ TODO
 - **Subsystems and Profiles**   
 The main diffence with the standalone, is that subsystems are not located in the root, but in a Profile.
 
-	> [domain@centos1:9990 /] /profile=full/subsystem=datasources/data-source=ExampleDS:read-resource
+	[domain@centos1:9990 /] /profile=full/subsystem=datasources/data-source=ExampleDS:read-resource
 
 - **Start/Stop a Server**  
-	> [domain@centos1:9990 /] /host=centos2/server=server-one:start
-Others Operations: stop, restart, reload, read-operation-names
+
+	[domain@centos1:9990 /] /host=centos2/server=server-one:start
+
+	Others Operations: stop, restart, reload, read-operation-names
 
 
 **6. Performance Tuning**

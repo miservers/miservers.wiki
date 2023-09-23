@@ -326,14 +326,17 @@ See this [technote](https://www.ibm.com/support/pages/how-setmqaut-commands-allo
 		
 		SET CHLAUTH(DEV.ADMIN.SVRCONN) TYPE(ADDRESSMAP) ADDRESS(192.168.56.1) USERSRC(CHANNEL)
 
-4. Enable Authentication by user/passwd     
+4. Enable Authentication by user/passwd 
+
    There are several options:    
+
    4.1 To Grant to the userID  full privileges to all QM objects, add the userID to the **mqm** group  
+		
 		$ useradd -g mqm mqadmin
 
-		❗ userid (eg mqadmin) must belong to **mqm** group. 
+	❗ userid (eg mqadmin) must belong to **mqm** group. 
 	
-		And define AUTHINFO Object:
+	And define AUTHINFO Object:
 	
 	    runmqsc:   
 			ALTER QMGR CONNAUTH(DEV.DEFAULT.AUTHINFO.IDPWOS)
@@ -399,7 +402,7 @@ Environment: IBM MQ 9.3, Centos 7.
 		$ crtmqm QM1
 		$ strmqm QM1
 
-Create Transmission Queue:
+- Create Transmission Queue:
 
 		DEFINE QLOCAL(QM2.XMITQ) REPLACE USAGE(XMITQ)
 
@@ -407,7 +410,7 @@ Create Transmission Queue:
 	- CONNAME ( Use the Ip address of the Destination QMgr and the port of the Dest Listener)
 	- XMITQ ( Use the Transmission Queue for the senders channel )
 
-NOTE : The Sender Channel Name created here should be same as the Receive Channel created for the Destination QMgr QM2
+	NOTE : The Sender and Receive channels should have the same name.
 
 		DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME('192.168.56.104(1414)') XMITQ(QM2.XMITQ) USERID('adam') PASSWORD('changeit')
 
@@ -452,26 +455,21 @@ NOTE : The Sender Channel Name created here should be same as the Receive Channe
 
 	There are two Client programming models: 
 
-	- MQI (MQCONN  MQCONNX MQDISC MQOPEN  MQCLOSE MQSUB MQPUT  MQPUT1 MQGET MQCB  MQCTL...)
+	- MQI (MQCONN  MQCONNX MQOPEN  MQCLOSE MQPUT   MQGET...)
+
 	- JMS (for non-Java languages use XMS)
 
-Each remotely connected client will have a SVRCONN channel running on its behalf. It is possible to have many thousands of these channels running into a single Queue Manager.
+	Each remotely connected client will have a SVRCONN channel running on its behalf. It is possible to have many thousands of these channels running into a single Queue Manager.
 
-The client must be able to identify which channel it should use to communicate with the queue manager.
+	The client must be able to identify which channel it should use to communicate with the queue manager.
 
+See JMS Example : https://github.com/magos3/magOS/tree/master/workspace/activemq 
 
-See my Example : https://github.com/magos3/magOS/tree/master/workspace/activemq 
 	
 **Docs**
 --------------------------
 - Blog : https://www.freekb.net/Articles?tag=IBM%20MQ
 - Use cases: http://webspherepundit.com/distributed-mq-channel-setup-single-way-communication
-- WQM tutos: https://www.ibm.com/support/knowledgecenter/en/SSFKSJ_7.5.0/com.ibm.mq.explorer.doc/bi00112_.htm
-- https://webspheremqadministrator.blogspot.fr/2014/06/part-iv-websphere-mq-interview-questions.html
+
 - https://webspheremqadministrator.blogspot.fr/2014/06/how-to-configure-websphere-mq.html
-- Ref: https://www.ibm.com/support/knowledgecenter/en/SSFKSJ_8.0.0/com.ibm.mq.pro.doc/q001010_.htm
-- Install WMQ: https://www.ibm.com/support/knowledgecenter/en/SSFKSJ_8.0.0/com.ibm.mq.explorer.doc/bi00258_.htm
-- https://webspheremq.wordpress.com/category/mq-administration/tutorials/
-- [Case Study](http://www.webspheretools.com/sites/webspheretools.nsf/docs/
-      mq%20tutorial.%20mq%20intercommunication.%20queue%20local%20and%20queue%20remote%20example!opendocument)
 
