@@ -87,9 +87,9 @@ Do steps 1-3 in **host-master.xml** :
   
 4. On the domain controller, create a new user(by **add-user.sh**) that can be used by slave host(centos2) controllers  to connect on the domain controller. I create a user/slave named **centos2**.
 
-5. Start The Master
+5. Start The Master    
 
-	./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
+		./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
 
 ### Host Controller Configuration  
 Host: centos2(192.168.56.104) 
@@ -119,9 +119,9 @@ Do  steps 1-3 in  **host-slave.xml**:
 				host="${jboss.domain.master.address}" port="${jboss.domain.master.port:9990}"/>
 
 		
-4. Start The Slave:
+4. Start The Slave:   
 
-	./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 0.0.0.0 --host-config=host-slave.xml
+		./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 0.0.0.0 --host-config=host-slave.xml
 
 
 https://www.dbi-services.com/blog/jboss-eap-7-domain-configuration/
