@@ -236,12 +236,10 @@ See [this technote](https://www.ibm.com/support/pages/node/6985543)
 
 ### Files
 
-    qm.ini: /var/mqm/qmgrs/DEV.QM1/qm.ini
-    /var/mqm	gestionnaire et files
-    /var/mqm/log	logs des gestionnaires	
-	/usr/lpp/mqm	code MQSERIES AIX
-    /opt/mqm	code MQSERIES HP-UX ou Sun Solaris
-
+    **qm.ini** : /var/mqm/qmgrs/DEV.QM1/qm.ini
+    
+	/var/mqm: 	gestionnaire et files
+    
 
 ### Logs
 
@@ -450,192 +448,18 @@ NOTE : The Sender Channel Name created here should be same as the Receive Channe
 **Programming Clients**
 ----------------------------------
 - Clients
-There are two Client programming models: 
 
-- MQI (MQCONN  MQCONNX MQDISC MQOPEN  MQCLOSE MQSUB MQPUT  MQPUT1 MQGET MQCB  MQCTL...)
-- JMS (for non-Java languages use XMS)
+	There are two Client programming models: 
+
+	- MQI (MQCONN  MQCONNX MQDISC MQOPEN  MQCLOSE MQSUB MQPUT  MQPUT1 MQGET MQCB  MQCTL...)
+	- JMS (for non-Java languages use XMS)
 
 Each remotely connected client will have a SVRCONN channel running on its behalf. It is possible to have many thousands of these channels running into a single Queue Manager.
 
 The client must be able to identify which channel it should use to communicate with the queue manager.
 
 
-**Resolved Errors**
-----------------------------------
-- AMQ5534E: User ID 'm.adam' authentication failed
-  AMQ5542I: The failed authentication check was caused by the queue manager
-			CONNAUTH CHCKCLNT(REQUIRED) configuration.	
-
-**Websphere MQ**
-----------------------------------
-
-### Queue Manager
-----
-Connect using user **mqm**
-
-#### Create a Queue Manager
-
-    crtmqm  DEV.QM1
-    
-#### Files
-
-    qm.ini: /var/mqm/qmgrs/DEV.QM1/qm.ini
-    /var/mqm	gestionnaire et files
-    /var/mqm/log	logs des gestionnaires	
-	/usr/lpp/mqm	code MQSERIES AIX
-    /opt/mqm	code MQSERIES HP-UX ou Sun Solaris
-
-
-#### Logs
-Windows: C:\Program Files\IBM\WebSphere MQ\log\qmgr
-
-UNIX: /var/mqm/log/
-     /var/mqm/errors/AMQERR01.LOG
-
-#### Start/Start Queue Manager
-
-    strmqm DEV.QM1
-    endmqm DEV.QM1
-
-    $ ps -ef | grep mqm
-      mqm      13934  2298   /opt/mqm/bin/amqzxma0 -m DEV.QM1 -u mqm
-
-
-#### Create a Local Queue
-    $ runmqsc DEV.QM1
-    define qlocal (Q1)
-
-#### Display QMGR
-
-    dspmq
-
-
-#### Start MQSC for queue manager QMGR1
-
-    runmqsc DEV.QM1
-
-
-#### Create a Test Queue
-
-    define qlocal(TESTQ)
-    display qlocal(TESTQ)
-    end
-
-
-Send and Read a message: using Sample programs(**MQSeriesAMS-*.rpm**)
-
-    cd samp/bin/
-    ./amqsput TESTQ DEV.QM1  ; put message test in queue 
-    ./amqsbcg TESTQ DEV.QM1  ; display headers
-    ./amqsget TESTQ DEV.QM1  ; get and remove message from queue
-
-
-	
-#### Channel 
-Communication between queue managers relies on a channel. A channel is uni-directional; a second channel is required to return data.
-
-The server-connection channel, called SYSTEM.ADMIN.SVRCONN,must exist on every remote queue manager 
-you need to manage using MQ explorer 
-
-    display CHANNEL(SYSTEM.DEF.SVRCONN)
-	display CHANNEL(*)
-	
-    DEFINE CHANNEL(SYSTEM.ADMIN.SVRCONN) CHLTYPE(SVRCONN)
-    start channel(SYSTEM.ADMIN.SVRCONN)
-
-    DEFINE CHANNEL(MYAPP.JMS.SVRCONN) CHLTYPE(SVRCONN)
-    start channel(MYAPP.JMS.SVRCONN)
-
-    end
-    
-	
-#### DISPLAY
-```
-$ runmqsc DEV.QM1
-DISPLAY
-
-DISPLAY DEV.QM1 
-   QMNAME(DEV.QM1)                       ACCTCONO(DISABLED)
-   ACCTINT(1800)                           ACCTMQI(OFF)
-   CRDATE(2017-10-24)                      CRTIME(22.27.40)
-   MAXMSGL(4194304)                        MAXPROPL(NOLIMIT)
-   MAXPRTY(9)                              MAXUMSGS(10000)
-   ...
-
-dis qmgr
-   
-display LISTENER(*)	
-display LISTENER(DEV.QM1.lsnr)
-
-display CHANNEL(SYSTEM.DEF.SVRCONN)
-display CHANNEL(*)
-	
-```
-    
-### Miscs
-Problem MQExplorer: Access no permitted. You are not authorised to perform this operation. (AMQ4036)  
-    $ runmqsc DEV.QM1
-    SET CHLAUTH(*) TYPE(BLOCKUSER) USERLIST('nobody','*MQADMIN')
-    SET CHLAUTH(SYSTEM.ADMIN.*) TYPE(BLOCKUSER) USERLIST('nobody')
-see: <http://www-01.ibm.com/support/docview.wss?uid=swg21577137>
-
-
-Convert rpm to deb using **alien**: /!\ not compatible with websphere mq
-
-    apt install alien
-    sudo alien *.rpm
-
-## Tutorial: Create the MQ objects for connectivity on a Linux server
-Check the version of MQ:
-	
-	$ dspmqver
-
-Create the DEV.QM1  queue managers
-
-	crtmqm DEV.QM1	
-
-Start the DEV.QM1  queue managers:
-	
-	strmqm DEV.QM1	
-
-
-Check the status of the queue managers:
-
-	$ dspmq	-m DEV.QM1
-	
-Create the required objects under the DEV.QM1 queue manager:
-
-	$ runmqsc DEV.QM1	
-	
-	Define the local queue:
-	DEFINE QL(Q1.IN.QL)
-	
-	Define the channel:
-	DEFINE CHANNEL(MY.JMS.SVRCONN) CHLTYPE(SVRCONN)
-	
-	Define the listeners:
-	DEFINE LISTENER(DEV.QM1.LIS) TRPTYPE(TCP) PORT(1414) CONTROL(QMGR)
-	
-	Start the listener:
-	START LISTENER(DEV.QM1.LIS)
-	
-Create the client-connection channel for DEV.QM1  queue manager:
-	
-	DEFINE CHANNEL(MY.JMS.SVRCONN) CHLTYPE(CLNTCONN) CONNAME('192.168.56.101(1414)') QMNAME(DEV.QM1)
-
-Provide the authorizations for the DEV.QM1 queue manager for the Integration node to connect to the queue manager:
-	useradd -g web -G mqm wlsadm
-	setmqaut -m DEV.QM1 -t qmgr -p wlsadm +connect
-	setmqaut -m DEV.QM1 -n Q1.IN.QL -t q -p wlsadm +inq +get
-
-Ensure that all authorizations reflect the queue manager that is being used:
-		
-	REFRESH SECURITY		
-	
-	
-- See: https://www.ibm.com/developerworks/websphere/library/techarticles/1602_movva-trs/1602_Movva.html
-	
-	
+See my Example : https://github.com/magos3/magOS/tree/master/workspace/activemq 
 	
 **Docs**
 --------------------------
