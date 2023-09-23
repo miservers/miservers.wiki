@@ -350,12 +350,12 @@ Environment: IBM MQ 9.3, Centos 7.
 		$ runmqsc QM2
 			DEFINE QLOCAL(QL.1)
 			
-			DEFINE LISTENER(QM2.LISTENER) TRPTYPE(TCP) PORT(1414) IPADDR(192.168.56.103)
+			DEFINE LISTENER(QM2.LISTENER) TRPTYPE(TCP) PORT(1414) IPADDR(192.168.56.104)
 			START LISTENER(QM2.LISTENER)
 
 	Listener can be started with :
 
-		$runmqlsr -r -m QM2 -t TCP -p 1414 -i 192.168.111.128
+		$runmqlsr -r -m QM2 -t TCP -p 1414 -i 192.168.56.104
 
 - Receiver Channel
 
