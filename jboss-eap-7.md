@@ -270,7 +270,7 @@ Low level interactive mode with management interface.
 
 An Operation request basiquely consists of three parts: *address*, *operation name*, and *parameters*:      
  
-		[/node-type=node-name(/node-type=node-name)*]:operation-name [( 			[(param-name=param-value)*])]
+		[/node-type=node-name(/node-type=node-name)*]:operation-name [([(param-name=param-value)*])]
 
 For example:  
 
@@ -282,31 +282,30 @@ Very very useful.
 ### 5.4 Main Operations
 **read-operation-names** : List all available operations on a node  
 
-		[domain@centos1:9990 /] /host=centos2/server=server-one:read-operation-names
-			 	....
-			    "read-children-names",
+	[domain@centos1:9990 /] /host=centos2/server=server-one:read-operation-names
+		        ....
+		        "read-children-names",
 		        "read-children-resources",
 		        "read-operation-names",
 		        "read-resource",
 		        "read-resource-description",
 		        "start",
-				"kill",
-				"stop",
-		        "undefine-attribute",
+			    "kill",
+			    "stop",
 		        "write-attribute"
 
 **read-resource**: Display attributes/values of a resource  
 
-		[domain@centos1:9990 /] /server-group=main-server-group:read-resource
+	[domain@centos1:9990 /] /server-group=main-server-group:read-resource
 			{
 				"profile" => "full",
-		         "socket-binding-default-interface" => undefined,
-		        "socket-binding-port-offset" => 0,
-		        "deployment" => {"jboss-as-helloworld.war" => undefined},
+				"socket-binding-default-interface" => undefined,
+				"socket-binding-port-offset" => 0,
+				"deployment" => {"jboss-as-helloworld.war" => undefined},
 	       
 **write-attribute** : Modify an attribute value.
 
-		[domain@centos1:9990 /] /server-group=main-server-group:write-attribute(name=socket-binding-port-offset, value=100)
+	[domain@centos1:9990 /] /server-group=main-server-group:write-attribute(name=socket-binding-port-offset, value=100)
 
 
 ### 5.5 Commands Standalone
