@@ -367,7 +367,7 @@ Environment: IBM MQ 9.3, Centos 7.
 
 - Authentication by userid/password : so QM1 can transmit message on QM2/QL.1
 
-			$ useradd adam ; passwd changeit
+			$ useradd adam  // password changeit
 			$ setmqaut -m QM2 -n QL.1 -t queue -p adam +all
 			$ setmqaut -m QM2 -t qmgr -p adam +all
 
@@ -395,7 +395,7 @@ Create Transmission Queue:
 
 NOTE : The Sender Channel Name created here should be same as the Receive Channel created for the Destination QMgr QM2
 
-		DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME('192.168.56.103(1414)') XMITQ(QM2.XMITQ) USERID('adam') PASSWORD('changeit')
+		DEFINE CHANNEL(QM1.QM2) CHLTYPE(SDR) REPLACE TRPTYPE(TCP) CONNAME('192.168.56.104(1414)') XMITQ(QM2.XMITQ) USERID('adam') PASSWORD('changeit')
 
 - Define the Remote Queue
 
