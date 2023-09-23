@@ -234,11 +234,26 @@ See [this technote](https://www.ibm.com/support/pages/node/6985543)
 
 
 
+### Files
+
+    qm.ini: /var/mqm/qmgrs/DEV.QM1/qm.ini
+    /var/mqm	gestionnaire et files
+    /var/mqm/log	logs des gestionnaires	
+	/usr/lpp/mqm	code MQSERIES AIX
+    /opt/mqm	code MQSERIES HP-UX ou Sun Solaris
+
+
 ### Logs
 
-> $ ls **/var/mqm/qmgrs/DEV.QM1/errors** 
+Windows: 
 
-		AMQERR01.LOG
+		C:\Program Files\IBM\WebSphere MQ\log\qmgr
+
+UNIX: 
+		/var/mqm/log/
+     	/var/mqm/errors/AMQERR01.LOG
+
+
 
 ### Commands
 
@@ -399,7 +414,7 @@ NOTE : The Sender Channel Name created here should be same as the Receive Channe
 
 - Define the Remote Queue
 
-	DEFINE QREMOTE(QRMT.2) RNAME(QL.1) RQMNAME(QM2) XMITQ(QM2.XMITQ)
+		DEFINE QREMOTE(QRMT.2) RNAME(QL.1) RQMNAME(QM2) XMITQ(QM2.XMITQ)
 
 - Start the Sender Channel QM1.QM2
 
@@ -410,12 +425,12 @@ NOTE : The Sender Channel Name created here should be same as the Receive Channe
 
 - Listener (Optional)
 
-		DEFINE LISTENER(QM1.LISTENER) TRPTYPE(TCP) PORT(1415) IPADDR(192.168.56.103)
+		DEFINE LISTENER(QM1.LISTENER) TRPTYPE(TCP) PORT(1414) IPADDR(192.168.56.103)
 		START LISTENER(QM1.LISTENER)
 
 - Authentication by userid/password to put message on QM1/QRMT.2 queue:
 			
-			$ useradd m.ali ; passwd changeit
+			$ useradd m.ali // passwd changeit
 			$ setmqaut -m QM1 -n QRMT.2 -t queue -p m.ali +all
 			$ setmqaut -m QM1 -t qmgr -p m.ali +all
 
