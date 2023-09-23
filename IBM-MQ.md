@@ -248,6 +248,7 @@ Windows:
 		C:\Program Files\IBM\WebSphere MQ\log\qmgr
 
 UNIX: 
+		
 		/var/mqm/log/
      	/var/mqm/errors/AMQERR01.LOG
 
