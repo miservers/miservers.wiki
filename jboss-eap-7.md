@@ -314,13 +314,13 @@ TODO
 - **Subsystems and Profiles**   
 The main diffence with the standalone, is that subsystems are not located in the root, but in a Profile.
 
-	[domain@centos1:9990 /] /profile=full/subsystem=datasources/data-source=ExampleDS:read-resource
+		[domain@centos1:9990 /] /profile=full/subsystem=datasources/data-source=ExampleDS:read-resource
 
 - **Start/Stop a Server**  
 
-	[domain@centos1:9990 /] /host=centos2/server=server-one:start
+		[domain@centos1:9990 /] /host=centos2/server=server-one:start
 
-	Others Operations: stop, restart, reload, read-operation-names
+		Others Operations: stop, restart, reload, read-operation-names
 
 
 **6. Performance Tuning**
