@@ -365,7 +365,7 @@ The main diffence with the standalone, is that subsystems are not located in the
 **Domain**  
 JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.
   
- ⚠️ Below configurations can be done on the [Console > Runtime]()  
+ ⚠️ Below configurations should be done on the [Console > Runtime](http://HOST:9990/console/index.html#runtime)  
 
 - JVM Setting for a Server Group: **domain.xml**  
   All servers of this group inherit these settings.   
