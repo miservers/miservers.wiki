@@ -149,15 +149,15 @@ Double brackets serve as enhanced version of single brackets. here some differen
 
 - Asterisk(*) will expand anything
 
-		```sh
-			if [[ "$var" == *[eE]ssalam* ]]  // essalama, Essalam,... match the condition
-		```
+	```sh
+		if [[ "$var" == *[eE]ssalam* ]]  // essalama, Essalam,... match the condition
+	```
 
 - Combining conditions
 
-		```sh
-			if [[ $a -eq 6 && "$str" == bar ]]
-		```
+	```sh
+		if [[ $a -eq 6 && "$str" == bar ]]
+	```
 
 **Double-parenthesis ((...))**
 
