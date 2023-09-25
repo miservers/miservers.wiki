@@ -14,7 +14,7 @@
 Envrionment: Bash
 
 ### Select
-*select.sh*: 
+Create *select.sh*: 
 
 ```sh
   #!/bin/bash
@@ -29,9 +29,9 @@ Envrionment: Bash
   done
 ```
 
-Execute .
+Run it :
 
-```
+```sh
   $ ./select.sh
     1) linux
     2) bash
