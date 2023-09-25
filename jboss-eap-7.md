@@ -28,12 +28,10 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 ![jboss](./images/Jboss-EAP-7.4.-Domain.drawio.png)
 
 ### Standalone
-**Start**: Standalone Mode
+**Start/Stop**: Standalone Mode
 
 	./standalone.sh -b 192.168.56.103 -bmanagement 192.168.56.103
  
-**Stop**: Standalone
-
 	./jboss-cli.sh --user=jbossadmin --password=Changeit2! 
                  --connect --controller=$HOST:9990  command=:shutdown
 
@@ -50,17 +48,24 @@ Add Management/Application Users
 	./add-user.sh
 
 ### Domain
-**Start Domain Controller**:
+**Start/Stop Domain Controller**:
 
-	 ./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
+	$ ./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
 
-**Stop Domain Controller**:
+	CLI:
+		/host=master:shutdown
 
-	[domain@centos1:9990 /] /host=master:shutdown
+**Start/Stop Host Controller**:
+
+	$ ./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 192.168.56.104 --host-config=host-slave.xml
+
+	CLI:
+		/host=SLAVE_NAME:shutdown
+	 
 
 ### CLI : Memos
 
-	./jboss-cli.sh --controller=centos1:9990 --connect
+	$ ./jboss-cli.sh --controller=centos1:9990 --connect
 
 **2. Domain Setup**
 ------------------------------------------------------ 
