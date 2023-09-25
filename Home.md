@@ -50,7 +50,7 @@ Data Base
 
 Scripting
 ---------------------
-- [Bash](bash)
+- [Shell](scripting-shell)
 
 
 Developpement
