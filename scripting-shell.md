@@ -41,15 +41,8 @@ Run it :
     The word you have selected is: bash
 ```
 
-#### OS select
-
-	case $os in
-         SunOS*) PS="/usr/ucb/ps auxww";;
-         Linux*) PS="ps -ef";;
-    esac
-
 ### Case
-```
+```sh
   read var;
   case $var in
     1) echo "You selected bash";;
@@ -59,6 +52,13 @@ Run it :
     5) exit
   esac
 ```
+
+ OS select
+
+	case $os in
+         SunOS*) PS="/usr/ucb/ps auxww";;
+         Linux*) PS="ps -ef";;
+    esac
 
 ### Arithmetic expressions
 ```
