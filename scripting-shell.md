@@ -149,9 +149,9 @@ Double brackets serve as enhanced version of single brackets. here some differen
 
 - Asterisk(*) will expand anything
 
-	```sh
-		if [[ "$var" == *[eE]ssalam* ]]  // essalama, Essalam,... match the condition
-	```
+```sh
+	if [[ "$var" == *[eE]ssalam* ]]  // essalama, Essalam,... match the condition
+```
 
 - Combining conditions
 
