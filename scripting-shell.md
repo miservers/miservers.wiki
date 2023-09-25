@@ -160,6 +160,7 @@ Double brackets serve as enhanced version of single brackets. here some differen
 **Double-parenthesis ((...))**
 
 used for arithmetic conditions, with 'normal' operators (<, >, ==, <=, &&, ||) 
+
 ```sh
 	if (( $var <= 5 && $a == 9 )); then
 ``` 
