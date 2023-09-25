@@ -156,7 +156,7 @@ Double brackets serve as enhanced version of single brackets. here some differen
 - Combining conditions
 
 	```sh
-		if [[ $a -eq 6 && "$str" == bar ]]
+	if [[ $a -eq 6 && "$str" == bar ]]
 	```
 
 **Double-parenthesis ((...))**
@@ -164,42 +164,42 @@ Double brackets serve as enhanced version of single brackets. here some differen
 used for arithmetic conditions, with 'normal' operators (<, >, ==, <=, &&, ||) 
 
 ```sh
-	if (( $var <= 5 && $a == 9 )); then
+if (( $var <= 5 && $a == 9 )); then
 ``` 
 	  
 ### Check file
 
 ```sh
-	[[ ! -f "$filename" ]] && { echo "ERROR :  file not exists!";
-                            echo ""  
-                            exit 1;
-                        }
-                        
-    [[ ! -r "$filename" ]] && { echo "ERROR :  access denied!";
-                            echo ""
-                            exit 1;
-                        }
+[[ ! -f "$filename" ]] && { echo "ERROR :  file not exists!";
+                        echo ""  
+                        exit 1;
+                    }
+                    
+[[ ! -r "$filename" ]] && { echo "ERROR :  access denied!";
+                        echo ""
+                        exit 1;
+                    }
 ``` 
 
 ### Parameters parsing
 
 ```sh
-	while [ "$1" != "" ]; do
-		case $1 in
-			-r | --read ) shift
-						  filename=$1
-						  read $filename
-						  ;;
-			-h | --help )  usage
-						   exit
-						   ;;
-			-x | --debug ) set -x
-						   ;;
-			* )            usage
-						   exit 1
-		esac
-		shift
-	done
+while [ "$1" != "" ]; do
+	case $1 in
+		-r | --read ) shift
+					  filename=$1
+					  read $filename
+					  ;;
+		-h | --help )  usage
+					   exit
+					   ;;
+		-x | --debug ) set -x
+					   ;;
+		* )            usage
+					   exit 1
+	esac
+	shift
+done
 ``` 
 
 
