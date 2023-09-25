@@ -25,7 +25,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 -------------------------------------------------
 ### Domain Architecture
 
-![jboss](./images/Jboss-EAP-7.4.-Domain-drawio.png)
+![jboss](./images/Jboss-EAP-7.4.-Domain.drawio.png)
 
 ### Standalone
 **Start**: Standalone Mode
