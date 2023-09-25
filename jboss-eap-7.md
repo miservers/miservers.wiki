@@ -145,9 +145,9 @@ Do  steps 1-3 in  **host-slave.xml**:
 		./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 192.168.56.104 --host-config=host-slave.xml
 
 
-**Create Server Instances On The Domain Controller Machine**
+**Create Server Instances On The Domain Controller Machine**:
 
-	You should start a Host Controller along with Domain Controller on the same machine:
+	You should start the Host Controller along with the Domain Controller on the same machine:
 
 		./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 192.168.56.103 --host-config=host-slave.xml
 
