@@ -1,6 +1,5 @@
 **Table Of Contents**  
 - [Slect](#select)
-  - [OS select](#os-select)
 - [Case](#case)
 - [Arithmetic expressions](#arithmetic-expressions)
 - [Expr](#expr)
@@ -53,12 +52,13 @@ Run it :
   esac
 ```
 
- OS select
-
+ OS select:
+```sh
 	case $os in
          SunOS*) PS="/usr/ucb/ps auxww";;
          Linux*) PS="ps -ef";;
     esac
+```
 
 ### Arithmetic expressions
 ```
