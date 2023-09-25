@@ -54,14 +54,14 @@ Run it :
 
  OS select:
 ```sh
-	case $os in
-         SunOS*) PS="/usr/ucb/ps auxww";;
-         Linux*) PS="ps -ef";;
-    esac
+case $os in
+     SunOS*) PS="/usr/ucb/ps auxww";;
+     Linux*) PS="ps -ef";;
+esac
 ```
 
 ### Arithmetic expressions
-```
+```sh
   formats  $[ expression ]  and $(( expression ))
   
   k=`expr 1900 + 1024`
@@ -126,21 +126,21 @@ Table of conditions (Some):
 Rules:
   1. keep space between the brackets and the check
 		```sh
-			if [$a < 9]; then    // Error
-			if [ $a < 9 ]; then  // Correct
+		if [$a < 9]; then    // Error
+		if [ $a < 9 ]; then  // Correct
 		```
 
   1. shell keywords like if, then, fi, else, for, etc cannot share the same line. 
 	Terminate the line before putting a new keyword or put a ";" between the keywords.
 		```sh
-			if [ ... ] then ... fi // Error
+		if [ ... ] then ... fi // Error
 
-			if [ ... ]; then ...
-			fi                     // Ok
+		if [ ... ]; then ...
+		fi                     // Ok
 
-			if [ ... ]
-			then
-			fi                     // OK                 
+		if [ ... ]
+		then
+		fi                     // OK                 
 		```
 
 **Double Brackets [[...]]**
