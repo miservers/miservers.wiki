@@ -169,6 +169,7 @@ used for arithmetic conditions, with 'normal' operators (<, >, ==, <=, &&, ||)
 	  
 ### Check file
 
+```sh
 	[[ ! -f "$filename" ]] && { echo "ERROR :  file not exists!";
                             echo ""  
                             exit 1;
@@ -178,8 +179,11 @@ used for arithmetic conditions, with 'normal' operators (<, >, ==, <=, &&, ||)
                             echo ""
                             exit 1;
                         }
+``` 
+
 ### Parameters parsing
 
+```sh
 	while [ "$1" != "" ]; do
 		case $1 in
 			-r | --read ) shift
@@ -196,5 +200,6 @@ used for arithmetic conditions, with 'normal' operators (<, >, ==, <=, &&, ||)
 		esac
 		shift
 	done
+``` 
 
 
