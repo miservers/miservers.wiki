@@ -3,6 +3,8 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 **Table Of Contents**
 1. [QuickStart](#1-quickstart)
 2. [Domain Setup](#2-domain-setup)
+	- [Domain Controller Configuration](#domain-controller-configuration)
+	- [Host Controller Configuration](#host-controller-configuration)
 3. [Application deployment](#3-application-deployment)
 4. [Configuration](#4-configuration)
 	- [Doamin Configuration Files](#41-doamin-configuration-files)
