@@ -6,7 +6,9 @@
   - [Substitution temporaire](#substitution-temporaire)
   - [Copy dir to dir](#special-chars)
   - [test](#test)
-  - [](#)
+  - [IF](#if)
+  - [OS select](#os-select)
+  - [Check file](#check-file)
   - [](#)
 
 Envrionment: Bash
@@ -166,7 +168,7 @@ used for arithmetic conditions, with 'normal' operators (<, >, ==, <=, &&, ||)
                             echo ""
                             exit 1;
                         }
-### Options parse
+### Parameters parsing
 
 	while [ "$1" != "" ]; do
 		case $1 in
