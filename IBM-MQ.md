@@ -1,5 +1,7 @@
 **Table Of Contents**
-- [Installing IBM MQ](#installing-ibm-mq)
+- [QuickStart](#quickstart)
+	- [History](#history)
+	- [Installing IBM MQ](#installing-ibm-mq)
 - [Configuration](#configuration)
 	- [Queue Manager](#queue-manager)
 	- [Channels](#channels)
