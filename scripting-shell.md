@@ -148,11 +148,13 @@ Rules:
 Double brackets serve as enhanced version of single brackets. here some differences
 
 - Asterisk(*) will expand anything
+
 		```sh
 			if [[ "$var" == *[eE]ssalam* ]]  // essalama, Essalam,... match the condition
 		```
 
 - Combining conditions
+
 		```sh
 			if [[ $a -eq 6 && "$str" == bar ]]
 		```
