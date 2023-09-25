@@ -1,5 +1,13 @@
 **Table Of Contents**
-  - [Bash Scripts](#bash-scripts)
+  - [Slect](#select)
+  - [Case](#case)
+  - [Arithmetic expressions](#arithmetic-expressions)
+  - [Expr](#expr)
+  - [Substitution temporaire](#substitution-temporaire)
+  - [Copy dir to dir](#special-chars)
+  - [test](#test)
+  - [](#)
+  - [](#)
 
 Envrionment: Bash
 
@@ -44,6 +52,7 @@ Envrionment: Bash
   k=$[ 5 + 3 ]
   /!\ : no space around '=', but one space afer [ , (( and +.
 ```
+
 ### Expr
 
     PROC_NR=$(ps -ef|grep java| grep -v  |wc -l)
@@ -68,13 +77,14 @@ Envrionment: Bash
 - http://tldp.org/LDP/abs/html/special-chars.html 
 
 
-### test : same as placing the EXPRESSION between [].
+### test 
+same as placing the EXPRESSION between [].  
 
     test $a -gt $b && echo "Yes, a>b." || echo "No, a<=b."
 
 	this will return "Yes, a>b." 
 
-### Condition IF
+### IF
 
 Syntax
 
