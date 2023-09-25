@@ -1,5 +1,6 @@
 **Table Of Contents**
   - [Slect](#select)
+	  - [OS select](#os-select)
   - [Case](#case)
   - [Arithmetic expressions](#arithmetic-expressions)
   - [Expr](#expr)
@@ -7,9 +8,8 @@
   - [Copy dir to dir](#special-chars)
   - [test](#test)
   - [IF](#if)
-  - [OS select](#os-select)
   - [Check file](#check-file)
-  - [](#)
+  - [Parameters parsing](#parameters-parsing)
 
 Envrionment: Bash
 
@@ -32,6 +32,13 @@ Envrionment: Bash
     Choose one word: 2
     The word you have selected is: bash
 ```
+
+#### OS select
+
+	case $os in
+         SunOS*) PS="/usr/ucb/ps auxww";;
+         Linux*) PS="ps -ef";;
+    esac
 
 ### Case
 ```
@@ -148,14 +155,6 @@ used for arithmetic conditions, with 'normal' operators (<, >, ==, <=, &&, ||)
 ```sh
 	if (( $var <= 5 && $a == 9 )); then
 ``` 
-
-
-### OS select
-
-	case $os in
-         SunOS*) PS="/usr/ucb/ps auxww";;
-         Linux*) PS="ps -ef";;
-    esac
 	  
 ### Check file
 
