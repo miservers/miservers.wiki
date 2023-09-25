@@ -125,37 +125,37 @@ Table of conditions (Some):
 
 Rules:
   1. keep space between the brackets and the check
-```sh
-	if [$a < 9]; then    // Error
-	if [ $a < 9 ]; then  // Correct
-```
+		```sh
+			if [$a < 9]; then    // Error
+			if [ $a < 9 ]; then  // Correct
+		```
 
   1. shell keywords like if, then, fi, else, for, etc cannot share the same line. 
 	Terminate the line before putting a new keyword or put a ";" between the keywords.
-```sh
-	if [ ... ] then ... fi // Error
+		```sh
+			if [ ... ] then ... fi // Error
 
-	if [ ... ]; then ...
-	fi                     // Ok
+			if [ ... ]; then ...
+			fi                     // Ok
 
-	if [ ... ]
-	then
-	fi                     // OK                 
-```
+			if [ ... ]
+			then
+			fi                     // OK                 
+		```
 
 **Double Brackets [[...]]**
 
 Double brackets serve as enhanced version of single brackets. here some differences
 
-  - Asterisk(*) will expand anything
-```sh
-	if [[ "$var" == *[eE]ssalam* ]]  // essalama, Essalam,... match the condition
-```
+- Asterisk(*) will expand anything
+		```sh
+			if [[ "$var" == *[eE]ssalam* ]]  // essalama, Essalam,... match the condition
+		```
 
-  - Combining conditions
-```sh
-	if [[ $a -eq 6 && "$str" == bar ]]
-```
+- Combining conditions
+		```sh
+			if [[ $a -eq 6 && "$str" == bar ]]
+		```
 
 **Double-parenthesis ((...))**
 
