@@ -17,15 +17,16 @@
 - [Websphere MQ](#websphere-mq)
 - [Docs](#docs)
 
+**QuickStart**
+------------------------
+Environment : IBM MQ 9.3, Centos 7.4
+
+![](./images/IBM-MQ-2.drawio.png)
+
 ### History
 - 2014: IBM MQ 
 - 2002: Websphere MQ
 - 1993: MQ Series
-
-**Intalling IBM MQ**
--------------------
-Environment : IBM MQ 9.3, Centos 7.4
-
 
 ### Installing IBM MQ 
 1. Creating user/group
