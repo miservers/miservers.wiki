@@ -14,7 +14,9 @@
 Envrionment: Bash
 
 ### Select
-```
+*select.sh*: 
+
+```sh
   #!/bin/bash
 
   PS3='Choose one word: ' 
@@ -25,7 +27,11 @@ Envrionment: Bash
     # Break, otherwise endless loop
     break
   done
+```
 
+Execute .
+
+```
   $ ./select.sh
     1) linux
     2) bash
