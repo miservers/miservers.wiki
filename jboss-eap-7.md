@@ -145,6 +145,9 @@ Do  steps 1-3 in  **host-slave.xml**:
 		./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 0.0.0.0 --host-config=host-slave.xml
 
 
+**Create Server Instances On The Domain Controller Machine**
+	
+
 https://www.dbi-services.com/blog/jboss-eap-7-domain-configuration/
 
 
