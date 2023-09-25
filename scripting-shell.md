@@ -1,23 +1,26 @@
-**Table Of Contents**
-  - [Slect](#select)
-	  - [OS select](#os-select)
-  - [Case](#case)
-  - [Arithmetic expressions](#arithmetic-expressions)
-  - [Expr](#expr)
-  - [Substitution temporaire](#substitution-temporaire)
-  - [Copy dir to dir](#special-chars)
-  - [test](#test)
-  - [IF](#if)
-  - [Check file](#check-file)
-  - [Parameters parsing](#parameters-parsing)
+**Table Of Contents**  
+- [Slect](#select)
+  - [OS select](#os-select)
+- [Case](#case)
+- [Arithmetic expressions](#arithmetic-expressions)
+- [Expr](#expr)
+- [Substitution temporaire](#substitution-temporaire)
+- [Copy dir to dir](#special-chars)
+- [test](#test)
+- [IF](#if)
+- [Check file](#check-file)
+- [Parameters parsing](#parameters-parsing)
 
 Envrionment: Bash
 
 ### Select
 ```
   #!/bin/bash
+
   PS3='Choose one word: ' 
+  
   select word in "linux" "bash" "scripting" "tutorial" 
+  
   do
     echo "The word you have selected is: $word"
     # Break, otherwise endless loop
