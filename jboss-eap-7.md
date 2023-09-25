@@ -248,7 +248,7 @@ Standalone Server
 >./standalone/log/server.log
 
 ### 4.7 Resource Adapters
-Two steps to declare a new resource adapter:  
+Steps to declare a new resource adapter:  
 1. Deploy the .rar archive
 	Obtain  **wmq.jmsra.rar** in /opt/mqm/java/lib/jca/wmq.jmsra.rar
 
@@ -256,11 +256,20 @@ Two steps to declare a new resource adapter:
 		
 		deploy --server-groups=myapp-server-group /opt/mqm/java/lib/jca/wmq.jmsra.rar
 
+2. Add  the resource adapter
+
+		CLI:
+
 		/profile=full/subsystem=resource-adapters/resource-adapter=wmq.jmsra.rar:add(archive=wmq.jmsra.rar, transaction-support=XATransaction)
 
 
-2. define the resource adapter within the subsystem *resource-adapters*
+3. Configure IBM MQ Adapter
 
+4. Deploy JMS Test Application(find it in ibm mq installation directory) 
+		
+		deploy --server-groups=myapp-server-group /opt/mqm/java/lib/jca/wmq.jmsra.ivt.ear
+
+5. Test
 
 
 **5. CLI**
