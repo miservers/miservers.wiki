@@ -147,8 +147,10 @@ Do  steps 1-3 in  **host-slave.xml**:
 
 ### How To Create Server Instances On The Domain Controller Machine
 
-You should start the Host Controller along with the Domain Controller on the SAME Machine:
-		
+You should start the Host Controller along with the Domain Controller on the SAME Machine:  
+
+⚠️ This is not recommanded!. The domain controller should be on a separated server.
+
 		Domain Controller:
 		
 		[centos1]$ ./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
