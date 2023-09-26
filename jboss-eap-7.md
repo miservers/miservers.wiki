@@ -382,9 +382,11 @@ The main diffence with the standalone, is that subsystems are not located in the
 
 		Others Operations: stop, restart, reload, read-operation-names
 
+**6. Monitoring**
+------------------------------
 
 **6. Performance Tuning**
------------------------------------------------
+-------------------------------
 ### 6.1 JVM Settings 
 **Domain**  
 JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.
