@@ -17,12 +17,12 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 	- [Health]
 5. [CLI](#5-cli)
 6. [Monitoring]
-7. [Performance Tuning](#6-performance-tuning)
-	- [JVM Setting](#61-jvm-settings)
-	- [JConsole](#62-jconsole)
-8. [Security](#7-security)
-	- [RBAC](#71-rbac)
-9. [Miscs](#8-miscs)
+7. [Performance Tuning](#7-performance-tuning)
+	- [JVM Setting](#71-jvm-settings)
+	- [JConsole](#72-jconsole)
+8. [Security](#8-security)
+	- [RBAC](#81-rbac)
+9. [Miscs](#9-miscs)
 	
 
 **1. QuickStart**
@@ -385,9 +385,9 @@ The main diffence with the standalone, is that subsystems are not located in the
 **6. Monitoring**
 ------------------------------
 
-**6. Performance Tuning**
+**7. Performance Tuning**
 -------------------------------
-### 6.1 JVM Settings 
+### 7.1 JVM Settings 
 **Domain**  
 JVM setting can be defined on different scope: For a Server Group, for a host, or for a specific server.
   
@@ -426,7 +426,7 @@ JVM setting can be defined on different scope: For a Server Group, for a host, o
 
 
 
-### 6.2 JConsole
+### 7.2 JConsole
 :exclamation: Don't use JDK Jconsole, use EAP_HOME/bin/jconsole.sh
 
 Standalone:
@@ -436,10 +436,10 @@ Standalone:
 	> Console : Configuration ⇒ Subsystems/Subsystem ⇒ JMX  ⇒  remoting-connector: jmx
 
 2. EAP_HOME/bin/jconsole.sh
-	> service:jmx:http-remoting-jmx://192.168.56.103:9990
+	> service:jmx:http-remoting-jmx://192.168.57.103:9990
 
 
-### 6.3 VisualVM
+### 7.3 VisualVM
 Todo
 
 **7. Security**
