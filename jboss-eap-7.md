@@ -486,3 +486,10 @@ Use Console : Heading 'Access Control'. Password is named Realm.
 | 5.x        | -       | 5.y           |
 | 4.x        | -       | 4.y           |
 
+**10. Common Errors**
+--------------------------------
+### Fatal Boot Error: Domain cannot start
+Start the the domain controller in ADMIN-ONLY mode and correct the error
+
+	./domain.sh  --admin-only ...
+
