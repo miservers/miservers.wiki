@@ -16,7 +16,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 	- [Resource Adapters](#47-resource-adapters)
 	- [Health]
 5. [CLI](#5-cli)
-6. [Monitoring]
+6. [Monitoring](#6-monitoring)
 7. [Performance Tuning](#7-performance-tuning)
 	- [JVM Setting](#71-jvm-settings)
 	- [JConsole](#72-jconsole)
@@ -384,6 +384,8 @@ The main diffence with the standalone, is that subsystems are not located in the
 
 **6. Monitoring**
 ------------------------------
+### Health Subsystem
+
 
 **7. Performance Tuning**
 -------------------------------
@@ -442,9 +444,9 @@ Standalone:
 ### 7.3 VisualVM
 Todo
 
-**7. Security**
+**8. Security**
 ----------------------
-### 7.1 RBAC
+### 8.1 RBAC
 
 RBAC i an access control provider that gives you the possiblity to map users and groups to roles(administrator, Monitor,etc). The Default "simple" access control don't permit that. 
 
@@ -469,7 +471,7 @@ Create Users:
 
 Use Console : Heading 'Access Control'. Password is named Realm.
 
-**8. Miscs**
+**9. Miscs**
 --------------------------------------------------
 ### Jboss EAP, Wildfly and JBoss AS Versions
 
