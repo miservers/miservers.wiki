@@ -156,7 +156,11 @@ Double brackets serve as enhanced version of single brackets. here some differen
 - Combining conditions
 
 	```sh
-	if [[ $a -eq 6 && "$str" == bar ]]
+	if [[ $a -eq 6 && "$str" == bar ]]   //OK
+	```
+
+	```sh
+	if [ $a -eq 6 && "$str" == bar ]  // BAD .  may have error missing `]'
 	```
 
 **Double-parenthesis ((...))**
