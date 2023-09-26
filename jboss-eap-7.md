@@ -145,9 +145,9 @@ Do  steps 1-3 in  **host-slave.xml**:
 		./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 192.168.56.104 --host-config=host-slave.xml
 
 
-### How To Create Server Instances On The Domain Controller Machine
+### How To Start Master and Slave on the same Machine
 
-You should start the Host Controller along with the Domain Controller on the SAME Machine:  
+This is necessary if you want to create server instances on the Machine running the Maser.
 
 ⚠️ This is not recommanded!. The domain controller should be on a separated server.
 
