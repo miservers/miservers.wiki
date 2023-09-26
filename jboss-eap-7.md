@@ -16,12 +16,13 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 	- [Resource Adapters](#47-resource-adapters)
 	- [Health]
 5. [CLI](#5-cli)
-6. [Performance Tuning](#6-performance-tuning)
+6. [Monitoring]
+7. [Performance Tuning](#6-performance-tuning)
 	- [JVM Setting](#61-jvm-settings)
 	- [JConsole](#62-jconsole)
-7. [Security](#7-security)
+8. [Security](#7-security)
 	- [RBAC](#71-rbac)
-8. [Miscs](#8-miscs)
+9. [Miscs](#8-miscs)
 	
 
 **1. QuickStart**
@@ -297,8 +298,6 @@ Steps to declare a new resource adapter:
 		deploy --server-groups=myapp-server-group /opt/mqm/java/lib/jca/wmq.jmsra.ivt.ear
 
 5. Test
-
-### 4.8 Health
 
 **5. CLI**
 ----------------------
