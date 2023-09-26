@@ -23,6 +23,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 8. [Security](#8-security)
 	- [RBAC](#81-rbac)
 9. [Miscs](#9-miscs)
+10. [Common Errors](#10-common-errors)
 	
 
 **1. QuickStart**
