@@ -14,6 +14,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 	- [Data Sources](#45-ata-sources)
 	- [Logging](#46-logging)
 	- [Resource Adapters](#47-resource-adapters)
+	- [Health]
 5. [CLI](#5-cli)
 6. [Performance Tuning](#6-performance-tuning)
 	- [JVM Setting](#61-jvm-settings)
@@ -297,6 +298,7 @@ Steps to declare a new resource adapter:
 
 5. Test
 
+### 4.8 Health
 
 **5. CLI**
 ----------------------
