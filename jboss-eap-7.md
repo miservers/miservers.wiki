@@ -393,6 +393,9 @@ The main diffence with the standalone, is that subsystems are not located in the
 
 		Others Operations: stop, restart, reload, read-operation-names
 
+### 5.7 domain.xml and CLI
+
+
 **6. Monitoring**
 ------------------------------
 ### Health
