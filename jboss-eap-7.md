@@ -398,7 +398,7 @@ The main diffence with the standalone, is that subsystems are not located in the
 		Others Operations: stop, restart, reload, read-operation-names
 
 ### 5.7 domain.xml and CLI
-
+![](images/Jboss-EAP-7.4.domain-cli.drawio.png)
 
 **6. Monitoring**
 ------------------------------
