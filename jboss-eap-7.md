@@ -77,7 +77,10 @@ Add Management/Application Users
 
 	$ ./jboss-cli.sh --controller=centos1:9990 --connect
 
-	/server-group=myapp-server-group:start-servers   // Start all servers of a Group
+CLIs:
+
+	# Start all servers of a Group
+	/server-group=myapp-server-group:start-servers   
 
 **2. Domain Setup**
 ------------------------------------------------------ 
