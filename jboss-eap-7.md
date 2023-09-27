@@ -80,7 +80,11 @@ Add Management/Application Users
 CLIs:
 
 	# Start all servers of a Group
-	/server-group=myapp-server-group:start-servers   
+	/server-group=myapp-server-group:start-servers 
+
+	# Change jvm heap size of a group
+	 /server-group=myapp-server-group/jvm=default:write-attribute(name=heap-size, value=128m)
+
 
 **2. Domain Setup**
 ------------------------------------------------------ 
