@@ -405,7 +405,7 @@ The main diffence with the standalone, is that subsystems are not located in the
 ### Metrics
 /extension=org.wildfly.extension.metrics:add
 
-
+ /profile=full/subsystem=metrics:add
 
 ### Health
  /extension=org.wildfly.extension.health:add
