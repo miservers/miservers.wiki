@@ -14,9 +14,9 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 	- [Data Sources](#45-ata-sources)
 	- [Logging](#46-logging)
 	- [Resource Adapters](#47-resource-adapters)
-	- [Health]
 5. [CLI](#5-cli)
 6. [Monitoring](#6-monitoring)
+	- [Health](#health)
 7. [Performance Tuning](#7-performance-tuning)
 	- [JVM Setting](#71-jvm-settings)
 	- [JConsole](#72-jconsole)
@@ -385,7 +385,7 @@ The main diffence with the standalone, is that subsystems are not located in the
 
 **6. Monitoring**
 ------------------------------
-### Health Subsystem
+### Health
 
 
 **7. Performance Tuning**
