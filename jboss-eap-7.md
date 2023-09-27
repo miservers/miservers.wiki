@@ -402,6 +402,11 @@ The main diffence with the standalone, is that subsystems are not located in the
 
 **6. Monitoring**
 ------------------------------
+### Metrics
+/extension=org.wildfly.extension.metrics:add
+
+
+
 ### Health
  /extension=org.wildfly.extension.health:add
  
