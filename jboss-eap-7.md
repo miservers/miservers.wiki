@@ -407,6 +407,15 @@ The main diffence with the standalone, is that subsystems are not located in the
 
  /profile=full/subsystem=metrics:add
 
+/profile=full/subsystem=metrics:read-resource
+{
+    "outcome" => "success",
+    "result" => {
+        "exposed-subsystems" => undefined,
+        "prefix" => undefined,
+        "security-enabled" => true
+    }
+
 ### Health
  /extension=org.wildfly.extension.health:add
  
