@@ -67,10 +67,16 @@ Add Management/Application Users
 	CLI:
 		/host=SLAVE_NAME:shutdown
 	 
+**Start/Stop Servers**  
+
+	[domain@centos1:9990 /] /host=centos2/server=server-one:start
+
+	Others Operations: stop, restart, reload, read-operation-names
 
 ### CLI : Memos
 
 	$ ./jboss-cli.sh --controller=centos1:9990 --connect
+
 
 **2. Domain Setup**
 ------------------------------------------------------ 
@@ -386,7 +392,9 @@ The main diffence with the standalone, is that subsystems are not located in the
 **6. Monitoring**
 ------------------------------
 ### Health
-
+ /extension=org.wildfly.extension.health:add
+ 
+/profile=full/subsystem=health:add
 
 **7. Performance Tuning**
 -------------------------------
