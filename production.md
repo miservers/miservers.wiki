@@ -1,13 +1,19 @@
-Network Architecture
+**Network Architecture**
 =======================================
 ### Tools
+
+**draw.io**
+- The Best?  
+- Ubuntu
+
 **LibreOffice Draw**
    * Install [VRT Network Equipment extension](https://extensions.libreoffice.org/extensions/vrt-network-equipment)
    * Add link points:  **Edition->Points de collage**
    * Page A3 paysage.
    * Clic droit pour se liberer 
 
-Production: use cases
+
+**Production: use cases**
 =======================================
 
 ### Lenteurs + DeadLock Oracle  
