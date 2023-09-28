@@ -511,7 +511,7 @@ Use Console : Heading 'Access Control'. Password is named Realm.
 **9. High Avaibility**
 -------------------------------------
 ### Cluster
-
+![](./images/Jboss-EAP-7.4.-Cluster.drawio.png)
 
 **10. Miscs**
 -------------------------------------
