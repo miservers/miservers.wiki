@@ -416,6 +416,9 @@ The main diffence with the standalone, is that subsystems are not located in the
         "security-enabled" => true
     }
 
+http://192.168.56.103:9990/metrics
+
+
 ### Health
  /extension=org.wildfly.extension.health:add
  
@@ -505,8 +508,13 @@ Create Users:
 
 Use Console : Heading 'Access Control'. Password is named Realm.
 
-**9. Miscs**
---------------------------------------------------
+**9. High Avaibility**
+-------------------------------------
+### Cluster
+
+
+**10. Miscs**
+-------------------------------------
 ### Jboss EAP, Wildfly and JBoss AS Versions
 
 | JBoss EAP  | Wildfly | JBoss AS (Old)|
@@ -520,7 +528,7 @@ Use Console : Heading 'Access Control'. Password is named Realm.
 | 5.x        | -       | 5.y           |
 | 4.x        | -       | 4.y           |
 
-**10. Common Errors**
+**11. Common Errors**
 --------------------------------
 ### Fatal Boot Error: Domain cannot start
 Start the the domain controller in ADMIN-ONLY mode and correct the error
