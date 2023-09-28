@@ -22,8 +22,9 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23
 	- [JConsole](#72-jconsole)
 8. [Security](#8-security)
 	- [RBAC](#81-rbac)
-9. [Miscs](#9-miscs)
-10. [Common Errors](#10-common-errors)
+9. [High Availability](#9-high-availability)
+10. [Miscs](#10-miscs)
+11. [Common Errors](#11-common-errors)
 	
 
 **1. QuickStart**
@@ -508,10 +509,11 @@ Create Users:
 
 Use Console : Heading 'Access Control'. Password is named Realm.
 
-**9. High Avaibility**
+**9. High Availability**
 -------------------------------------
 ### Cluster
 ![](./images/Jboss-EAP-7.4.-Cluster.drawio.png)
+
 
 **10. Miscs**
 -------------------------------------
