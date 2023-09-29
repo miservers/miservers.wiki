@@ -37,3 +37,7 @@ Technical environment:
 **Tricks**
 --------------------------------
 - Session Replication : needed? cpu/network overhead
+
+- High Availability
+	- Cluster
+	- Failover
