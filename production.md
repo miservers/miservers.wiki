@@ -12,9 +12,6 @@
    * Page A3 paysage.
    * Clic droit pour se liberer 
 
-**Tricks**
---------------------------------
-- Session Replication : needed? cpu/network overhead
 
 
 **Production: use cases**
