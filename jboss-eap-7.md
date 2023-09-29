@@ -512,7 +512,9 @@ Use Console : Heading 'Access Control'. Password is named Realm.
 
 **9. High Availability**
 -------------------------------------
-High availability can be garanted via Cluster or Failover
+High availability can be guaranted by Load Balancing or Failover. 
+
+Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* and *full-ha* profiles enable these subsystems.
 
 
 ### Cluster
