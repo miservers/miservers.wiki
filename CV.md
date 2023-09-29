@@ -1,7 +1,5 @@
-CV 
-========
 
-Veolia
+**Veolia**
 ----------
 - Administration de Jboss/Websphere
 - Parametrage et Tuning des performances()
@@ -11,7 +9,7 @@ Veolia
 - Environnement : Jboss/Websphere/Tomcat, Oracle, Redhat
 
 
-Middleware ingineer/ N3 support
+**Middleware ingineer/ N3 support**
 -------------------------------------
 Main activities:
 - Technical analyses and application design.
@@ -34,3 +32,8 @@ Technical environment:
 - Ansible automation platform.
 - Scrum Framework.
  
+
+
+**Tricks**
+--------------------------------
+- Session Replication : needed? cpu/network overhead
