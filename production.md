@@ -1,5 +1,5 @@
 **Network Architecture**
-=======================================
+--------------------------------
 ### Tools
 
 **draw.io**
@@ -12,10 +12,13 @@
    * Page A3 paysage.
    * Clic droit pour se liberer 
 
+**Tricks**
+--------------------------------
+- Session Replication : needed? cpu/network overhead
+
 
 **Production: use cases**
-=======================================
-
+--------------------------------
 ### Lenteurs + DeadLock Oracle  
 Plan d'action:
 - Rester sur un Noeud Weblogic, pour eliminer la piste du cluster
