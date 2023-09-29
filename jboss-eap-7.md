@@ -512,6 +512,9 @@ Use Console : Heading 'Access Control'. Password is named Realm.
 
 **9. High Availability**
 -------------------------------------
+High availability can be garanted via Cluster or Failover
+
+
 ### Cluster
 ![](./images/Jboss-EAP-7.4.-Cluster.drawio.png)
 
