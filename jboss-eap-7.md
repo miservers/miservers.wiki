@@ -520,6 +520,9 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 ### Cluster
 ![](./images/Jboss-EAP-7.4.-Cluster.drawio.png)
 
+⚠️ NOT recommanded to set up domain controller and host controller on the same machine/vm. 
+
+
 ### Failover
 
 **10. Miscs**
