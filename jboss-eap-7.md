@@ -536,6 +536,7 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 </interfaces>
 ```
 
+**2. Interface config on the Secondary Host Controller**
 ```xml
 ```
 
