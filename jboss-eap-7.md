@@ -523,36 +523,38 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 ⚠️ NOT recommended to set up domain controller and host controller on the same machine/vm. 
 
 1. **Interface config on the Primary Host Controller**
-<ins>host.xml</ins> : Master IP 192.168.56.103
 
-```xml
-<host xmlns="urn:jboss:domain:20.0" name="primary">
-```
+	<ins>host.xml</ins> : Master IP 192.168.56.103
 
-```xml
-<domain-controller>
-    <local/>
-</domain-controller>
-```
+	```xml
+	<host xmlns="urn:jboss:domain:20.0" name="primary">
+	```
 
-```xml
-<interfaces>
-    <interface name="management">
-        <inet-address value="${jboss.bind.address.management:192.168.56.103}"/>
-    </interface>
-    <interface name="public">
-        <inet-address value="${jboss.bind.address:192.168.56.103}"/>
-    </interface>
-</interfaces>
-```
+	```xml
+	<domain-controller>
+	    <local/>
+	</domain-controller>
+	```
 
-**2. Interface config on the Secondary Host Controller**
+	```xml
+	<interfaces>
+	    <interface name="management">
+	        <inet-address value="${jboss.bind.address.management:192.168.56.103}"/>
+	    </interface>
+	    <interface name="public">
+	        <inet-address value="${jboss.bind.address:192.168.56.103}"/>
+	    </interface>
+	</interfaces>
+	```
+
+2. **Interface config on the Secondary Host Controller**
+
+	<ins>host.xml</ins> : Secondary. IP centos2/**192.168.56.104**
 	
-```xml
-cp host-secondary.xml host.xml
-```
+	```sh
+	$ cp host-secondary.xml host.xml
+	```
 
-<ins>host.xml</ins> : Secondary IP centos2/192.168.56.104
 
 	```xml
 	<host xmlns="urn:jboss:domain:20.0" name='centos2'>
