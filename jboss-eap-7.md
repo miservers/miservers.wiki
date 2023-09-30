@@ -539,14 +539,16 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 ```
 
 **2. Interface config on the Secondary Host Controller**
-```xml
+	```xml
 	cp host-secondary.xml host.xml
-```
-<ins>host.xml</ins> : Master IP 192.168.56.103
+	```
 
-```xml
-<host xmlns="urn:jboss:domain:20.0" name='centos2'>
-```
+<ins>host.xml</ins> : Secondary IP centos2/192.168.56.103
+
+	```xml
+	<host xmlns="urn:jboss:domain:20.0" name='centos2'>
+	
+	```
 
 ```xml
 ```
