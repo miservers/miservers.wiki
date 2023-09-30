@@ -222,7 +222,15 @@ Whereis a service is defined
 
     sudo systemctl cat vboxdrv.service
 
+## Miscs
+--------------
+**How To disable a key on the keyboard**
 
+	$ xev -event keyboard
+	$ xmodmap -e 'keycode <value>='
+	 
+	E.g
+	$xmodmap -e 'keycode 76='
 
 
 
