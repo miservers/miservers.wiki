@@ -540,8 +540,12 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 
 **2. Interface config on the Secondary Host Controller**
 ```xml
+	cp host-secondary.xml host.xml
 ```
-<host xmlns="urn:jboss:domain:20.0" name="primary">
+
+```xml
+	<host xmlns="urn:jboss:domain:20.0" name="primary">
+```
 
 ```xml
 ```
