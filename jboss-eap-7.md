@@ -527,7 +527,7 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 
 ```xml
 <domain-controller>
-        <local/>
+    <local/>
 </domain-controller>
 ```
 
