@@ -522,6 +522,9 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 
 ⚠️ NOT recommended to set up domain controller and host controller on the same machine/vm. 
 
+**1. Interface config on the Primary Host Controller**
+<ins>host.xml</ins>
+
 
 ### Failover
 
