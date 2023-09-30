@@ -547,15 +547,26 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 
 	```xml
 	<host xmlns="urn:jboss:domain:20.0" name='centos2'>
-	
 	```
 
-```xml
-```
+	```xml
+	<domain-controller>
+        <remote>
+            <discovery-options>
+                <static-discovery name="primary" protocol="remote+http" host="192.168.56.103" port="9990"/>
+            </discovery-options>
+        </remote>
+    </domain-controller>
+	```
 
-```xml
-```
+	```xml
+	```
 
+	```xml
+	```
+
+	```xml
+	```
 
 ### Failover
 
