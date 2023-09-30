@@ -527,7 +527,7 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 
 ```xml
 <host xmlns="urn:jboss:domain:20.0" name="primary">
-
+...
 <interfaces>
     <interface name="management">
         <inet-address value="${jboss.bind.address.management:192.168.56.103}"/>
@@ -541,6 +541,7 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 **2. Interface config on the Secondary Host Controller**
 ```xml
 ```
+<host xmlns="urn:jboss:domain:20.0" name="primary">
 
 ```xml
 ```
