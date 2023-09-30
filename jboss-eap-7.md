@@ -560,7 +560,14 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 	```
 
 	```xml
-
+ 	<interfaces>
+        <interface name="management">
+            <inet-address value="${jboss.bind.address.management:192.168.56.104}"/>
+        </interface>
+        <interface name="public">
+            <inet-address value="${jboss.bind.address:192.168.56.104}"/>
+        </interface>
+    </interfaces>
 	```
 
 	```xml
