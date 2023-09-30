@@ -518,6 +518,8 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 
 
 ### Cluster
+Environment: Wildfly 29, Centos 7
+
 ![](./images/Wildfly-29.-Cluster.drawio.png)
 
 ⚠️ NOT recommended to set up domain controller and host controller on the same machine/vm. 
