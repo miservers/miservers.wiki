@@ -526,6 +526,13 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 <ins>host.xml</ins> : Master IP 192.168.56.103
 
 ```xml
+<domain-controller>
+        <local/>
+</domain-controller>
+```
+
+
+```xml
 <host xmlns="urn:jboss:domain:20.0" name="primary">
 ...
 <interfaces>
