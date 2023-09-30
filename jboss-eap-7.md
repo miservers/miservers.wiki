@@ -522,7 +522,7 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 
 ⚠️ NOT recommended to set up domain controller and host controller on the same machine/vm. 
 
-**1. Interface config on the Primary Host Controller**
+1. **Interface config on the Primary Host Controller**
 <ins>host.xml</ins> : Master IP 192.168.56.103
 
 ```xml
@@ -547,9 +547,10 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 ```
 
 **2. Interface config on the Secondary Host Controller**
-	```xml
-	cp host-secondary.xml host.xml
-	```
+	
+```xml
+cp host-secondary.xml host.xml
+```
 
 <ins>host.xml</ins> : Secondary IP centos2/192.168.56.104
 
