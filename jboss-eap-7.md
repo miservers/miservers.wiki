@@ -524,7 +524,11 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 
 1. **Interface config on the Primary Host Controller**
 
-	<ins>host.xml</ins> : Master IP 192.168.56.103
+	<ins>host.xml</ins> : Master Host. IP 192.168.56.103
+
+	```sh
+	$ cp host-primary.xml host.xml
+	```
 
 	```xml
 	<host xmlns="urn:jboss:domain:20.0" name="primary">
@@ -549,7 +553,7 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 
 2. **Interface config on the Secondary Host Controller**
 
-	<ins>host.xml</ins> : Secondary. IP centos2/**192.168.56.104**
+	<ins>host.xml</ins> : Secondary Host. IP centos2/**192.168.56.104**
 	
 	```sh
 	$ cp host-secondary.xml host.xml
