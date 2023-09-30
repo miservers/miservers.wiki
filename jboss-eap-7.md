@@ -523,7 +523,27 @@ Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* a
 ⚠️ NOT recommended to set up domain controller and host controller on the same machine/vm. 
 
 **1. Interface config on the Primary Host Controller**
-<ins>host.xml</ins>
+<ins>host.xml</ins> : Master IP 192.168.56.103
+
+```xml
+<interfaces>
+    <interface name="management">
+        <inet-address value="${jboss.bind.address.management:192.168.56.103}"/>
+    </interface>
+    <interface name="public">
+        <inet-address value="${jboss.bind.address:192.168.56.103}"/>
+    </interface>
+</interfaces>
+```
+
+```xml
+```
+
+```xml
+```
+
+```xml
+```
 
 
 ### Failover
