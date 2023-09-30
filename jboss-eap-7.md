@@ -516,7 +516,7 @@ High availability can be guaranted by Load Balancing or Failover.
 
 Cluster is made available by jgroup, infinspan and modcluster subsystems. *ha* and *full-ha* profiles enable these subsystems.
 
-> :warning: **Warning:** Do
+:warning: **Warning:** Do
 
 ### Cluster
 ![](./images/Jboss-EAP-7.4.-Cluster.drawio.png)
