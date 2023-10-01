@@ -1,4 +1,4 @@
-These notes are based on Jboss EAP 7.4 and Wildfly 23
+These notes are based on Jboss EAP 7.4 and Wildfly 23 and 29
 
 **Table Of Contents**
 1. [QuickStart](#1-quickstart)
