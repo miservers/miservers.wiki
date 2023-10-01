@@ -527,7 +527,7 @@ Use Console : Heading 'Access Control'. Password is named Realm.
 ### Legacy Authentication
 Deprecated. No longer supported from Wildfly 25.
 
-### Elyctron
+### Elytron
 
 
 **9. High Availability**
@@ -609,7 +609,31 @@ Environment: Wildfly 29, Centos 7
     </interfaces>
 	```
 
+	**Authentication(Legacy)**: no longer supported from Wildfly 25!
+
+
+	**Authentication(Elytron)**: <ins>host.xml</ins>.   
+
 	```xml
+	<subsystem xmlns="urn:wildfly:elytron:18.0" final-providers="combined-providers" disallowed-providers="OracleUcrypto">
+        <authentication-client>
+            <authentication-configuration sasl-mechanism-selector="DIGEST-MD5"
+                                  name="hostAuthConfig"
+                                  authentication-name="centos2"
+                                  realm="ManagementRealm">
+                    <credential-reference clear-text="changeit"/>
+            </authentication-configuration>
+            <authentication-context name="hcAuthContext">
+                    <match-rule authentication-configuration="hostAuthConfig"/>
+            </authentication-context>
+        </authentication-client>
+		...
+	```
+
+	```xml
+	<domain-controller>
+        <remote protocol="remote+http" host="192.168.56.103" port="9990" username="centos2" authentication-context="hcAuthContext"/>
+    </domain-controller>
 	```
 
 	```xml
