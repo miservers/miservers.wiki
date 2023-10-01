@@ -636,6 +636,31 @@ Environment: Wildfly 29, Centos 7
     </domain-controller>
 	```
 
+	**Mask the Password(Elytron)**:
+
+	```sh
+	$ bin/elytron-tool.sh mask --salt 12345678 --iteration 256 --secret changeit
+	MASK-2pr2SIUwzZyLvedad/aMuC;12345678;256
+	```
+
+	```xml
+	<subsystem xmlns="urn:wildfly:elytron:18.0" final-providers="combined-providers" disallowed-providers="OracleUcrypto">
+        <authentication-client>
+            <authentication-configuration sasl-mechanism-selector="DIGEST-MD5"
+                                  name="hostAuthConfig"
+                                  authentication-name="centos2"
+                                  realm="ManagementRealm">
+				<credential-reference clear-text="MASK-2pr2SIUwzZyLvedad/aMuC;12345678;256"/>
+	```
+	
+
+3. **Create a server group with HA capabilities**
+
+![](images/wildfly-29-cluster2.png)
+
+	```xml
+	```
+
 	```xml
 	```
 
@@ -663,3 +688,7 @@ Start the the domain controller in ADMIN-ONLY mode and correct the error
 
 	./domain.sh  --admin-only ...
 
+
+**12. References**
+--------------------------------
+- https://www.jtips.info/WildFly
