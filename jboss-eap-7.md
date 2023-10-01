@@ -553,6 +553,8 @@ Environment: Wildfly 29, Centos 7
 	</interfaces>
 	```
 
+	On the primary host: with **add-user.sh** create a user **centos2** so that secondary host controller can be authenticated on the primary host controller.
+
 2. **Interface config on the Secondary Host Controller**
 
 	<ins>host.xml</ins> : Secondary Host. IP centos2/**192.168.56.104**
