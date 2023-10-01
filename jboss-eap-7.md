@@ -658,6 +658,11 @@ Environment: Wildfly 29, Centos 7
 
 ![](images/wildfly-29-cluster2.png)
 
+Create Instances:
+
+![](images/wildfly-29-cluster3.png)
+
+
 	```xml
 	```
 
