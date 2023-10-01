@@ -21,7 +21,7 @@ These notes are based on Jboss EAP 7.4 and Wildfly 23 and 29
 	- [JVM Setting](#71-jvm-settings)
 	- [JConsole](#72-jconsole)
 8. [Security](#8-security)
-	- [RBAC](#81-rbac)
+	- [RBAC](#rbac)
 9. [High Availability](#9-high-availability)
 	- [Cluster](#cluster)
 10. [Miscs](#10-miscs)
@@ -109,19 +109,25 @@ Do steps 1-3 in **host-master.xml** :
 
 1. Choose a logical name of The domain controller: I choose a name **master**
 
-		<host xmlns="urn:jboss:domain:16.0" name="master">
+	```xml
+	<host xmlns="urn:jboss:domain:16.0" name="master">
+	```
 
 2. a host acts as domain controller via **domain-controller** declaration 
 
-		<domain-controller>
-        	<local/>
-    	</domain-controller>
+	```xml
+	<domain-controller>
+    	<local/>
+	</domain-controller>
+	```
 
 3. Management Inteface: 
 
-		<interface name="management">
-        	    <inet-address value="${jboss.bind.address.management:192.168.56.103}"/>
-    	</interface>
+	```xml
+	<interface name="management">
+    	    <inet-address value="${jboss.bind.address.management:192.168.56.103}"/>
+	</interface>
+	```
 
 	Or via *domain.sh* argument : -bmanagement 192.168.56.103
   
@@ -129,7 +135,9 @@ Do steps 1-3 in **host-master.xml** :
 
 5. Start The Master    
 
-		./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
+	```sh	
+	./domain.sh -bmanagement 192.168.56.103 --host-config=host-master.xml
+	```
 
 ### Host Controller Configuration  
 Host: centos2(192.168.56.104) 
@@ -139,29 +147,35 @@ To join a domain, a host controller configuration require 3 steps:
 Do  steps 1-3 in  **host-slave.xml**:
 
 1. the logical host name needs to be distinct
+	```xml
+	<host xmlns="urn:jboss:domain:16.0" name='centos2'>
+	```
 	
-		<host xmlns="urn:jboss:domain:16.0" name='centos2'>
-
 2. Slave needs to know the password of the domain management user:
 
 	Use the hashed password previousely created  in the domain controller: 
 
-		<security-realm name="ManagementRealm">
-                <server-identities>
-                    <secret value="Y2hhbmdlaXQ="/>
-                </server-identities>
+	```xml
+	<security-realm name="ManagementRealm">
+            <server-identities>
+                <secret value="Y2hhbmdlaXQ="/>
+      		</server-identities>
+	```
 
 3. the Host Controller needs to now the Domain Controller name and IP.   
-
-		<domain-controller>
-        	....
-			<static-discovery name="master" protocol="${jboss.domain.master.protocol:remote+http}" 
-				host="${jboss.domain.master.address}" port="${jboss.domain.master.port:9990}"/>
-
+	
+	```xml
+	<domain-controller>
+    	....
+		<static-discovery name="master" protocol="${jboss.domain.master.protocol:remote+http}" 
+			host="${jboss.domain.master.address}" port="${jboss.domain.master.port:9990}"/>
+	```
 		
 4. Start The Slave:   
 
-		./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 192.168.56.104 --host-config=host-slave.xml
+	```sh
+	./domain.sh -Djboss.domain.master.address=192.168.56.103 -b 192.168.56.104 --host-config=host-slave.xml
+	```
 
 
 ### How To Start Master and Slave on the same Machine
@@ -485,7 +499,7 @@ Todo
 
 **8. Security**
 ----------------------
-### 8.1 RBAC
+### RBAC
 
 RBAC i an access control provider that gives you the possiblity to map users and groups to roles(administrator, Monitor,etc). The Default "simple" access control don't permit that. 
 
@@ -509,6 +523,12 @@ Switching To the RBAC Provider:
 Create Users: 
 
 Use Console : Heading 'Access Control'. Password is named Realm.
+
+### Legacy Authentication
+Deprecated. No longer supported from Wildfly 25.
+
+### Elyctron
+
 
 **9. High Availability**
 -------------------------------------
